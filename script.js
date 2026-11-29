@@ -152,7 +152,10 @@
       "tools.platforms": "Platformlar", "tools.language": "Dil", "tools.basic": "temel",
       "tools.english": "İngilizce", "tools.englishLevel": "profesyonel çalışma yetkinliği",
       "contact.heading": "İletişim", "contact.location": "Konum",
-      "footer.top": "Başa dön ↑"
+      "footer.top": "Başa dön ↑",
+      "project.live": "Canlı", "project.hint": "Sunum burada çalışıyor; dokunarak ya da tıklayarak gezinebilirsiniz.",
+      "project.full": "Tam ekranda aç", "project.close": "Kapat",
+      "spec.client": "Müşteri", "spec.role": "Rol", "spec.software": "Araçlar", "spec.size": "Format", "spec.date": "Tarih"
     },
     en: {
       "nav.projects": "Work", "nav.cv": "CV", "nav.tools": "Tools", "nav.contact": "Contact",
@@ -189,7 +192,10 @@
       "tools.platforms": "Platforms", "tools.language": "Language", "tools.basic": "basic",
       "tools.english": "English", "tools.englishLevel": "professional working proficiency",
       "contact.heading": "Contact", "contact.location": "Location",
-      "footer.top": "Back to top ↑"
+      "footer.top": "Back to top ↑",
+      "project.live": "Live", "project.hint": "The presentation runs right here; tap or click to explore.",
+      "project.full": "Open full screen", "project.close": "Close",
+      "spec.client": "Client", "spec.role": "Role", "spec.software": "Tools", "spec.size": "Format", "spec.date": "Date"
     }
   };
 
@@ -216,6 +222,7 @@
       if (v) el.innerHTML = v;
     });
     document.title = "Mehmet Akbaş · " + t("hero.title");
+    if (openId) renderProject();
     renderTabs();
     renderGrid();
   }
@@ -264,8 +271,8 @@
     var media = p.cover
       ? '<img src="' + esc(p.cover) + '" alt="' + esc(pick(p.title)) + '" loading="lazy">'
       : artFor(cat.key);
-    return '<article class="card reveal">' +
-      '<div class="card-media">' + media + "</div>" +
+    return '<article class="card is-project reveal" tabindex="0" role="button" data-id="' + esc(p.id) + '">' +
+      '<div class="card-media">' + media + (p.embed ? '<span class="badge">' + esc(t("project.live")) + "</span>" : "") + "</div>" +
       '<div class="card-body"><div><h3>' + esc(pick(p.title)) + "</h3><p>" + esc(pick(p.summary) || cat[lang]) + "</p></div>" +
       (p.year ? '<span class="year">' + esc(p.year) + "</span>" : "") + "</div></article>";
   }
@@ -284,7 +291,63 @@
     });
     grid.innerHTML = html;
     observe(grid.querySelectorAll(".reveal"));
+    grid.querySelectorAll(".is-project").forEach(function (c) {
+      c.addEventListener("click", function () { openProject(c.getAttribute("data-id")); });
+      c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(c.getAttribute("data-id")); } });
+    });
   }
+
+  /* ---------- Proje detayı (açılır pencere) ---------- */
+  var modal = document.getElementById("project");
+  var openId = null, lastFocus = null;
+  function specRow(label, v) { return v ? "<div><dt>" + esc(label) + "</dt><dd>" + esc(pick(v)) + "</dd></div>" : ""; }
+  function renderProject() {
+    var p = projects.filter(function (x) { return x.id === openId; })[0];
+    if (!p) return;
+    var sp = p.specs || {};
+    var cat = CATEGORIES.filter(function (c) { return c.key === p.category; })[0];
+    var html = '<div class="pm-head"><p class="pm-cat">' + esc(cat ? cat[lang] : "") + (p.year ? ' · <em>' + esc(p.year) + "</em>" : "") + "</p>" +
+      "<h2>" + esc(pick(p.title)) + "</h2><p class=\"pm-sum\">" + esc(pick(p.summary)) + "</p></div>";
+    if (p.embed) {
+      html += '<div class="pm-embed"><iframe src="' + esc(p.embed) + '" title="' + esc(pick(p.title)) + '" allow="fullscreen" loading="lazy"></iframe></div>' +
+        '<div class="pm-actions"><p class="pm-hint">' + esc(t("project.hint")) + '</p><a class="pm-open" href="' + esc(p.embed) + '" target="_blank" rel="noopener">' + esc(t("project.full")) + " ↗</a></div>";
+    } else if (p.cover) {
+      html += '<div class="pm-embed"><img src="' + esc(p.cover) + '" alt=""></div>';
+    }
+    html += '<dl class="pm-specs">' + specRow(t("spec.client"), sp.client) + specRow(t("spec.role"), sp.role) +
+      specRow(t("spec.software"), sp.software) + specRow(t("spec.size"), sp.size) + specRow(t("spec.date"), sp.date) + "</dl>";
+    var body = modal.querySelector(".pm-body");
+    var old = body.querySelector("iframe");
+    if (old && p.embed) {
+      /* dil değişince canlı sunumu yeniden yükleme */
+      var keep = old.parentNode; keep.parentNode.removeChild(keep);
+      body.innerHTML = html;
+      var slot = body.querySelector(".pm-embed"); slot.parentNode.replaceChild(keep, slot);
+    } else body.innerHTML = html;
+    modal.querySelector(".pm-close").setAttribute("aria-label", t("project.close"));
+  }
+  function openProject(id, fromHash) {
+    openId = id; lastFocus = document.activeElement;
+    modal.querySelector(".pm-body").innerHTML = "";
+    renderProject();
+    modal.hidden = false;
+    requestAnimationFrame(function () { modal.classList.add("on"); });
+    document.body.classList.add("modal-open");
+    if (!fromHash) try { history.replaceState(null, "", "#proje/" + id); } catch (e) {}
+    modal.querySelector(".pm-close").focus();
+  }
+  function closeProject() {
+    if (!openId) return;
+    openId = null;
+    modal.classList.remove("on");
+    document.body.classList.remove("modal-open");
+    setTimeout(function () { if (!openId) { modal.hidden = true; modal.querySelector(".pm-body").innerHTML = ""; } }, 300);
+    try { history.replaceState(null, "", "#projeler"); } catch (e) {}
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  modal.querySelector(".pm-close").addEventListener("click", closeProject);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeProject(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeProject(); });
 
   /* ---------- Logo şeridi ---------- */
   function renderMarquee() {
@@ -310,5 +373,7 @@
 
   renderMarquee();
   applyLang();
+  var hm = /^#proje\/(.+)$/.exec(location.hash);
+  if (hm && projects.some(function (x) { return x.id === hm[1]; })) openProject(hm[1], true);
   observe(document.querySelectorAll("main > section .reveal:not(.card)"));
 })();

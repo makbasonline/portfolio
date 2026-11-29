@@ -214,6 +214,36 @@ html[lang="en"] .lang-btn [data-lang="en"] { color: var(--fg); font-weight: 500;
 .art .dash { opacity: 0; transition: opacity 1s ease .8s; }
 .card.in .art .dash { opacity: 1; }
 
+/* Gerçek proje kartı */
+.card.is-project { cursor: pointer; outline: none; }
+.card.is-project .card-media { position: relative; }
+.card.is-project:focus-visible .card-media { box-shadow: 0 0 0 2px var(--green); }
+.badge { position: absolute; right: 14px; top: 14px; display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font-size: 0.75rem; background: var(--bg); color: var(--fg); }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+/* Proje penceresi */
+.pm { position: fixed; inset: 0; z-index: 50; background: rgba(20, 20, 20, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; justify-content: center; align-items: flex-start; overflow-y: auto; padding: clamp(0px, 3vw, 40px); opacity: 0; transition: opacity .3s ease; overscroll-behavior: contain; }
+.pm.on { opacity: 1; }
+.pm[hidden] { display: none; }
+.pm-panel { position: relative; width: 100%; max-width: 1280px; background: var(--bg); color: var(--fg); border-radius: 6px; padding: clamp(24px, 4vw, 56px); transform: translateY(16px); transition: transform .35s cubic-bezier(.2,.7,.2,1); min-height: min-content; }
+.pm.on .pm-panel { transform: none; }
+@media (max-width: 640px) { .pm-panel { border-radius: 0; min-height: 100%; } }
+.pm-close { position: absolute; right: 14px; top: 14px; z-index: 2; }
+.pm-cat { font-size: 0.8125rem; color: var(--muted); letter-spacing: .04em; display: inline-flex; gap: 8px; align-items: baseline; }
+.pm-head h2 { font-family: var(--f-head); font-weight: 500; font-size: clamp(1.75rem, 4vw, 3rem); letter-spacing: -0.03em; line-height: 1.08; margin-top: 10px; padding-right: 40px; }
+.pm-sum { font-family: var(--f-serif); font-weight: 300; font-size: clamp(1.125rem, 2vw, 1.375rem); line-height: 1.45; margin-top: 12px; max-width: 46em; }
+.pm-embed { margin-top: clamp(24px, 4vw, 40px); aspect-ratio: 16 / 9; background: var(--surface); border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
+.pm-embed iframe, .pm-embed img { width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
+.pm-actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+.pm-hint { font-size: 0.875rem; color: var(--muted); }
+.pm-open { font-family: var(--f-head); font-size: 0.9375rem; padding: 10px 18px; border: 1px solid var(--fg); border-radius: 999px; transition: background-color .2s, color .2s; }
+.pm-open:hover { background: var(--fg); color: var(--bg); }
+.pm-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 32px; margin-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
+.pm-specs div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.pm-specs dt { font-size: 0.75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pm-specs dd { margin-top: 6px; font-size: 0.9375rem; }
+body.modal-open { overflow: hidden; }
+
 /* ---------- CV ---------- */
 /* Hakkımda: küçük portre */
 .about { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 3vw, 40px); align-items: start; margin-bottom: clamp(48px, 7vw, 96px); }
