@@ -6,6 +6,8 @@
   <title>Mehmet Akbaş · Art Director / Grafik Tasarımcı</title>
   <meta name="description" content="Mehmet Akbaş, Art Director / Grafik Tasarımcı. Ankara.">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2C2C2C" media="(prefers-color-scheme: dark)">
   <script>
     (function () {
       try {
@@ -18,16 +20,25 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- El çizimi hissi veren hafif titreşim filtresi -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/>
+    </filter>
+  </svg>
+
   <header class="site-header" id="top">
-    <a class="logo" href="#top">Mehmet Akbaş</a>
+    <a class="logo" href="#top">Mehmet <em>Akbaş</em></a>
 
     <nav class="nav" id="nav">
       <a href="#projeler" data-i18n="nav.projects">Projeler</a>
       <a href="#cv" data-i18n="nav.cv">CV</a>
+      <a href="#araclar" data-i18n="nav.tools">Araçlar</a>
       <a href="#iletisim" data-i18n="nav.contact">İletişim</a>
     </nav>
 
@@ -35,7 +46,7 @@
       <button class="lang-btn" id="langBtn" type="button" aria-label="Dil / Language">
         <span data-lang="tr">TR</span><span class="sep">/</span><span data-lang="en">EN</span>
       </button>
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Tema">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Tema / Theme">
         <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
@@ -46,67 +57,192 @@
   </header>
 
   <main>
+    <!-- GİRİŞ -->
     <section class="hero">
-      <h1 class="reveal">Mehmet Akbaş</h1>
+      <h1 class="reveal"><span class="h-sans">Mehmet</span> <span class="h-serif">Akbaş</span></h1>
       <p class="hero-title reveal" data-i18n="hero.title">Art Director / Grafik Tasarımcı</p>
-      <p class="hero-meta reveal" data-i18n="hero.meta">Kurumsal yayın · Etkinlik · Fuar · İnfografik — Ankara</p>
+      <p class="hero-meta reveal"><span class="dot"></span><span data-i18n="hero.meta">Kurumsal yayın · Etkinlik · Fuar · İnfografik — Ankara</span></p>
       <a class="scroll-cue" href="#projeler" aria-label="Projeler"><span></span></a>
     </section>
 
+    <!-- PROJELER -->
     <section class="section" id="projeler">
       <div class="section-head reveal">
-        <h2 data-i18n="projects.heading">Projeler</h2>
-        <p class="muted" data-i18n="projects.lead">Kategoriye göre göz atın.</p>
+        <span class="eyebrow">01</span>
+        <h2 data-i18n-html="projects.heading">Seçili <em>işler</em></h2>
+        <p class="lead" data-i18n="projects.lead">Kategoriye göre göz atın. Sıralama yok; dilediğiniz yerden başlayın.</p>
       </div>
       <div class="tabs reveal" id="tabs" role="tablist"></div>
       <div class="grid" id="grid"></div>
     </section>
 
-    <section class="section narrow" id="cv">
+    <!-- CV -->
+    <section class="section" id="cv">
       <div class="section-head reveal">
-        <h2 data-i18n="cv.heading">CV</h2>
+        <span class="eyebrow">02</span>
+        <h2 data-i18n-html="cv.heading">Deneyim ve <em>eğitim</em></h2>
       </div>
-      <ol class="timeline">
-        <li class="reveal">
-          <span class="when" data-i18n="cv.e1.when">2026 — Günümüz</span>
-          <div>
-            <h3 data-i18n="cv.e1.role">Art Director / Grafik Tasarımcı</h3>
-            <p class="muted">NeSS İletişim Ajansı</p>
-          </div>
-        </li>
-        <li class="reveal">
-          <span class="when">2024 — 2025</span>
-          <div>
-            <h3 data-i18n="cv.e2.role">Grafik Tasarımcı</h3>
-            <p class="muted">Türkiye Today</p>
-          </div>
-        </li>
-        <li class="reveal">
-          <span class="when" data-i18n="cv.e3.when">2023 — Günümüz</span>
-          <div>
-            <h3 data-i18n="cv.e3.role">Serbest Grafik Tasarımcı</h3>
-            <p class="muted" data-i18n="cv.e3.org">Freelance</p>
-          </div>
-        </li>
-        <li class="reveal">
-          <span class="when">2019 — 2020</span>
-          <div>
-            <h3 data-i18n="cv.e2.role">Grafik Tasarımcı</h3>
-            <p class="muted">Arkadaş Yayınları</p>
-          </div>
-        </li>
-      </ol>
-      <p class="note muted reveal" data-i18n="cv.note">Tam CV ve PDF indirme bağlantısı yakında.</p>
+
+      <p class="editorial reveal" data-i18n="cv.about">Çizime ve görsel tasarıma ilgim küçük yaşlarda başladı. Zamanla bu ilgimi farklı alanlarda edindiğim bilgilerle ve araştırmaya olan merakımla birleştirdim. Bugün ağırlıklı olarak kurumsal iletişim, görsel kimlik, yayın ve etkinlik tasarımı üzerine çalışıyor; tasarım ekiplerinin ve yaratıcı süreçlerin yönetiminde görev alıyorum.</p>
+
+      <div class="cv-grid">
+        <div class="cv-col">
+          <h3 class="col-title reveal" data-i18n="cv.experience">Deneyim</h3>
+          <ol class="timeline">
+            <li class="reveal">
+              <span class="when"><span data-i18n="cv.mar">Mart</span> 2026 — <span data-i18n="cv.now">Günümüz</span></span>
+              <div>
+                <h4 data-i18n="cv.e1.role">Art Director / Grafik Tasarımcı</h4>
+                <p class="org">NeSS İletişim Ajansı</p>
+                <p class="desc" data-i18n="cv.e1.desc">Tasarım ve video ekibine liderlik. Kurumsal kimlik, yayın, dijital iletişim ve etkinlik tasarımı; ekonomi zirveleri, 2026 Zero Waste Forum ve COP31 fuar alanı görselleri ile interaktif dijital uygulamalar.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="when"><span data-i18n="cv.aug">Ağustos</span> 2024 — <span data-i18n="cv.oct">Ekim</span> 2025</span>
+              <div>
+                <h4 data-i18n="cv.e2.role">Grafik Tasarımcı</h4>
+                <p class="org">Türkiye Today</p>
+                <p class="desc" data-i18n="cv.e2.desc">İngilizce yayın yapan dijital haber platformu için editoryal kolajlar, infografikler, haritalar ve veri görselleştirmeleri; sosyal medya ve e-bülten tasarımları. IDEF 2025 Uluslararası Savunma Sanayii Fuarı'na katılım.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="when"><span data-i18n="cv.nov">Kasım</span> 2023 — <span data-i18n="cv.now">Günümüz</span></span>
+              <div>
+                <h4 data-i18n="cv.e3.role">Freelance Grafik Tasarımcı</h4>
+                <p class="org" data-i18n="cv.e3.org">Uluslararası pazarlara içerik üreten ajanslar</p>
+                <p class="desc" data-i18n="cv.e3.desc">Sosyal medya hikâye setleri, video prodüksiyonları için freeze frame tasarımları, arka planlar ve ikon setleri.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="when"><span data-i18n="cv.feb">Şubat</span> 2021 — <span data-i18n="cv.now">Günümüz</span></span>
+              <div>
+                <h4 data-i18n="cv.e4.role">Grafik Tasarımcı, İllüstratör</h4>
+                <p class="desc" data-i18n="cv.e4.desc">Binden fazla dijital ve basılı ürünün tasarım ve sunum süreçleri; özgün mockup, baskıya hazırlık ve uluslararası müşteri iletişimi.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="when"><span data-i18n="cv.oct">Ekim</span> 2019 — <span data-i18n="cv.nov">Kasım</span> 2020</span>
+              <div>
+                <h4 data-i18n="cv.e5.role">İngilizce Kitap Uzmanı</h4>
+                <p class="org">Arkadaş Yayınları</p>
+                <p class="desc" data-i18n="cv.e5.desc">İngilizce kitapların tedarik, stok ve sipariş süreçlerinin yönetimi.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="when"><span data-i18n="cv.aug">Ağustos</span> 2015 — <span data-i18n="cv.nov">Kasım</span> 2016</span>
+              <div>
+                <h4 data-i18n="cv.e6.role">İngilizce &amp; Matematik Öğretmeni</h4>
+                <p class="org">Turkuaz Etüt Merkezi</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="cv-col">
+          <h3 class="col-title reveal" data-i18n="cv.education">Eğitim</h3>
+          <ol class="timeline">
+            <li class="reveal">
+              <span class="when">2026 — <span data-i18n="cv.ongoing">Devam ediyor</span></span>
+              <div>
+                <h4 data-i18n="cv.ed1">Görsel İletişim Tasarımı</h4>
+                <p class="org" data-i18n="cv.ed1.org">Anadolu Üniversitesi</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="when">2023 — <span data-i18n="cv.passive">Pasif öğrenci</span></span>
+              <div>
+                <h4 data-i18n="cv.ed2">İngiliz Dili ve Edebiyatı</h4>
+                <p class="org" data-i18n="cv.ed2.org">Ankara Üniversitesi</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="when">2011 — 2015</span>
+              <div>
+                <h4 data-i18n="cv.ed3">Uluslararası İlişkiler</h4>
+                <p class="org" data-i18n="cv.ed3.org">Gazi Üniversitesi</p>
+              </div>
+            </li>
+          </ol>
+          <p class="note reveal" data-i18n="cv.note">PDF olarak indirilebilir CV yakında burada.</p>
+        </div>
+      </div>
     </section>
 
-    <section class="section narrow contact" id="iletisim">
+    <!-- ARAÇLAR -->
+    <section class="section" id="araclar">
       <div class="section-head reveal">
-        <h2 data-i18n="contact.heading">İletişim</h2>
+        <span class="eyebrow">03</span>
+        <h2 data-i18n-html="tools.heading">Kullandığım <em>araçlar</em></h2>
+        <p class="lead" data-i18n="tools.lead">Tasarımdan ekip çalışmasına, her gün kullandığım programlar.</p>
       </div>
+
+      <div class="marquee reveal" aria-hidden="true">
+        <div class="marquee-track" id="marquee"></div>
+      </div>
+
+      <div class="tool-groups">
+        <div class="tool-group reveal">
+          <h3 data-i18n="tools.design">Tasarım</h3>
+          <ul>
+            <li>Adobe Photoshop</li>
+            <li>Adobe Illustrator</li>
+            <li>Adobe InDesign</li>
+            <li>Figma</li>
+            <li>Adobe Xd</li>
+            <li>Procreate</li>
+            <li>Adobe Fresco</li>
+            <li>Canva</li>
+            <li>Adobe After Effects <span class="level" data-i18n="tools.basic">temel</span></li>
+          </ul>
+        </div>
+        <div class="tool-group reveal">
+          <h3 data-i18n="tools.ai">Yapay zekâ</h3>
+          <ul>
+            <li>Claude</li>
+            <li>ChatGPT</li>
+          </ul>
+        </div>
+        <div class="tool-group reveal">
+          <h3 data-i18n="tools.productivity">Ekip çalışması ve üretkenlik</h3>
+          <ul>
+            <li>Miro</li>
+            <li>FigJam</li>
+            <li>Jira</li>
+            <li>Trello</li>
+            <li>Slack</li>
+            <li>Loom</li>
+            <li>Notion</li>
+            <li>Microsoft Office 365 <span class="level">PowerPoint</span></li>
+            <li>Google Workspace</li>
+            <li>Mailchimp</li>
+          </ul>
+        </div>
+        <div class="tool-group reveal">
+          <h3 data-i18n="tools.platforms">Platformlar</h3>
+          <ul>
+            <li>macOS</li>
+            <li>Windows</li>
+          </ul>
+          <h3 class="sub" data-i18n="tools.language">Dil</h3>
+          <ul>
+            <li><span data-i18n="tools.english">İngilizce</span> <span class="level" data-i18n="tools.englishLevel">profesyonel çalışma yetkinliği</span></li>
+            <li>YDS <span class="level">91,25</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section class="section contact" id="iletisim">
+      <div class="section-head reveal">
+        <span class="eyebrow">04</span>
+        <h2 data-i18n-html="contact.heading">İletişim</h2>
+      </div>
+      <a class="big-mail reveal" href="mailto:makbasonline@gmail.com">makbasonline@gmail.com</a>
       <ul class="contact-list reveal">
-        <li><span class="muted" data-i18n="contact.email">E-posta</span><a href="mailto:makbasonline@gmail.com">makbasonline@gmail.com</a></li>
-        <li><span class="muted">LinkedIn</span><a href="https://www.linkedin.com/in/akbasmehmet" target="_blank" rel="noopener">in/akbasmehmet</a></li>
-        <li><span class="muted">Behance</span><a href="https://www.behance.net/akbasmehmet" target="_blank" rel="noopener">behance.net/akbasmehmet</a></li>
+        <li><span data-i18n="contact.location">Konum</span><p>Çankaya, Ankara</p></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/akbasmehmet" target="_blank" rel="noopener">in/akbasmehmet ↗</a></li>
+        <li><span>Behance</span><a href="https://www.behance.net/akbasmehmet" target="_blank" rel="noopener">behance.net/akbasmehmet ↗</a></li>
       </ul>
     </section>
   </main>
