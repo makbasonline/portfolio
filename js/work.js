@@ -2,8 +2,8 @@
 (function () {
   var S = Site, projects = window.PROJECTS || [];
   S.addText({
-    tr: { "work.heading": "Seçili <em>işler</em>", "work.lead": "Kategoriye göre göz atın. Sıralama yok; dilediğiniz yerden başlayın.", "work.all": "Tümü", "work.live": "Canlı" },
-    en: { "work.heading": "Selected <em>work</em>", "work.lead": "Browse by category. No ranking; start wherever you like.", "work.all": "All", "work.live": "Live" }
+    tr: { "work.heading": "Seçili <em>işler</em>", "work.lead": "Kategoriye göre göz atın. Sıralama yok; dilediğiniz yerden başlayın.", "work.all": "Tümü", "work.live": "Canlı", "work.pdf": "PDF portfolyo indir" },
+    en: { "work.heading": "Selected <em>work</em>", "work.lead": "Browse by category. No ranking; start wherever you like.", "work.all": "All", "work.live": "Live", "work.pdf": "Download PDF portfolio" }
   });
 
   var keys = S.CATEGORIES.map(function (c) { return c.key; });
@@ -48,6 +48,17 @@
     grid.innerHTML = html;
     S.observe(grid.querySelectorAll(".reveal"));
   }
+
+  window.addEventListener("hashchange", function () {
+    var h = (location.hash || "").slice(1);
+    active = keys.indexOf(h) < 0 ? "all" : h;
+    renderTabs(); renderGrid();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* PDF portfolyo hazır olunca yolunu buraya yazın, ör. "/files/mehmet-akbas-portfolyo.pdf" */
+  var PORTFOLIO_PDF = "";
+  if (PORTFOLIO_PDF) { var pb = document.getElementById("pdfBtn"); pb.href = PORTFOLIO_PDF; pb.hidden = false; }
 
   S.onLang(function () { document.title = S.t("nav.work") + " · Mehmet Akbaş"; renderTabs(); renderGrid(); });
   S.init();

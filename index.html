@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mehmet Akbaş · Art Director / Grafik Tasarımcı</title>
-  <meta name="description" content="Mehmet Akbaş, Art Director / Grafik Tasarımcı. Ankara.">
+  <title>Mehmet Akbaş · Art Director &amp; Görsel İletişim Tasarımcısı</title>
+  <meta name="description" content="Mehmet Akbaş, Art Director &amp; Görsel İletişim Tasarımcısı. Ankara.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#2C2C2C">
   <script>
@@ -14,6 +14,11 @@
         document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
         var l = localStorage.getItem("lang");
         if (l) document.documentElement.setAttribute("lang", l);
+        /* Giriş animasyonu (oturumda bir kez). Kaldırmak için bu satırı ve intro.js'yi silin. */
+        if (!sessionStorage.getItem("introSeen") && !matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash) {
+          document.documentElement.classList.add("intro-pending");
+          setTimeout(function () { document.documentElement.classList.remove("intro-pending"); }, 4000);
+        }
       } catch (e) {}
     })();
   </script>
@@ -31,32 +36,33 @@
       var h = location.hash, m = /^#proje\/(.+)$/.exec(h);
       if (m) location.replace("/isler/" + m[1]);
       else if (h === "#projeler") location.replace("/isler");
-      else if (h === "#cv" || h === "#araclar" || h === "#iletisim") location.replace("/hakkimda" + h);
+      else if (h === "#iletisim") location.replace("/iletisim");
+      else if (h === "#cv" || h === "#araclar") location.replace("/hakkimda" + h);
     })();
   </script>
   <main>
     <section class="hero" id="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
       <canvas class="sketch" id="sketch" aria-hidden="true"></canvas>
-      <h1 class="reveal"><span class="h-sans">Mehmet</span> <span class="h-serif">Akbaş</span></h1>
-      <p class="hero-title reveal" data-i18n="title">Art Director / Grafik Tasarımcı</p>
-      <p class="hero-meta reveal"><span class="dot"></span><span data-i18n="hero.meta">Kurumsal yayın · Etkinlik · Fuar · İnfografik — Ankara</span></p>
+      <h1 class="reveal"><span class="h-sans">Mehmet</span> <span class="h-serif" id="heroAkbas">Akbaş</span></h1>
+      <p class="hero-title reveal" data-i18n="title">Art Director &amp; Görsel İletişim Tasarımcısı</p>
       <p class="sketch-hint" id="sketchHint" aria-hidden="true"><span class="hint-mouse" data-i18n="hero.hintMouse">Çizmek için tıklayıp sürükleyin</span><span class="hint-touch" data-i18n="hero.hintTouch">Çizmek için basılı tutup sürükleyin</span></p>
-      <nav class="hero-links reveal" aria-label="Sayfalar">
-        <a href="/isler"><span data-i18n="nav.work">İşler</span> <i>→</i></a>
-        <a href="/hakkimda"><span data-i18n="nav.about">Hakkımda</span> <i>→</i></a>
-      </nav>
+      <a class="scroll-cue" href="#one-cikan" aria-label="Öne çıkan işler"><span></span></a>
+    </section>
+
+    <section class="section" id="one-cikan">
+      <div class="section-head row reveal">
+        <h2 data-i18n-html="home.featured">Öne çıkan <em>işler</em></h2>
+        <a class="more-link" href="/isler"><span data-i18n="nav.allWork">Tüm işler</span> <i>→</i></a>
+      </div>
+      <div class="grid four" id="featured"></div>
     </section>
   </main>
 
   <footer id="site-footer"></footer>
-  <script>
-    Site.addText({
-      tr: { "hero.meta": "Kurumsal yayın · Etkinlik · Fuar · İnfografik — Ankara", "hero.hintMouse": "Çizmek için tıklayıp sürükleyin", "hero.hintTouch": "Çizmek için basılı tutup sürükleyin" },
-      en: { "hero.meta": "Corporate publishing · Events · Fairs · Infographics — Ankara", "hero.hintMouse": "Click and drag to draw", "hero.hintTouch": "Press, hold and drag to draw" }
-    });
-    Site.onLang(function () { document.title = "Mehmet Akbaş · " + Site.t("title"); });
-    Site.init();
-  </script>
+  <script src="/data/projects.js"></script>
+  <script src="/js/home.js"></script>
   <script src="/js/sketch.js"></script>
+  <script src="/js/intro.js"></script>
 </body>
 </html>

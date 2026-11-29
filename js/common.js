@@ -9,12 +9,12 @@
 
   /* ---------- Kategoriler (sıralama yok) ---------- */
   var CATEGORIES = [
-    { key: "kurumsal-yayin", art: "kurumsal-yayin", tr: "Kurumsal Yayın", en: "Corporate Publishing", cap: { tr: "Sayfalar dizgide.", en: "Pages in layout." } },
-    { key: "etkinlik-fuar", art: "fuar-stand", tr: "Etkinlik ve Fuar", en: "Events & Fairs", cap: { tr: "Stand kuruluyor.", en: "Stand under construction." } },
-    { key: "kolaj-editoryal", art: "kolaj", tr: "Kolaj ve Editoryal", en: "Collage & Editorial", cap: { tr: "Parçalar bir araya geliyor.", en: "Pieces coming together." } },
-    { key: "infografik-harita", art: "harita", tr: "İnfografik ve Harita", en: "Infographics & Maps", cap: { tr: "Rota çiziliyor.", en: "Plotting the route." } },
-    { key: "marka-logo", art: "branding", tr: "Marka ve Logo", en: "Brand & Logo", cap: { tr: "Kimlik şekilleniyor.", en: "Identity taking shape." } },
-    { key: "dijital-interaktif", art: "interaktif", tr: "Dijital ve İnteraktif", en: "Digital & Interactive", cap: { tr: "Dokunmatik deneyim hazırlanıyor.", en: "Touch experience in progress." } }
+    { key: "editoryal-tasarim", art: "kurumsal-yayin", tr: "Editoryal Tasarım", en: "Editorial Design", cap: { tr: "Sayfalar dizgide.", en: "Pages in layout." } },
+    { key: "gorsel-kimlik", art: "branding", tr: "Marka ve Görsel Kimlik", en: "Visual Identity", cap: { tr: "Kimlik şekilleniyor.", en: "Identity taking shape." } },
+    { key: "etkinlik-mekansal", art: "fuar-stand", tr: "Etkinlik ve Mekânsal Tasarım", en: "Event & Spatial Design", cap: { tr: "Stand kuruluyor.", en: "Stand under construction." } },
+    { key: "infografik", art: "infografik", tr: "İnfografik", en: "Infographics", cap: { tr: "Veriler şekilleniyor.", en: "Data taking shape." } },
+    { key: "gorsel-hikaye", art: "kolaj", tr: "Görsel Hikâye Anlatımı", en: "Visual Storytelling", cap: { tr: "Parçalar bir araya geliyor.", en: "Pieces coming together." } },
+    { key: "dijital-tasarim", art: "interaktif", tr: "Dijital Tasarım", en: "Digital Design", cap: { tr: "Dokunmatik deneyim hazırlanıyor.", en: "Touch experience in progress." } }
   ];
 
   /* ---------- Kategori çizimleri (tek çizgi, el çizimi tarzı) ----------
@@ -47,6 +47,12 @@
       '<path class="g" d="M78 80 L90 80 M95 80 L107 80"/>' +
       '<path class="i" d="M164 116 L112 64"/>' +
       '<path class="i" d="M112 64 Q108 60 111 57 Q114 55 117 59"/>',
+    "infografik":
+      '<path class="i" d="M38 28 L38 118 L166 118"/>' +
+      '<path class="t bold" d="M56 117 L56 82 M74 117 L74 62 M92 117 L92 90"/>' +
+      '<circle class="i" cx="134" cy="62" r="22"/>' +
+      '<path class="gf" d="M134 62 L134 40 A22 22 0 0 1 155 69 Z"/>' +
+      '<path class="i thin" d="M112 104 L156 104 M112 111 L144 111"/>',
     "harita":
       '<path class="i" d="M28 40 L74 30 L126 42 L172 32 L172 112 L126 122 L74 110 L28 120 Z"/>' +
       '<path class="i thin" d="M74 30 L74 110 M126 42 L126 122"/>' +
@@ -79,14 +85,14 @@
   /* ---------- Ortak metinler ---------- */
   var TEXT = {
     tr: {
-      "nav.work": "İşler", "nav.about": "Hakkımda", "nav.home": "Ana sayfa",
-      "title": "Art Director / Grafik Tasarımcı",
-      "footer.top": "Başa dön ↑"
+      "nav.work": "İşler", "nav.about": "Hakkımda", "nav.contact": "İletişim", "nav.home": "Ana sayfa", "nav.allWork": "Tüm işler",
+      "title": "Art Director & Görsel İletişim Tasarımcısı",
+      "footer.top": "Başa dön ↑", "footer.lang": "English"
     },
     en: {
-      "nav.work": "Work", "nav.about": "About", "nav.home": "Home",
-      "title": "Art Director / Graphic Designer",
-      "footer.top": "Back to top ↑"
+      "nav.work": "Work", "nav.about": "About", "nav.contact": "Contact", "nav.home": "Home", "nav.allWork": "All work",
+      "title": "Art Director & Visual Communication Designer",
+      "footer.top": "Back to top ↑", "footer.lang": "Türkçe"
     }
   };
   function addText(extra) {
@@ -109,8 +115,12 @@
     header.innerHTML =
       '<a class="logo" href="/">Mehmet <em>Akbaş</em></a>' +
       '<nav class="nav" id="nav">' +
-        '<a href="/isler"' + (page === "work" || page === "project" ? ' aria-current="page"' : "") + ' data-i18n="nav.work">' + t("nav.work") + "</a>" +
+        '<div class="nav-item has-drop">' +
+          '<a href="/isler"' + (page === "work" || page === "project" ? ' aria-current="page"' : "") + ' data-i18n="nav.work">' + t("nav.work") + "</a>" +
+          '<div class="drop" id="navDrop"></div>' +
+        "</div>" +
         '<a href="/hakkimda"' + (page === "about" ? ' aria-current="page"' : "") + ' data-i18n="nav.about">' + t("nav.about") + "</a>" +
+        '<a href="/iletisim"' + (page === "contact" ? ' aria-current="page"' : "") + ' data-i18n="nav.contact">' + t("nav.contact") + "</a>" +
       "</nav>" +
       '<div class="controls">' +
         '<button class="lang-btn" id="langBtn" type="button" aria-label="Dil / Language"><span data-lang="tr">TR</span><span class="sep">/</span><span data-lang="en">EN</span></button>' +
@@ -124,8 +134,17 @@
   defs.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>';
   document.body.insertBefore(defs.firstChild, document.body.firstChild);
 
+  /* ---------- İşler açılır menüsü: kategoriler ve küçük çizimleri ---------- */
+  function renderDrop() {
+    var d = document.getElementById("navDrop");
+    if (!d) return;
+    d.innerHTML = CATEGORIES.map(function (c) {
+      return '<a class="drop-link" href="/isler#' + c.key + '"><span class="drop-art">' + artFor(c) + "</span><span>" + esc(c[lang]) + "</span></a>";
+    }).join("") + '<a class="drop-all" href="/isler">' + esc(t("nav.allWork")) + " →</a>";
+  }
+
   /* ---------- Dil ---------- */
-  var langHooks = [];
+  var langHooks = [renderDrop];
   function onLang(fn) { langHooks.push(fn); }
   function applyLang() {
     root.setAttribute("lang", lang);
@@ -150,8 +169,14 @@
     var footer = document.getElementById("site-footer");
     if (footer) {
       footer.className = "site-footer";
-      footer.innerHTML = "<span>© 2026 Mehmet Akbaş</span>" +
-        '<span class="f-links"><a href="mailto:makbasonline@gmail.com">makbasonline@gmail.com</a><a href="#site-header" data-i18n="footer.top">' + t("footer.top") + "</a></span>";
+      footer.innerHTML =
+        '<div class="f-main"><a class="f-mail" href="mailto:makbasonline@gmail.com">makbasonline@gmail.com</a>' +
+        '<span class="f-links"><a href="https://www.linkedin.com/in/akbasmehmet" target="_blank" rel="noopener">LinkedIn ↗</a>' +
+        '<a href="https://www.behance.net/akbasmehmet" target="_blank" rel="noopener">Behance ↗</a></span></div>' +
+        '<div class="f-sub"><span>© 2026 Mehmet Akbaş</span><span class="f-links">' +
+        '<button type="button" class="f-lang" id="fLang" data-i18n="footer.lang">' + t("footer.lang") + "</button>" +
+        '<a href="#site-header" data-i18n="footer.top">' + t("footer.top") + "</a></span></div>";
+      document.getElementById("fLang").addEventListener("click", function () { document.getElementById("langBtn").click(); });
     }
     document.getElementById("langBtn").addEventListener("click", function () {
       lang = lang === "tr" ? "en" : "tr"; save("lang", lang); applyLang();
@@ -163,7 +188,13 @@
     var menuBtn = document.getElementById("menuBtn");
     function setMenu(open) { document.body.classList.toggle("menu-open", open); menuBtn.setAttribute("aria-expanded", open ? "true" : "false"); }
     menuBtn.addEventListener("click", function () { setMenu(!document.body.classList.contains("menu-open")); });
-    document.querySelectorAll(".nav a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.querySelectorAll(".nav").forEach(function (n) { n.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); }); });
+    /* Dokunmatik geniş ekran (tablet): İşler'e ilk dokunuş menüyü açar, ikinci dokunuş sayfaya gider */
+    var drop = document.querySelector(".has-drop");
+    if (drop) drop.firstChild.addEventListener("click", function (e) {
+      if (window.matchMedia("(hover: none) and (min-width: 801px)").matches && !drop.classList.contains("open")) { e.preventDefault(); drop.classList.add("open"); }
+    });
+    document.addEventListener("click", function (e) { if (drop && !e.target.closest(".has-drop")) drop.classList.remove("open"); });
     applyLang();
     observe(document.querySelectorAll("main .reveal:not(.card)"));
   }

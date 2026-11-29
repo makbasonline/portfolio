@@ -6,12 +6,12 @@
   Görselleri /projects/<id>/ klasörüne koyun.
 
   "category" şu anahtarlardan biri olmalı:
-    kurumsal-yayin, etkinlik-fuar, kolaj-editoryal, infografik-harita, marka-logo, dijital-interaktif
+    editoryal-tasarim, gorsel-kimlik, etkinlik-mekansal, infografik, gorsel-hikaye, dijital-tasarim
 
   Şablon:
   {
     id: "ornek-proje",                         // adreste görünür: /isler/ornek-proje
-    category: "kurumsal-yayin",
+    category: "editoryal-tasarim",
     year: 2025,
     cover: "/projects/ornek-proje/kapak.jpg",  // kart ve sayfa kapağı
     title: { tr: "Proje adı", en: "Project title" },
@@ -39,7 +39,7 @@
 window.PROJECTS = [
   {
     id: "elder-cop31-kiosk",
-    category: "dijital-interaktif",
+    category: "dijital-tasarim",
     year: 2026,
     cover: "/projects/elder-cop31-kiosk/cover.jpg",
     title: { tr: "Elder · COP31 Kiosk Sunumu", en: "Elder · COP31 Kiosk Presentation" },

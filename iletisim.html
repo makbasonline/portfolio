@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İletişim · Mehmet Akbaş</title>
+  <meta name="description" content="Mehmet Akbaş — iletişim: makbasonline@gmail.com">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#2C2C2C">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+        var l = localStorage.getItem("lang");
+        if (l) document.documentElement.setAttribute("lang", l);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="contact">
+  <header id="site-header"></header>
+  <script src="/js/common.js"></script>
+  <main>
+    <!-- İLETİŞİM -->
+    <section class="section contact page-top" id="iletisim">
+      <div class="section-head reveal">
+        <h1 class="page-title" data-i18n-html="contact.heading">İletişim</h1>
+      </div>
+      <a class="big-mail reveal" href="mailto:makbasonline@gmail.com">makbasonline@gmail.com</a>
+      <ul class="contact-list reveal">
+        <li><span data-i18n="contact.location">Konum</span><p>Çankaya, Ankara</p></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/akbasmehmet" target="_blank" rel="noopener">in/akbasmehmet ↗</a></li>
+        <li><span>Behance</span><a href="https://www.behance.net/akbasmehmet" target="_blank" rel="noopener">behance.net/akbasmehmet ↗</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script>
+    Site.addText({
+      tr: { "contact.heading": "İletişim", "contact.location": "Konum" },
+      en: { "contact.heading": "Contact", "contact.location": "Location" }
+    });
+    Site.onLang(function () { document.title = Site.t("contact.heading") + " · Mehmet Akbaş"; });
+    Site.init();
+  </script>
+</body>
+</html>

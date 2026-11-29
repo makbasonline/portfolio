@@ -12,8 +12,8 @@
 
   Site.addText({
     tr: {
-      "about.heading": "Hakkımda", "cv.pdf": "CV'yi indir (PDF)",
-      "cv.heading": "Deneyim ve <em>eğitim</em>",
+      "about.heading": "Hakkımda", "cv.pdf": "CV indir",
+      "cv.heading": "Deneyim ve <em>Eğitim</em>",
       "cv.about": "Çizime ve görsel tasarıma ilgim küçük yaşlarda başladı. Zamanla bu ilgimi farklı alanlarda edindiğim bilgilerle ve araştırmaya olan merakımla birleştirdim. Bugün ağırlıklı olarak kurumsal iletişim, görsel kimlik, yayın ve etkinlik tasarımı üzerine çalışıyor; tasarım ekiplerinin ve yaratıcı süreçlerin yönetiminde görev alıyorum.",
       "cv.experience": "Deneyim", "cv.education": "Eğitim",
       "cv.now": "Günümüz", "cv.ongoing": "Devam ediyor", "cv.passive": "Pasif öğrenci",
@@ -34,7 +34,7 @@
       "cv.ed2": "İngiliz Dili ve Edebiyatı", "cv.ed2.org": "Ankara Üniversitesi",
       "cv.ed3": "Uluslararası İlişkiler", "cv.ed3.org": "Gazi Üniversitesi",
       "cv.note": "PDF olarak indirilebilir CV yakında burada.",
-      "tools.heading": "Kullandığım <em>araçlar</em>",
+      "tools.heading": "Araçlar",
       "tools.lead": "Tasarımdan ekip çalışmasına, her gün kullandığım programlar.",
       "tools.design": "Tasarım", "tools.ai": "Yapay zekâ", "tools.productivity": "Ekip çalışması ve üretkenlik",
       "tools.platforms": "Platformlar", "tools.language": "Dil", "tools.basic": "temel",
@@ -42,8 +42,8 @@
       "contact.heading": "İletişim", "contact.location": "Konum"
     },
     en: {
-      "about.heading": "About", "cv.pdf": "Download CV (PDF)",
-      "cv.heading": "Experience &amp; <em>education</em>",
+      "about.heading": "About", "cv.pdf": "Download CV",
+      "cv.heading": "Experience &amp; <em>Education</em>",
       "cv.about": "My interest in drawing and visual design began at a young age. Over time I combined it with knowledge from different fields and a curiosity for research. Today I focus mainly on corporate communication, visual identity, publishing and event design, and I take part in leading design teams and creative processes.",
       "cv.experience": "Experience", "cv.education": "Education",
       "cv.now": "Present", "cv.ongoing": "Ongoing", "cv.passive": "On leave",
@@ -64,7 +64,7 @@
       "cv.ed2": "English Language and Literature", "cv.ed2.org": "Ankara University",
       "cv.ed3": "International Relations", "cv.ed3.org": "Gazi University",
       "cv.note": "A downloadable PDF CV will be here soon.",
-      "tools.heading": "Tools I <em>use</em>",
+      "tools.heading": "Tools",
       "tools.lead": "From design to teamwork, the software I use every day.",
       "tools.design": "Design", "tools.ai": "AI", "tools.productivity": "Collaboration & productivity",
       "tools.platforms": "Platforms", "tools.language": "Language", "tools.basic": "basic",
