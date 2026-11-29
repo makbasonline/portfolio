@@ -154,7 +154,7 @@
       "contact.heading": "İletişim", "contact.location": "Konum",
       "footer.top": "Başa dön ↑",
       "project.live": "Canlı", "project.hint": "Sunum burada çalışıyor; dokunarak ya da tıklayarak gezinebilirsiniz.",
-      "project.full": "Tam ekranda aç", "project.close": "Kapat",
+      "project.full": "Tam ekran", "project.page": "Ayrı sayfada aç", "project.close": "Kapat",
       "spec.client": "Müşteri", "spec.role": "Rol", "spec.software": "Araçlar", "spec.size": "Format", "spec.date": "Tarih"
     },
     en: {
@@ -194,7 +194,7 @@
       "contact.heading": "Contact", "contact.location": "Location",
       "footer.top": "Back to top ↑",
       "project.live": "Live", "project.hint": "The presentation runs right here; tap or click to explore.",
-      "project.full": "Open full screen", "project.close": "Close",
+      "project.full": "Full screen", "project.page": "Open in new page", "project.close": "Close",
       "spec.client": "Client", "spec.role": "Role", "spec.software": "Tools", "spec.size": "Format", "spec.date": "Date"
     }
   };
@@ -310,7 +310,9 @@
       "<h2>" + esc(pick(p.title)) + "</h2><p class=\"pm-sum\">" + esc(pick(p.summary)) + "</p></div>";
     if (p.embed) {
       html += '<div class="pm-embed"><iframe src="' + esc(p.embed) + '" title="' + esc(pick(p.title)) + '" allow="fullscreen" loading="lazy"></iframe></div>' +
-        '<div class="pm-actions"><p class="pm-hint">' + esc(t("project.hint")) + '</p><a class="pm-open" href="' + esc(p.embed) + '" target="_blank" rel="noopener">' + esc(t("project.full")) + " ↗</a></div>";
+        '<div class="pm-actions"><p class="pm-hint">' + esc(t("project.hint")) + '</p><div class="pm-btns">' +
+        '<a class="pm-page" href="' + esc(p.embed) + '" target="_blank" rel="noopener">' + esc(t("project.page")) + ' ↗</a>' +
+        '<button class="pm-open" type="button" data-fs="' + esc(p.embed) + '">' + esc(t("project.full")) + "</button></div></div>";
     } else if (p.cover) {
       html += '<div class="pm-embed"><img src="' + esc(p.cover) + '" alt=""></div>';
     }
@@ -345,9 +347,24 @@
     try { history.replaceState(null, "", "#projeler"); } catch (e) {}
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
+  /* Gerçek tam ekran: tarayıcı çubukları kalkar. Desteklemeyen cihazda (iPhone) sunum ayrı sayfada açılır. */
+  modal.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-fs]");
+    if (!b) return;
+    var box = modal.querySelector(".pm-embed");
+    var req = box && (box.requestFullscreen || box.webkitRequestFullscreen);
+    if (req && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+      try {
+        var r = req.call(box);
+        if (r && r.catch) r.catch(function () { window.open(b.getAttribute("data-fs"), "_blank", "noopener"); });
+      } catch (x) { window.open(b.getAttribute("data-fs"), "_blank", "noopener"); }
+    } else {
+      window.open(b.getAttribute("data-fs"), "_blank", "noopener");
+    }
+  });
   modal.querySelector(".pm-close").addEventListener("click", closeProject);
   modal.addEventListener("click", function (e) { if (e.target === modal) closeProject(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeProject(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !(document.fullscreenElement || document.webkitFullscreenElement)) closeProject(); });
 
   /* ---------- Logo şeridi ---------- */
   function renderMarquee() {
