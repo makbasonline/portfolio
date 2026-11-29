@@ -1,18 +1,17 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mehmet Akbaş · Art Director / Grafik Tasarımcı</title>
   <meta name="description" content="Mehmet Akbaş, Art Director / Grafik Tasarımcı. Ankara.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#2C2C2C" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#2C2C2C">
   <script>
     (function () {
       try {
         var t = localStorage.getItem("theme");
-        if (t) document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
         var l = localStorage.getItem("lang");
         if (l) document.documentElement.setAttribute("lang", l);
       } catch (e) {}
