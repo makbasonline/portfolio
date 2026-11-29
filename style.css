@@ -122,6 +122,21 @@ html[lang="en"] .lang-btn [data-lang="en"] { color: var(--fg); font-weight: 500;
   padding: 96px var(--gutter) 80px;
   position: relative;
 }
+/* Ana sayfa çizim alanı */
+:root { --draw: var(--terra); }
+:root[data-theme="dark"] { --draw: var(--green); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --draw: var(--green); } }
+.hero { cursor: crosshair; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.hero > :not(.sketch) { position: relative; z-index: 1; }
+.hero .scroll-cue { position: absolute; }
+.sketch { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hero h1, .hero p { pointer-events: none; }
+.sketch-hint { position: absolute !important; bottom: 100px; left: 0; right: 0; font-family: var(--f-serif); font-style: italic; font-size: 0.875rem; color: var(--muted); opacity: 0; transition: opacity 1s ease; }
+.sketch-hint.show { opacity: .8; }
+.sketch-hint.gone { opacity: 0; }
+.hint-touch { display: none; }
+@media (hover: none) { .hint-mouse { display: none; } .hint-touch { display: inline; } }
+
 .hero h1 { font-size: clamp(3.25rem, 12vw, 9rem); line-height: 1; letter-spacing: -0.04em; }
 .h-sans { font-family: var(--f-head); font-weight: 500; }
 .h-serif { font-family: var(--f-serif); font-style: italic; font-weight: 300; letter-spacing: -0.03em; color: var(--terra); }
@@ -200,6 +215,19 @@ html[lang="en"] .lang-btn [data-lang="en"] { color: var(--fg); font-weight: 500;
 .card.in .art .dash { opacity: 1; }
 
 /* ---------- CV ---------- */
+/* Hakkımda: küçük portre */
+.about { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 3vw, 40px); align-items: start; margin-bottom: clamp(48px, 7vw, 96px); }
+.about .editorial { margin-bottom: 0; }
+.portrait { width: clamp(72px, 9vw, 112px); height: auto; overflow: visible; margin-top: 4px; }
+.portrait * { stroke: var(--fg); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.portrait .p-ink, .portrait .p-brow { fill: none; }
+.portrait .p-brow { stroke: #6B4A35; stroke-width: 2.2; }
+.portrait .p-skin { fill: #F3D9C4; }
+.portrait .p-hair { fill: #6B4A35; }
+.portrait .p-beard { fill: var(--terra); }
+.portrait .p-eye { fill: var(--black); stroke: none; }
+@media (max-width: 580px) { .about { grid-template-columns: 1fr; } }
+
 .editorial {
   font-family: var(--f-serif); font-weight: 300;
   font-size: clamp(1.375rem, 2.6vw, 2rem); line-height: 1.4; letter-spacing: -0.01em;
