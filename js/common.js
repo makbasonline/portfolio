@@ -105,6 +105,12 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function url(p) { return !p ? "" : (/^(https?:)?\/\//.test(p) || p.charAt(0) === "/") ? p : "/" + p; }
   function category(key) { return CATEGORIES.filter(function (c) { return c.key === key; })[0]; }
+  /* Numaralı küçük etiket: "01 / Editoryal Tasarım" */
+  function num(cat) { var i = CATEGORIES.indexOf(cat); return i < 0 ? "" : (i < 9 ? "0" : "") + (i + 1); }
+  function tag(cat, extra) {
+    if (!cat) return "";
+    return '<span class="tag"><b>' + num(cat) + "</b> / " + esc(cat[lang]) + (extra ? " · " + esc(extra) : "") + "</span>";
+  }
 
   /* ---------- Menü ---------- */
   var ICON_MOON = '<svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
@@ -139,7 +145,7 @@
     var d = document.getElementById("navDrop");
     if (!d) return;
     d.innerHTML = CATEGORIES.map(function (c) {
-      return '<a class="drop-link" href="/isler#' + c.key + '"><span class="drop-art">' + artFor(c) + "</span><span>" + esc(c[lang]) + "</span></a>";
+      return '<a class="drop-link" href="/isler#' + c.key + '"><span class="drop-art">' + artFor(c) + '</span><span><b class="drop-num">' + num(c) + "</b>" + esc(c[lang]) + "</span></a>";
     }).join("") + '<a class="drop-all" href="/isler">' + esc(t("nav.allWork")) + " →</a>";
   }
 
@@ -200,7 +206,7 @@
   }
 
   window.Site = {
-    CATEGORIES: CATEGORIES, category: category, artFor: artFor,
+    CATEGORIES: CATEGORIES, category: category, num: num, tag: tag, artFor: artFor,
     t: t, pick: pick, esc: esc, url: url, addText: addText, onLang: onLang, observe: observe,
     lang: function () { return lang; }, init: init,
     reduced: !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)

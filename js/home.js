@@ -14,7 +14,7 @@
       var media = p.cover ? '<img src="' + S.esc(S.url(p.cover)) + '" alt="" loading="lazy">' : S.artFor(cat);
       return '<a class="card is-project reveal" href="/isler/' + S.esc(p.id) + '"><div class="card-media">' + media +
         (p.embed ? '<span class="badge">' + S.esc(S.t("work.live")) + "</span>" : "") + "</div>" +
-        '<div class="card-body"><div><h3>' + S.esc(S.pick(p.title)) + "</h3><p>" + S.esc(cat ? cat[S.lang()] : "") + "</p></div>" +
+        '<div class="card-body"><div>' + S.tag(cat) + '<h3>' + S.esc(S.pick(p.title)) + "</h3>" + (S.pick(p.summary) ? "<p>" + S.esc(S.pick(p.summary)) + "</p>" : "") + "</div>" +
         (p.year ? '<span class="year">' + S.esc(p.year) + "</span>" : "") + "</div></a>";
     });
     /* eksik kalan yerleri boş kategorilerin çizimleriyle doldur */
@@ -22,7 +22,7 @@
     S.CATEGORIES.forEach(function (c) {
       if (html.length >= 4 || used.indexOf(c.key) >= 0) return;
       html.push('<a class="card is-placeholder reveal" href="/isler#' + c.key + '"><div class="card-media">' + S.artFor(c) + "</div>" +
-        '<div class="card-body"><div><h3>' + S.esc(c[S.lang()]) + '</h3><p class="cap">' + S.esc(S.pick(c.cap)) + "</p></div></div></a>");
+        '<div class="card-body"><div><span class="tag"><b>' + S.num(c) + '</b></span><h3>' + S.esc(c[S.lang()]) + '</h3><p class="cap">' + S.esc(S.pick(c.cap)) + "</p></div></div></a>");
     });
     var g = document.getElementById("featured");
     g.innerHTML = html.join("");

@@ -50,7 +50,7 @@
     var keepFrame = main.querySelector(".p-embed");
     var html = '<article class="section page-top p-case">' +
       '<a class="p-back reveal" href="/isler' + (cat ? "#" + cat.key : "") + '">' + S.esc(S.t("p.back")) + "</a>" +
-      '<header class="p-head reveal"><p class="p-cat">' + S.esc(cat ? cat[S.lang()] : "") + (p.year ? " · <em>" + S.esc(p.year) + "</em>" : "") + "</p>" +
+      '<header class="p-head reveal"><p class="p-cat">' + S.tag(cat, p.year) + "</p>" +
       '<h1 class="page-title">' + S.esc(S.pick(p.title)) + "</h1>" +
       (S.pick(p.summary) ? '<p class="p-sum">' + S.esc(S.pick(p.summary)) + "</p>" : "") + "</header>";
 

@@ -14,7 +14,7 @@
     var tabs = document.getElementById("tabs");
     var list = [{ key: "all", tr: S.t("work.all"), en: S.t("work.all") }].concat(S.CATEGORIES);
     tabs.innerHTML = list.map(function (c) {
-      return '<button class="tab" role="tab" type="button" data-key="' + c.key + '" aria-selected="' + (c.key === active) + '">' + S.esc(c[S.lang()]) + "</button>";
+      return '<button class="tab" role="tab" type="button" data-key="' + c.key + '" aria-selected="' + (c.key === active) + '">' + (S.num(c) ? '<b class="tab-num">' + S.num(c) + "</b>" : "") + S.esc(c[S.lang()]) + "</button>";
     }).join("");
     tabs.querySelectorAll(".tab").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -29,13 +29,13 @@
     var media = p.cover ? '<img src="' + S.esc(S.url(p.cover)) + '" alt="" loading="lazy">' : S.artFor(cat);
     return '<a class="card is-project reveal" href="/isler/' + S.esc(p.id) + '">' +
       '<div class="card-media">' + media + (p.embed ? '<span class="badge">' + S.esc(S.t("work.live")) + "</span>" : "") + "</div>" +
-      '<div class="card-body"><div><h3>' + S.esc(S.pick(p.title)) + "</h3><p>" + S.esc(S.pick(p.summary) || cat[S.lang()]) + "</p></div>" +
+      '<div class="card-body"><div>' + S.tag(cat) + '<h3>' + S.esc(S.pick(p.title)) + "</h3><p>" + S.esc(S.pick(p.summary) || cat[S.lang()]) + "</p></div>" +
       (p.year ? '<span class="year">' + S.esc(p.year) + "</span>" : "") + "</div></a>";
   }
   function placeholderFor(cat) {
     return '<article class="card is-placeholder reveal">' +
       '<div class="card-media">' + S.artFor(cat) + "</div>" +
-      '<div class="card-body"><div><h3>' + S.esc(cat[S.lang()]) + '</h3><p class="cap">' + S.esc(S.pick(cat.cap)) + "</p></div></div></article>";
+      '<div class="card-body"><div><span class="tag"><b>' + S.num(cat) + '</b></span><h3>' + S.esc(cat[S.lang()]) + '</h3><p class="cap">' + S.esc(S.pick(cat.cap)) + "</p></div></div></article>";
   }
   function renderGrid() {
     var grid = document.getElementById("grid");
