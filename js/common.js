@@ -105,11 +105,11 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function url(p) { return !p ? "" : (/^(https?:)?\/\//.test(p) || p.charAt(0) === "/") ? p : "/" + p; }
   function category(key) { return CATEGORIES.filter(function (c) { return c.key === key; })[0]; }
-  /* Numaralı küçük etiket: "01 / Editoryal Tasarım" */
+  /* Küçük kategori etiketi */
   function num(cat) { var i = CATEGORIES.indexOf(cat); return i < 0 ? "" : (i < 9 ? "0" : "") + (i + 1); }
   function tag(cat, extra) {
     if (!cat) return "";
-    return '<span class="tag"><b>' + num(cat) + "</b> / " + esc(cat[lang]) + (extra ? " · " + esc(extra) : "") + "</span>";
+    return '<span class="tag">' + esc(cat[lang]) + (extra ? " · <em>" + esc(extra) + "</em>" : "") + "</span>";
   }
 
   /* ---------- Menü ---------- */
@@ -145,7 +145,7 @@
     var d = document.getElementById("navDrop");
     if (!d) return;
     d.innerHTML = CATEGORIES.map(function (c) {
-      return '<a class="drop-link" href="/isler#' + c.key + '"><span class="drop-art">' + artFor(c) + '</span><span><b class="drop-num">' + num(c) + "</b>" + esc(c[lang]) + "</span></a>";
+      return '<a class="drop-link" href="/isler#' + c.key + '"><span class="drop-art">' + artFor(c) + '</span><span>' + esc(c[lang]) + "</span></a>";
     }).join("") + '<a class="drop-all" href="/isler">' + esc(t("nav.allWork")) + " →</a>";
   }
 

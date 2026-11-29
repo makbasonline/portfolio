@@ -22,7 +22,7 @@
     S.CATEGORIES.forEach(function (c) {
       if (html.length >= 4 || used.indexOf(c.key) >= 0) return;
       html.push('<a class="card is-placeholder reveal" href="/isler#' + c.key + '"><div class="card-media">' + S.artFor(c) + "</div>" +
-        '<div class="card-body"><div><span class="tag"><b>' + S.num(c) + '</b></span><h3>' + S.esc(c[S.lang()]) + '</h3><p class="cap">' + S.esc(S.pick(c.cap)) + "</p></div></div></a>");
+        '<div class="card-body"><div><h3>' + S.esc(c[S.lang()]) + '</h3><p class="cap">' + S.esc(S.pick(c.cap)) + "</p></div></div></a>");
     });
     var g = document.getElementById("featured");
     g.innerHTML = html.join("");

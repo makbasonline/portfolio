@@ -1,5 +1,5 @@
 /* Sağ kenarda el çizimi perde ipi: sayfa kaydıkça aşağı çekilir.
-   Tutulan noktada küçük manga tarzı bir "splash" çıkar. Kaldırmak için
+   Tutulan noktaya ileride el çizimi gelecek. Kaldırmak için
    sayfalardaki cord.js satırını silmeniz yeterli. */
 (function () {
   var NS = "http://www.w3.org/2000/svg";
@@ -13,11 +13,7 @@
         '<path class="cord-line" d=""/>' +
         '<path class="cord-beads" d=""/>' +
         '<g class="cord-pull">' +
-          '<g class="cord-splash">' +
-            '<path d="M0-19 L4-8 L15-12 L8-3 L19 3 L7 5 L10 17 L1 8 L-6 18 L-6 6 L-18 8 L-9-1 L-17-11 L-5-8 Z"/>' +
-            '<path class="sp-l" d="M-24-14 L-29-17 M25-12 L30-15 M24 14 L29 17 M-23 15 L-28 19"/>' +
-          "</g>" +
-          '<path class="cord-handle" d="M0 -2 C-4.5 2 -5.5 9 -4.5 14 C-3.5 18.5 3.5 18.5 4.5 14 C5.5 9 4.5 2 0 -2 Z"/>' +
+                    '<path class="cord-handle" d="M0 -2 C-4.5 2 -5.5 9 -4.5 14 C-3.5 18.5 3.5 18.5 4.5 14 C5.5 9 4.5 2 0 -2 Z"/>' +
           '<path class="cord-handle-mark" d="M-1.5 6 L-1.8 13"/>' +
         "</g>" +
       "</g>" +

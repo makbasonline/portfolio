@@ -14,7 +14,7 @@
     var tabs = document.getElementById("tabs");
     var list = [{ key: "all", tr: S.t("work.all"), en: S.t("work.all") }].concat(S.CATEGORIES);
     tabs.innerHTML = list.map(function (c) {
-      return '<button class="tab" role="tab" type="button" data-key="' + c.key + '" aria-selected="' + (c.key === active) + '">' + (S.num(c) ? '<b class="tab-num">' + S.num(c) + "</b>" : "") + S.esc(c[S.lang()]) + "</button>";
+      return '<button class="tab" role="tab" type="button" data-key="' + c.key + '" aria-selected="' + (c.key === active) + '">' + S.esc(c[S.lang()]) + "</button>";
     }).join("");
     tabs.querySelectorAll(".tab").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -35,7 +35,7 @@
   function placeholderFor(cat) {
     return '<article class="card is-placeholder reveal">' +
       '<div class="card-media">' + S.artFor(cat) + "</div>" +
-      '<div class="card-body"><div><span class="tag"><b>' + S.num(cat) + '</b></span><h3>' + S.esc(cat[S.lang()]) + '</h3><p class="cap">' + S.esc(S.pick(cat.cap)) + "</p></div></div></article>";
+      '<div class="card-body"><div><h3>' + S.esc(cat[S.lang()]) + '</h3><p class="cap">' + S.esc(S.pick(cat.cap)) + "</p></div></div></article>";
   }
   function renderGrid() {
     var grid = document.getElementById("grid");
