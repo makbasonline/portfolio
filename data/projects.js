@@ -1,35 +1,47 @@
 /*
   PROJELER
   --------
-  Yeni proje eklemek için aşağıdaki listeye bir blok kopyalayıp doldurmanız yeterli.
-  "category" alanı şu anahtarlardan biri olmalı:
-    kurumsal-yayin, etkinlik, fuar-stand, interaktif, infografik, harita,
-    freeze-frame, kolaj, branding, sosyal-medya, illustrasyon
+  Her proje kendi sayfasında açılır: www.akbasmehmet.com/isler/<id>
+  Yeni proje eklemek için aşağıdaki şablonu kopyalayıp doldurun. Boş bıraktığınız alanlar sitede görünmez.
+  Görselleri /projects/<id>/ klasörüne koyun.
 
-  Örnek:
+  "category" şu anahtarlardan biri olmalı:
+    kurumsal-yayin, etkinlik-fuar, kolaj-editoryal, infografik-harita, marka-logo, dijital-interaktif
+
+  Şablon:
   {
-    id: "ornek-proje",
+    id: "ornek-proje",                         // adreste görünür: /isler/ornek-proje
     category: "kurumsal-yayin",
     year: 2025,
-    cover: "images/ornek-proje/kapak.jpg",
+    cover: "/projects/ornek-proje/kapak.jpg",  // kart ve sayfa kapağı
     title: { tr: "Proje adı", en: "Project title" },
     summary: { tr: "Tek cümlelik açıklama.", en: "One-line description." },
     specs: {
-      role: { tr: "Sanat Yönetimi & Tasarım", en: "Art Direction & Design" },
-      software: "InDesign, Illustrator",
-      size: "A4, 100 sayfa",
+      client: "Müşteri adı",
+      role: { tr: "Sanat Yönetimi ve Tasarım", en: "Art Direction & Design" },
+      software: "InDesign, Illustrator, Photoshop",
+      size: { tr: "A4, 210 × 297 mm", en: "A4, 210 × 297 mm" },
+      pages: { tr: "100 sayfa", en: "100 pages" },
       date: "2025"
     },
-    // İsteğe bağlı: canlı açılan HTML işler için
-    embed: "projects/ornek-proje/sunum.html"
+    approach: {
+      tr: "Kısa yaklaşım paragrafı.\n\nBoş satırla yeni paragraf.",
+      en: "Short approach paragraph."
+    },
+    gallery: [
+      { src: "/projects/ornek-proje/01.jpg", caption: { tr: "Açıklama", en: "Caption" } },
+      { src: "/projects/ornek-proje/02.jpg", layout: "half" },   // "half": yan yana iki görsel
+      { src: "/projects/ornek-proje/03.jpg", layout: "half" }
+    ],
+    embed: "/projects/ornek-proje/sunum.html"  // yalnızca canlı HTML işler için
   },
 */
 window.PROJECTS = [
   {
     id: "elder-cop31-kiosk",
-    category: "interaktif",
+    category: "dijital-interaktif",
     year: 2026,
-    cover: "projects/elder-cop31-kiosk/cover.jpg",
+    cover: "/projects/elder-cop31-kiosk/cover.jpg",
     title: { tr: "Elder · COP31 Kiosk Sunumu", en: "Elder · COP31 Kiosk Presentation" },
     summary: {
       tr: "COP31 fuar standı için dokunmatik ekranda çalışan, iki dilli etkileşimli sunum.",
@@ -42,7 +54,7 @@ window.PROJECTS = [
       size: { tr: "1920 × 1080, dokunmatik kiosk ekranı", en: "1920 × 1080, touchscreen kiosk" },
       date: "2026"
     },
-    embed: "projects/elder-cop31-kiosk/kiosk.html"
+    embed: "/projects/elder-cop31-kiosk/kiosk.html"
   }
   // Boş kategoriler sitede çizimli kart olarak görünür.
 ];

@@ -1,0 +1,177 @@
+/* =========================================================
+   Ortak: menü, tema, dil, kaydırınca belirme, kategoriler.
+   Her sayfada <body> açılır açılmaz yüklenir; menüyü hemen çizer.
+   ========================================================= */
+(function () {
+  var root = document.documentElement;
+  var lang = root.getAttribute("lang") === "en" ? "en" : "tr";
+  var page = document.body.getAttribute("data-page") || "";
+
+  /* ---------- Kategoriler (sıralama yok) ---------- */
+  var CATEGORIES = [
+    { key: "kurumsal-yayin", art: "kurumsal-yayin", tr: "Kurumsal Yayın", en: "Corporate Publishing", cap: { tr: "Sayfalar dizgide.", en: "Pages in layout." } },
+    { key: "etkinlik-fuar", art: "fuar-stand", tr: "Etkinlik ve Fuar", en: "Events & Fairs", cap: { tr: "Stand kuruluyor.", en: "Stand under construction." } },
+    { key: "kolaj-editoryal", art: "kolaj", tr: "Kolaj ve Editoryal", en: "Collage & Editorial", cap: { tr: "Parçalar bir araya geliyor.", en: "Pieces coming together." } },
+    { key: "infografik-harita", art: "harita", tr: "İnfografik ve Harita", en: "Infographics & Maps", cap: { tr: "Rota çiziliyor.", en: "Plotting the route." } },
+    { key: "marka-logo", art: "branding", tr: "Marka ve Logo", en: "Brand & Logo", cap: { tr: "Kimlik şekilleniyor.", en: "Identity taking shape." } },
+    { key: "dijital-interaktif", art: "interaktif", tr: "Dijital ve İnteraktif", en: "Digital & Interactive", cap: { tr: "Dokunmatik deneyim hazırlanıyor.", en: "Touch experience in progress." } }
+  ];
+
+  /* ---------- Kategori çizimleri (tek çizgi, el çizimi tarzı) ----------
+     i = siyah/beyaz çizgi, t = kiremit, g = yeşil, tf/gf = dolgu */
+  var ART = {
+    "kurumsal-yayin":
+      '<path class="i" d="M40 45 Q70 37 100 48 Q130 37 160 45 L160 112 Q130 104 100 115 Q70 104 40 112 Z"/>' +
+      '<path class="i" d="M100 48 L100 115"/>' +
+      '<path class="i thin" d="M52 60 L88 63 M52 70 L88 73 M52 80 L88 83 M52 90 L76 92"/>' +
+      '<path class="t bold" d="M118 92 L118 80 M129 92 L129 68 M140 92 L140 75"/>' +
+      '<path class="g" d="M112 99 L150 96"/>' +
+      '<circle class="gf" cx="148" cy="60" r="3.5"/>',
+    "fuar-stand":
+      '<path class="i" d="M38 28 L162 28 L162 40 L38 40 Z"/>' +
+      '<path class="g" d="M56 34 L96 34"/>' +
+      '<circle class="gf" cx="48" cy="34" r="2.5"/>' +
+      '<path class="i" d="M42 40 L42 116 M158 40 L158 116"/>' +
+      '<path class="i" d="M28 118 Q100 114 172 118"/>' +
+      '<path class="i" d="M56 117 L56 94 L104 94 L104 117"/>' +
+      '<path class="i thin" d="M66 104 L94 104"/>' +
+      '<path class="t" d="M116 74 Q137 69 156 71 Q160 72 156 74 Q137 77 116 74 Z"/>' +
+      '<path class="t" d="M134 72 L128 86 L136 86 L144 73 M120 73 L116 64 L121 64 L127 71"/>' +
+      '<path class="i" d="M138 78 L138 98 M128 98 L148 98"/>',
+    "interaktif":
+      '<path class="i" d="M70 20 L130 20 Q133 20 133 23 L133 89 Q133 92 130 92 L70 92 Q67 92 67 89 L67 23 Q67 20 70 20 Z"/>' +
+      '<path class="i" d="M94 92 L90 122 M106 92 L110 122"/>' +
+      '<path class="i" d="M76 124 Q100 120 124 124"/>' +
+      '<circle class="t" cx="100" cy="54" r="7"/>' +
+      '<circle class="t thin" cx="100" cy="54" r="15"/>' +
+      '<path class="g" d="M78 80 L90 80 M95 80 L107 80"/>' +
+      '<path class="i" d="M164 116 L112 64"/>' +
+      '<path class="i" d="M112 64 Q108 60 111 57 Q114 55 117 59"/>',
+    "harita":
+      '<path class="i" d="M28 40 L74 30 L126 42 L172 32 L172 112 L126 122 L74 110 L28 120 Z"/>' +
+      '<path class="i thin" d="M74 30 L74 110 M126 42 L126 122"/>' +
+      '<path class="t dash" d="M50 98 Q88 44 142 60"/>' +
+      '<circle class="gf" cx="50" cy="98" r="4"/>' +
+      '<path class="g" d="M50 98 L50 110"/>' +
+      '<path class="i" d="M142 60 L154 54 L150 62 L156 70 L142 64 Z"/>',
+    "kolaj":
+      '<path class="i" d="M48 42 L118 34 L126 96 L56 104 Z"/>' +
+      '<path class="t" d="M94 60 L160 66 L154 120 L88 114 Z"/>' +
+      '<circle class="gf" cx="146" cy="40" r="7"/>' +
+      '<path class="i thin" d="M58 56 L104 50 M60 66 L98 62"/>' +
+      '<circle class="i" cx="38" cy="120" r="6"/>' +
+      '<circle class="i" cx="54" cy="128" r="6"/>' +
+      '<path class="i" d="M42 115 L78 92 M58 123 L78 100"/>',
+    "branding":
+      '<path class="i" d="M36 50 L128 44 L132 106 L40 112 Z"/>' +
+      '<circle class="t" cx="68" cy="76" r="12"/>' +
+      '<path class="g" d="M88 70 L102 70 L102 84 L88 84 Z"/>' +
+      '<path class="i thin" d="M58 98 L110 95"/>' +
+      '<path class="i" d="M146 112 L156 52 L170 56 L154 114 Z"/>' +
+      '<path class="i" d="M150 112 L148 124 M161 62 L158 82"/>'
+  };
+  function artFor(cat) {
+    var key = cat && cat.art ? cat.art : cat;
+    var inner = (ART[key] || "").replace(/<(path|circle) class="(i|t|g)(?=[ "])/g, '<$1 pathLength="1" class="d $2');
+    return '<svg class="art" viewBox="0 0 200 150" aria-hidden="true"><g filter="url(#rough)">' + inner + "</g></svg>";
+  }
+
+  /* ---------- Ortak metinler ---------- */
+  var TEXT = {
+    tr: {
+      "nav.work": "İşler", "nav.about": "Hakkımda", "nav.home": "Ana sayfa",
+      "title": "Art Director / Grafik Tasarımcı",
+      "footer.top": "Başa dön ↑"
+    },
+    en: {
+      "nav.work": "Work", "nav.about": "About", "nav.home": "Home",
+      "title": "Art Director / Graphic Designer",
+      "footer.top": "Back to top ↑"
+    }
+  };
+  function addText(extra) {
+    ["tr", "en"].forEach(function (l) { for (var k in (extra[l] || {})) TEXT[l][k] = extra[l][k]; });
+  }
+
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function t(k) { var d = TEXT[lang]; return (d && d[k] != null) ? d[k] : (TEXT.tr[k] || ""); }
+  function pick(v) { return v && typeof v === "object" ? (v[lang] || v.tr || "") : (v == null ? "" : String(v)); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function url(p) { return !p ? "" : (/^(https?:)?\/\//.test(p) || p.charAt(0) === "/") ? p : "/" + p; }
+  function category(key) { return CATEGORIES.filter(function (c) { return c.key === key; })[0]; }
+
+  /* ---------- Menü ---------- */
+  var ICON_MOON = '<svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  var ICON_SUN = '<svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  var header = document.getElementById("site-header");
+  if (header) {
+    header.className = "site-header";
+    header.innerHTML =
+      '<a class="logo" href="/">Mehmet <em>Akbaş</em></a>' +
+      '<nav class="nav" id="nav">' +
+        '<a href="/isler"' + (page === "work" || page === "project" ? ' aria-current="page"' : "") + ' data-i18n="nav.work">' + t("nav.work") + "</a>" +
+        '<a href="/hakkimda"' + (page === "about" ? ' aria-current="page"' : "") + ' data-i18n="nav.about">' + t("nav.about") + "</a>" +
+      "</nav>" +
+      '<div class="controls">' +
+        '<button class="lang-btn" id="langBtn" type="button" aria-label="Dil / Language"><span data-lang="tr">TR</span><span class="sep">/</span><span data-lang="en">EN</span></button>' +
+        '<button class="icon-btn" id="themeBtn" type="button" aria-label="Tema / Theme">' + ICON_MOON + ICON_SUN + "</button>" +
+        '<button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>' +
+      "</div>";
+  }
+
+  /* ---------- El çizimi filtresi (çizimler için) ---------- */
+  var defs = document.createElement("div");
+  defs.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>';
+  document.body.insertBefore(defs.firstChild, document.body.firstChild);
+
+  /* ---------- Dil ---------- */
+  var langHooks = [];
+  function onLang(fn) { langHooks.push(fn); }
+  function applyLang() {
+    root.setAttribute("lang", lang);
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { var v = t(el.getAttribute("data-i18n")); if (v) el.textContent = v; });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) { var v = t(el.getAttribute("data-i18n-html")); if (v) el.innerHTML = v; });
+    langHooks.forEach(function (fn) { fn(lang); });
+  }
+
+  /* ---------- Kaydırınca belirme ---------- */
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }) : null;
+  function observe(nodes) {
+    Array.prototype.forEach.call(nodes, function (n, i) {
+      if (!io) { n.classList.add("in"); return; }
+      if (n.closest(".grid")) n.style.transitionDelay = (i % 3) * 0.08 + "s";
+      io.observe(n);
+    });
+  }
+
+  function init() {
+    var footer = document.getElementById("site-footer");
+    if (footer) {
+      footer.className = "site-footer";
+      footer.innerHTML = "<span>© 2026 Mehmet Akbaş</span>" +
+        '<span class="f-links"><a href="mailto:makbasonline@gmail.com">makbasonline@gmail.com</a><a href="#site-header" data-i18n="footer.top">' + t("footer.top") + "</a></span>";
+    }
+    document.getElementById("langBtn").addEventListener("click", function () {
+      lang = lang === "tr" ? "en" : "tr"; save("lang", lang); applyLang();
+    });
+    document.getElementById("themeBtn").addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next); save("theme", next);
+    });
+    var menuBtn = document.getElementById("menuBtn");
+    function setMenu(open) { document.body.classList.toggle("menu-open", open); menuBtn.setAttribute("aria-expanded", open ? "true" : "false"); }
+    menuBtn.addEventListener("click", function () { setMenu(!document.body.classList.contains("menu-open")); });
+    document.querySelectorAll(".nav a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    applyLang();
+    observe(document.querySelectorAll("main .reveal:not(.card)"));
+  }
+
+  window.Site = {
+    CATEGORIES: CATEGORIES, category: category, artFor: artFor,
+    t: t, pick: pick, esc: esc, url: url, addText: addText, onLang: onLang, observe: observe,
+    lang: function () { return lang; }, init: init,
+    reduced: !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+  };
+})();
