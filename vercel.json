@@ -12,6 +12,11 @@
       "source": "/isler/story-setleri",
       "destination": "/isler/reels-kapaklari",
       "permanent": true
+    },
+    {
+      "source": "/isler/freeze-frame",
+      "destination": "/isler#gorsel-hikaye",
+      "permanent": false
     }
   ]
 }

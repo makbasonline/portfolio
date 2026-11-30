@@ -12,7 +12,7 @@
     var html = list.slice(0, 4).map(function (p) {
       var cat = S.category(p.category);
       var media = p.cover ? '<img src="' + S.esc(S.url(p.cover)) + '" alt="" loading="lazy">' : S.artFor(cat);
-      return '<a class="card is-project reveal" href="/isler/' + S.esc(p.id) + '"><div class="card-media">' + media +
+      return '<a class="card is-project reveal" href="/isler/' + S.esc(p.id) + '"><div class="card-media"' + (p.coverRatio ? ' style="aspect-ratio:' + S.esc(p.coverRatio) + '"' : "") + ">" + media +
         (p.embed ? '<span class="badge">' + S.esc(S.t("work.live")) + "</span>" : "") + "</div>" +
         '<div class="card-body"><div>' + S.tag(cat) + '<h3>' + S.esc(S.pick(p.title)) + "</h3>" + (S.pick(p.summary) ? "<p>" + S.esc(S.pick(p.summary)) + "</p>" : "") + "</div>" +
         (p.year ? '<span class="year">' + S.esc(p.year) + "</span>" : "") + "</div></a>";

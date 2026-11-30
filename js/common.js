@@ -110,7 +110,7 @@
     "gorsel-kimlik": [{ key: "logo", tr: "Logo ve Kimlik", en: "Logo & Identity" }],
     "etkinlik-mekansal": [{ key: "fuar-etkinlik", tr: "Fuar ve Etkinlik", en: "Fairs & Events" }],
     "infografik": [{ key: "harita", tr: "Haritalar", en: "Maps" }, { key: "infografik", tr: "İnfografikler", en: "Infographics" }],
-    "gorsel-hikaye": [{ key: "kolaj", tr: "Kolajlar", en: "Collages" }, { key: "freeze-frame", tr: "Freeze Frame", en: "Freeze Frames" }, { key: "cizim", tr: "Çizimler", en: "Drawings" }],
+    "gorsel-hikaye": [{ key: "kolaj", tr: "Kolajlar", en: "Collages" }, { key: "freeze-frame", tr: "Freeze Frame", en: "Freeze Frames", cols: 2 }, { key: "cizim", tr: "Çizimler", en: "Drawings" }],
     "dijital-tasarim": [{ key: "reels", tr: "Reels Kapakları", en: "Reels Covers" }, { key: "karusel", tr: "Karuseller", en: "Carousels" }, { key: "story", tr: "Story Setleri", en: "Story Sets" }, { key: "interaktif", tr: "İnteraktif İşler", en: "Interactive Work" }]
   };
   function format(catKey, key) { return (FORMATS[catKey] || []).filter(function (f) { return f.key === key; })[0]; }

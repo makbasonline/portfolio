@@ -28,7 +28,7 @@
   function cardFor(p, cat) {
     var media = p.cover ? '<img src="' + S.esc(S.url(p.cover)) + '" alt="" loading="lazy">' : S.artFor(cat);
     return '<a class="card is-project reveal" href="/isler/' + S.esc(p.id) + '">' +
-      '<div class="card-media">' + media + (p.embed ? '<span class="badge">' + S.esc(S.t("work.live")) + "</span>" : "") + "</div>" +
+      '<div class="card-media"' + (p.coverRatio ? ' style="aspect-ratio:' + S.esc(p.coverRatio) + '"' : "") + ">" + media + (p.embed ? '<span class="badge">' + S.esc(S.t("work.live")) + "</span>" : "") + "</div>" +
       '<div class="card-body"><div>' + S.tag(cat) + '<h3>' + S.esc(S.pick(p.title)) + "</h3><p>" + S.esc(S.pick(p.summary) || cat[S.lang()]) + "</p></div>" +
       (p.year ? '<span class="year">' + S.esc(p.year) + "</span>" : "") + "</div></a>";
   }
@@ -51,7 +51,8 @@
         var list = items.filter(function (p) { return f.key ? p.format === f.key : !S.format(cat.key, p.format); });
         if (!list.length) return;
         if (f.key) html += '<h2 class="fmt-title reveal">' + S.esc(f[S.lang()]) + "</h2>";
-        html += list.map(function (p) { return cardFor(p, cat); }).join("");
+        var cards = list.map(function (p) { return cardFor(p, cat); }).join("");
+        html += f.cols === 2 ? '<div class="sub-grid two">' + cards + "</div>" : cards;
       });
     });
     grid.innerHTML = html;

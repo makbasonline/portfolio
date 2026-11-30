@@ -43,12 +43,14 @@
       { src: "/projects/ornek-proje/03.jpg", layout: "half" }
     ],
     embed: "/projects/ornek-proje/sunum.html", // yalnızca canlı HTML işler için
+    long: { base: "/projects/ornek-proje/", tiles: 4 },  // uzun sunum görseli: p1-1400.webp, p1-900.webp ...
     stories: [ { title: { tr: "Grup adı", en: "Group name" }, items: [ { src: "...webp", thumb: "...-th.webp", title: "Başlık" } ] } ]  // telefon çerçevesinde gösterilen dikey işler (Reels kapakları vb.)
   },
 */
 window.PROJECTS = [
   {
     id: "elder-cop31-kiosk",
+    featured: true,
     category: "dijital-tasarim",
     format: "interaktif",
     year: 2026,
@@ -68,50 +70,70 @@ window.PROJECTS = [
     embed: "/projects/elder-cop31-kiosk/kiosk.html"
   },
   {
-    id: "freeze-frame",
+    id: "freeze-frame-creative-agency",
+    featured: true,
     category: "gorsel-hikaye",
     format: "freeze-frame",
-    year: 2025,
-    cover: "/projects/freeze-frame/cover.webp",
-    title: { tr: "Freeze Frame Serisi", en: "Freeze Frame Series" },
-    summary: {
-      tr: "Katmanlı tipografi, doku ve kesik kelimelerle kurulan, hareketli videoya da dönüşebilen freeze frame setleri.",
-      en: "Freeze frame sets built from layered typography, textures and cut-out words, ready to come alive in motion."
-    },
-    /* Her set ayrı bir bölüm: büyük sahne + film şeridi + açıklama + teknik bilgiler. Yeni set için bir blok daha ekleyin. */
-    frames: [
-      {
-        title: "Creative Agency",
-        kicker: { tr: "Freeze Frame Serisi · Vol. 01", en: "Freeze Frame Series · Vol. 01" },
-        desc: {
-          tr: "Canlı bir kreatif ajansı anlatan 9 karelik bir freeze frame serisi. Her kare bir ekip üyesini cesur tipografi, denim dokuları, bilet koçanları ve kesilmiş kelimelerle tanıtıyor; gençliği, bireyselliği ve özgürlüğü yansıtıyor.",
-          en: "A 9-frame freeze frame series portraying a vibrant creative agency. Each frame introduces a team member through bold typography, denim-inspired textures, ticket stubs and cut-out words, reflecting youth, individuality and freedom."
-        },
-        specs: {
-          layers: { tr: "Sahne başına 25–30 katman (toplam ~250)", en: "25–30 per scene (~250 in total)" },
-          resolution: "3840 × 2160 (4K UHD)",
-          software: "Adobe Photoshop, Adobe Illustrator",
-          role: { tr: "Sanat Yönetimi ve Tasarım", en: "Art Direction & Design" },
-          year: "2025"
-        },
-        base: "/projects/freeze-frame/creative-agency/",
-        /* Sıra = dosya numarası: scene1, raw1, cut1 ... raw / cut yoksa o adım atlanır */
-        items: [
-          { name: "Jodie Frozer", bg: "#90712A", raw: true },
-          { name: "Tomas Roland", bg: "#11512B", raw: true },
-          { name: "Adams Turner", bg: "#B89F3B", raw: true, cut: true },
-          { name: "Mariah Kocher", bg: "#C1AD3D", raw: true },
-          { name: "Milton Parsons", bg: "#242221", raw: true },
-          { name: "Mateo Quinn", bg: "#CDAB0D", raw: true },
-          { name: "Justin Hampton", bg: "#9F9F83", raw: true, cut: true },
-          { name: "Steven Hansen", bg: "#E0C328", raw: true, cut: true },
-          { name: "Susan Daniels", bg: "#D3CCA7", raw: true, cut: true }
-        ]
-      }
-    ]
+    cover: "/projects/freeze-frame-creative-agency/cover.webp",
+    coverRatio: "1616 / 1264",
+    title: "Creative Agency",
+    summary: { tr: "Freeze Frame Serisi · Vol. 01", en: "Freeze Frame Series · Vol. 01" },
+    long: { base: "/projects/freeze-frame-creative-agency/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
+  },
+  {
+    id: "freeze-frame-fashion-magazine",
+    category: "gorsel-hikaye",
+    format: "freeze-frame",
+    cover: "/projects/freeze-frame-fashion-magazine/cover.webp",
+    coverRatio: "1616 / 1264",
+    title: "Fashion Magazine",
+    summary: { tr: "Freeze Frame Serisi · Vol. 02", en: "Freeze Frame Series · Vol. 02" },
+    long: { base: "/projects/freeze-frame-fashion-magazine/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
+  },
+  {
+    id: "freeze-frame-weekly-magazine",
+    featured: true,
+    category: "gorsel-hikaye",
+    format: "freeze-frame",
+    cover: "/projects/freeze-frame-weekly-magazine/cover.webp",
+    coverRatio: "1616 / 1264",
+    title: "Weekly Magazine",
+    summary: { tr: "Freeze Frame Serisi · Vol. 03", en: "Freeze Frame Series · Vol. 03" },
+    long: { base: "/projects/freeze-frame-weekly-magazine/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
+  },
+  {
+    id: "freeze-frame-esports-team",
+    category: "gorsel-hikaye",
+    format: "freeze-frame",
+    cover: "/projects/freeze-frame-esports-team/cover.webp",
+    coverRatio: "1616 / 1264",
+    title: "E-Sports Team",
+    summary: { tr: "Freeze Frame Serisi · Vol. 04", en: "Freeze Frame Series · Vol. 04" },
+    long: { base: "/projects/freeze-frame-esports-team/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
+  },
+  {
+    id: "freeze-frame-newspaper-staff",
+    category: "gorsel-hikaye",
+    format: "freeze-frame",
+    cover: "/projects/freeze-frame-newspaper-staff/cover.webp",
+    coverRatio: "1616 / 1264",
+    title: "Newspaper Staff",
+    summary: { tr: "Freeze Frame Serisi · Vol. 06", en: "Freeze Frame Series · Vol. 06" },
+    long: { base: "/projects/freeze-frame-newspaper-staff/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
+  },
+  {
+    id: "freeze-frame-apparel-brand",
+    category: "gorsel-hikaye",
+    format: "freeze-frame",
+    cover: "/projects/freeze-frame-apparel-brand/cover.webp",
+    coverRatio: "1616 / 1264",
+    title: "Apparel Brand",
+    summary: { tr: "Freeze Frame Serisi · Vol. 08", en: "Freeze Frame Series · Vol. 08" },
+    long: { base: "/projects/freeze-frame-apparel-brand/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
   },
   {
     id: "reels-kapaklari",
+    featured: true,
     category: "dijital-tasarim",
     format: "reels",
     cover: "/projects/reels-kapaklari/cover.webp",

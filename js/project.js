@@ -59,12 +59,20 @@
         '<div class="pm-actions reveal"><p class="pm-hint">' + S.esc(S.t("p.hint")) + '</p><div class="pm-btns">' +
         '<a class="pm-page" href="' + S.esc(S.url(p.embed)) + '" target="_blank" rel="noopener">' + S.esc(S.t("p.page")) + " ↗</a>" +
         '<button class="pm-open" type="button" id="fsBtn">' + S.esc(S.t("p.full")) + "</button></div></div>";
-    } else if (p.cover && !p.stories && !p.frames) {
+    } else if (p.cover && !p.stories && !p.frames && !p.long) {
       html += '<figure class="p-cover reveal"><img src="' + S.esc(S.url(p.cover)) + '" alt=""></figure>';
     }
 
     if (p.stories && window.Stories) html += window.Stories.html(p.stories);
-    if (p.frames && window.Frames) html += window.Frames.html(p.frames);
+    if (p.long) {
+      /* Uzun sunum görseli (Behance sayfası gibi): dikey parçalar halinde, boşluksuz */
+      var lg = p.long, tiles = "";
+      for (var ti = 1; ti <= lg.tiles; ti++) {
+        var tb = lg.base + "p" + ti;
+        tiles += '<img src="' + S.esc(tb + "-1400.webp") + '" srcset="' + S.esc(tb + "-900.webp 900w, " + tb + "-1400.webp 1400w") + '" sizes="(max-width: 1400px) 100vw, 1400px" width="1400" height="1500" alt="' + (ti === 1 ? S.esc(S.pick(p.title)) : "") + '"' + (ti > 1 ? ' loading="lazy"' : "") + ">";
+      }
+      html += '<div class="p-long reveal">' + tiles + "</div>";
+    }
 
     var specs = spec(S.t("spec.client"), sp.client) + spec(S.t("spec.role"), sp.role) + spec(S.t("spec.software"), sp.software) +
       spec(S.t("spec.size"), sp.size) + spec(S.t("spec.pages"), sp.pages) + spec(S.t("spec.date"), sp.date);
@@ -105,7 +113,6 @@
       });
     }
     if (p.stories && window.Stories) window.Stories.mount(main, p.stories);
-    if (p.frames && window.Frames) window.Frames.mount(main, p.frames);
     S.observe(main.querySelectorAll(".reveal"));
     document.title = S.pick(p.title) + " · Mehmet Akbaş";
   }

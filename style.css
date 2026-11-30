@@ -550,6 +550,24 @@ a.card:focus-visible .card-media { box-shadow: 0 0 0 2px var(--green); }
 .snd-btn.is-on .snd-on { display: inline; }
 .snd-btn.is-on .snd-off { display: none; }
 
+/* ---------- Uzun sunum görseli (Behance sayfası gibi) ---------- */
+.p-long { max-width: 1400px; margin: clamp(32px, 5vw, 64px) auto 0; }
+.p-long img { display: block; width: 100%; height: auto; }
+.sub-grid { grid-column: 1 / -1; display: grid; gap: inherit; grid-template-columns: repeat(3, 1fr); }
+.sub-grid.two { grid-template-columns: 1fr 1fr; }
+@media (max-width: 580px) { .sub-grid, .sub-grid.two { grid-template-columns: 1fr; } }
+
+/* ---------- Kategori içi alt başlıklar ---------- */
+.fmt-title { grid-column: 1 / -1; font-family: var(--f-head); font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 500; letter-spacing: -0.02em; padding-top: 18px; border-top: 1px solid var(--line); margin-bottom: -8px; }
+.fmt-title:not(:first-child) { margin-top: clamp(16px, 3vw, 40px); }
+
+/* ---------- Ses düğmesi ---------- */
+.snd-btn { color: var(--muted); }
+.snd-btn .snd-on { display: none; }
+.snd-btn.is-on { color: var(--fg); }
+.snd-btn.is-on .snd-on { display: inline; }
+.snd-btn.is-on .snd-off { display: none; }
+
 /* ---------- Freeze frame setleri ---------- */
 .fr-set { margin-top: clamp(40px, 6vw, 80px); }
 .fr-set + .fr-set { margin-top: clamp(80px, 10vw, 140px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line); }
