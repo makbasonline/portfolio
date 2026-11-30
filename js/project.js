@@ -111,6 +111,7 @@
       html += '<p class="p-dl reveal"><a class="pm-open" href="' + S.esc(S.url(S.pick(p.download))) + '" download>' + S.esc(S.t("p.download")) + " ↓</a>" +
         (S.pick(p.downloadSize) ? '<span class="p-dl-size">' + S.esc(S.pick(p.downloadSize)) + "</span>" : "") + "</p>";
     }
+    if (p.link) html += '<p class="p-dl reveal"><a class="pm-open" href="' + S.esc(p.link.href) + '">' + S.esc(S.pick(p.link)) + "</a></p>";
     if (p.gallery && p.gallery.length) html += '<div class="p-gallery">' + p.gallery.map(figure).join("") + "</div>";
 
     /* önceki / sonraki: alt işler kendi kardeşleri arasında, diğerleri ana işler arasında döner */

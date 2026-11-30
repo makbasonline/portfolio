@@ -42,6 +42,33 @@
 */
 window.PROJECTS = [
   {
+    id: "cop31",
+    category: "etkinlik",
+    year: 2026,
+    cover: "/projects/cop31/cover.webp",
+    title: { tr: "Elder · COP31 Standı", en: "Elder · COP31 Stand" },
+    summary: {
+      tr: "Elder'in COP31 Antalya'daki (9–20 Kasım 2026) standı için hazırlanan görsel iletişim: stant grafikleri, ekran içerikleri, interaktif kiosk, ziyaretçi sunumları ve maskotlar.",
+      en: "Visual communication for Elder's stand at COP31 Antalya (9–20 November 2026): stand graphics, screen content, an interactive kiosk, visitor presentations and mascots."
+    },
+    specs: {
+      client: "Elder — Elektrik Dağıtım Hizmetleri Derneği",
+      role: { tr: "Tasarım yönetimi, ekip arkadaşımla birlikte", en: "Design lead, together with a teammate" },
+      size: { tr: "Veri kartları ve animasyonlu ekran içerikleri, kiosk sunumu, TR/EN ziyaretçi sunumları, üç büyük baskı, maskot fotoğraf bloğu, duyurular", en: "Data cards and animated screen content, kiosk presentation, TR/EN visitor presentations, three large-format prints, mascot photo stand, announcements" },
+      date: { tr: "Kasım 2026", en: "November 2026" }
+    },
+    approach: {
+      tr: "Elder, COP31'de Türkiye elektrik dağıtım sektörünü resmi gözlemci kuruluş olarak temsil etti. Stant için ekranda dönen veri kartları ve animasyonlu ekran içerikleri, dokunmatik kiosktaki interaktif sunum, ziyaretçilere yapılan Türkçe ve İngilizce sunumlar, stant duvarları için üç büyük baskı, Kıvılcım ve Volkan maskotlarıyla fotoğraf bloğu ve duyuru görselleri hazırlandı.\n\nİşi ekip arkadaşımla birlikte yürüttük; tasarım tarafını ben yönettim.",
+      en: "At COP31, Elder represented Türkiye's electricity distribution sector as an official observer. For the stand we produced data cards and animated content for the screens, the interactive presentation on the touchscreen kiosk, Turkish and English presentations for visitors, three large-format wall prints, a photo stand with the Kıvılcım and Volkan mascots, and the announcement visuals.\n\nI worked on this with a teammate and led the design side."
+    },
+    link: { href: "/isler/kiosk", tr: "İnteraktif kiosk sunumunu açın →", en: "Open the interactive kiosk presentation →" },
+    grids: [
+      { title: { tr: "Stant", en: "The stand" }, base: "/projects/cop31/stant/", max: 2, items: [[1600, 900], [1669, 942], [1289, 725], [1289, 725], [2400, 1350]], captions: { 1: { tr: "Stant tasarımı, genel görünüm", en: "Stand design, overall view" }, 2: { tr: "Stant, kuşbakışı", en: "Stand, aerial view" }, 3: { tr: "Uzun cephe: duvar baskıları ve ekran", en: "Long side: wall prints and screen" }, 4: { tr: "Kısa cephe ve kiosk", en: "Short side and kiosk" }, 5: { tr: "Yerleşim planı", en: "Floor layout" } } },
+      { title: { tr: "Stanttaki işler", en: "On the stand" }, base: "/projects/cop31/mockup/", max: 1, items: [[1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080]], captions: { 1: { tr: "Stant ekranındaki veri kartları", en: "Data cards on the stand screen" }, 2: { tr: "Stant duvarları için üç büyük baskı", en: "Three large-format wall prints" }, 3: { tr: "Kıvılcım ve Volkan maskotlarıyla fotoğraf bloğu", en: "Photo stand with the K\u0131v\u0131lc\u0131m and Volkan mascots" }, 4: { tr: "Ziyaretçilere yapılan sunumlar", en: "Presentations for visitors" }, 5: { tr: "Türkçe ve İngilizce duyurular", en: "Announcements in Turkish and English" } } }
+    ],
+    books: [{ title: { tr: "Ziyaretçi sunumu", en: "Visitor presentation" }, base: "/projects/cop31/sunum/", ratio: 841.92 / 594.96, maxWidth: 1000, pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] }]
+  },
+  {
     id: "bulusma",
     category: "etkinlik",
     year: 2026,
