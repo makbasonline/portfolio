@@ -151,5 +151,5 @@
     });
   }
 
-  window.Grid = { html: html, mount: mount };
+  window.Grid = { html: html, mount: mount, open: open };
 })();

@@ -234,6 +234,28 @@ window.PROJECTS = [
     }
   },
   {
+    id: "karusel",
+    category: "sosyal-medya",
+    cover: "/projects/karusel/cover.webp",
+    title: { tr: "Karuseller", en: "Carousels" },
+    summary: { tr: "Instagram için hazırladığım çok sayfalı karuseller. Sayfalar birbirine bağlı, yan yana tek bir akış olarak okunuyor.", en: "Multi-page Instagram carousels. The pages connect and read as one continuous strip." },
+    /* Sıra: klasör numarası. Sayfa sırası dosya adlarındaki sırayla aynı, karıştırmayın. */
+    carousels: [
+      { title: "Close Calls between India and Pakistan", base: "/projects/karusel/01/", n: 10 },
+      { title: "Two Eras, One Frame", base: "/projects/karusel/02/", n: 6 },
+      { title: "Düzenin Kırıldığı Yerde: Hieronymus Bosch", base: "/projects/karusel/03/", n: 6 },
+      { title: "7 Unique Turkish Words", base: "/projects/karusel/04/", n: 8 },
+      { title: "9 Underrated Turkish Museums", base: "/projects/karusel/05/", n: 10 },
+      { title: "Türkiye'de Aile Çiftçiliği", base: "/projects/karusel/06/", n: 10 },
+      { title: "Who Owns the British Museum's Collection?", base: "/projects/karusel/07/", n: 5 },
+      { title: "Tulips", base: "/projects/karusel/08/", n: 7 },
+      { title: "SETBİR Aylık Sektör Bülteni · Haziran 2026", base: "/projects/karusel/09/", n: 5 },
+      { title: "World's Oldest Cult Centers and Temples", base: "/projects/karusel/10/", n: 10 },
+      { title: "Istanbul's Vibrant Streets", base: "/projects/karusel/11/", n: 10 },
+      { title: "Ulusal Su Planı 2026–2035", base: "/projects/karusel/12/", n: 6 }
+    ]
+  },
+  {
     /* Ana kart: story setleri bunun içinde listelenir (alt işlerde parent: "story") */
     id: "story",
     category: "sosyal-medya",
