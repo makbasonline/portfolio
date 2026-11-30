@@ -139,20 +139,27 @@
       if (ctx.state === "suspended") ctx.resume();
       return ctx;
     }
-    /* Yumuşak, tatlı bir tık: kısa sinüs tonu + hafif üst ses, hızlı sönüm, alçak geçiren filtre */
-    function tone(c, t, freq, vol, dur) {
-      var o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter();
-      o.type = "sine"; o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(freq * 0.82, t + dur);
-      f.type = "lowpass"; f.frequency.value = 3200;
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+    /* Bilgisayar faresi tıklaması: çok kısa, keskin, alçak sesli "klik" (önceden hazırlanmış küçük ses arabelleği) */
+    var clickBuf = null;
+    function makeClick(c) {
+      var sr = c.sampleRate, n = Math.floor(sr * 0.03), buf = c.createBuffer(1, n, sr), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) {
+        var t = i / sr;
+        d[i] = Math.exp(-t / 0.0009) * Math.sin(2 * Math.PI * 5200 * t) * 0.55 +
+               Math.exp(-t / 0.0022) * Math.sin(2 * Math.PI * 1900 * t) * 0.35 +
+               (t < 0.0006 ? (Math.random() * 2 - 1) * 0.35 * (1 - t / 0.0006) : 0);
+      }
+      return buf;
     }
     function play(kind) {
       if (!on) return;
       var c = ac(); if (!c) return;
-      var t = c.currentTime + 0.005;
-      if (kind === "flip") { tone(c, t, 1180, 0.05, 0.11); tone(c, t, 2360, 0.012, 0.06); }
-      else { tone(c, t, 1560, 0.035, 0.07); }
+      if (!clickBuf) clickBuf = makeClick(c);
+      var src = c.createBufferSource(), hp = c.createBiquadFilter(), g = c.createGain();
+      src.buffer = clickBuf; src.playbackRate.value = kind === "flip" ? 0.94 : 1.04;
+      hp.type = "highpass"; hp.frequency.value = 700;
+      g.gain.value = 0.16;
+      src.connect(hp); hp.connect(g); g.connect(c.destination); src.start();
     }
     return {
       tick: function () { play("tick"); }, flip: function () { play("flip"); },
