@@ -70,10 +70,33 @@
     show(0, true);
   }
 
+  /* row: { base, n } → kapaklar tek satırda yan yana; tıklayınca yakınlaştırılabilir tam ekran (Grid.open) */
+  function pad2(i) { return (i < 9 ? "0" : "") + (i + 1); }
+  function rowHtml(g, gi) {
+    var r = g.row, cells = "";
+    for (var i = 0; i < r.n; i++) cells += '<button class="st-rcard" type="button" data-i="' + i + '"><img src="' + S.esc(S.url(r.base + pad2(i) + "-th.webp")) + '" alt="" loading="lazy"></button>';
+    return '<section class="st-group st-rowgrp reveal" id="set-' + gi + '">' +
+      (S.pick(g.title) ? '<h2 class="sub-title st-title">' + S.esc(S.pick(g.title)) + "</h2>" : "") +
+      '<div class="st-row">' + cells + "</div></section>";
+  }
+  function rowMount(el, g) {
+    var items = []; for (var i = 0; i < g.row.n; i++) items.push([1080, 1920]);
+    var gg = { base: g.row.base, items: items };
+    el.querySelector(".st-row").addEventListener("click", function (e) {
+      var b = e.target.closest(".st-rcard"); if (!b || !window.Grid) return;
+      S.sound.tick(); window.Grid.open(gg, +b.getAttribute("data-i"));
+    });
+  }
+
   window.Stories = {
-    html: function (groups) { return '<div class="st-sets">' + (groups || []).map(html).join("") + '</div><p class="st-hint">' + S.esc(S.t("st.hint")) + "</p>"; },
+    html: function (groups) {
+      groups = groups || [];
+      var rows = groups.map(function (g, gi) { return g.row ? rowHtml(g, gi) : ""; }).join("");
+      var sets = groups.map(function (g, gi) { return g.row ? "" : html(g, gi); }).join("");
+      return rows + '<div class="st-sets">' + sets + '</div><p class="st-hint">' + S.esc(S.t("st.hint")) + "</p>";
+    },
     mount: function (container, groups) {
-      (groups || []).forEach(function (g, gi) { var el = container.querySelector("#set-" + gi); if (el) mount(el, g); });
+      (groups || []).forEach(function (g, gi) { var el = container.querySelector("#set-" + gi); if (el) (g.row ? rowMount : mount)(el, g); });
     }
   };
 })();
