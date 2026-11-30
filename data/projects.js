@@ -120,6 +120,27 @@ window.PROJECTS = [
     ]
   },
   {
+    id: "tugiad-sunum",
+    category: "editoryal-tasarim",
+    format: "kurumsal-dokuman",
+    year: 2026,
+    cover: "/projects/tugiad-sunum/cover.webp",
+    title: { tr: "TÜGİAD Ankara · Merkez Bankası Sunumu", en: "TÜGİAD Ankara · Central Bank Presentation" },
+    summary: {
+      tr: "TÜGİAD Ankara Şubesi'nin Merkez Bankası ziyaretinde kendini ve genç iş dünyasının ekonomik görünümünü anlattığı, broşür biçiminde hazırlanmış sunum.",
+      en: "A brochure-style presentation in which TÜGİAD's Ankara Branch introduced itself and the young business community's economic outlook during its visit to the Central Bank of Türkiye."
+    },
+    specs: {
+      client: { tr: "TÜGİAD Ankara Şubesi", en: "TÜGİAD Ankara Branch" },
+      role: { tr: "Grafik Tasarım", en: "Graphic Design" },
+      software: "Adobe Illustrator",
+      size: { tr: "A4 dikey", en: "Portrait A4" },
+      pages: { tr: "11 sayfa", en: "11 pages" },
+      date: "2026"
+    },
+    book: { base: "/projects/tugiad-sunum/", ratio: 210 / 297, widths: [700, 1200], maxWidth: 860, pad: "end", padColor: "#182B48", pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+  },
+  {
     id: "katalog",
     category: "editoryal-tasarim",
     format: "kurumsal-dokuman",

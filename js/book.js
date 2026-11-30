@@ -30,7 +30,11 @@
   function mount(root, b) {
     var book = root.querySelector(".bk-book"), flipEl = root.querySelector(".bk-flip");
     var count = root.querySelector(".bk-count"), prev = root.querySelector(".bk-btn.prev"), next = root.querySelector(".bk-btn.next");
-    var pages = b.pages, N = pages.length, ratio = b.ratio || 297 / 210;
+    /* tek sayıda sayfada arka kapak tek başına kapansın diye sondan önce boş bir iç sayfa eklenir */
+    var pages = b.pages.slice();
+    /* b.pad === "end": boş sayfa en sona (düz arka kapak olur), b.padColor ile rengi verilebilir */
+    if (pages.length % 2) { if (b.pad === "end") pages.push(null); else pages.splice(pages.length - 1, 0, null); }
+    var N = pages.length, real = b.pages.length, ratio = b.ratio || 297 / 210;
     root.style.setProperty("--ratio", String(ratio));
 
     if (!window.St || !window.St.PageFlip) { root.style.display = "none"; return; }
@@ -38,6 +42,7 @@
     flipEl.innerHTML = pages.map(function (n, i) {
       var side = i === 0 ? "cover" : i % 2 ? "left" : "right";
       var hard = i === 0 || i === N - 1;
+      if (n == null) return '<div class="bk-page blank ' + side + '"' + (hard ? ' data-density="hard"' : "") + ">" + (b.padColor && i === N - 1 ? '<span class="bk-fill" style="background:' + S.esc(b.padColor) + '"></span>' : "") + "</div>";
       return '<div class="bk-page ' + side + '"' + (hard ? ' data-density="hard"' : "") + ">" +
         '<img data-src="' + S.esc(src(b, n, 1200)) + '" data-srcset="' + S.esc(widths(b).map(function (w) { return src(b, n, w) + " " + w + "w"; }).join(", ")) +
         '" sizes="(max-width: 720px) 92vw, 560px" alt="" draggable="false" decoding="async"></div>';
@@ -47,13 +52,13 @@
     var pf = new St.PageFlip(flipEl, {
       width: W, height: H, size: "stretch",
       minWidth: 260, maxWidth: 1000, minHeight: Math.round(260 / ratio), maxHeight: Math.round(1000 / ratio),
-      showCover: true, drawShadow: true, maxShadowOpacity: 0.5,
+      showCover: true, drawShadow: true, maxShadowOpacity: 0.75,
       flippingTime: S.reduced ? 1 : 1000, usePortrait: true,
       mobileScrollSupport: true, swipeDistance: 30, showPageCorners: true
     });
     live.push(pf);
     /* görseller yalnızca açık sayfanın çevresinde yüklenir (sayfa hafif kalsın) */
-    var imgs = [].slice.call(flipEl.querySelectorAll("img"));
+    var imgs = [].slice.call(flipEl.querySelectorAll(".bk-page")).map(function (el) { return el.querySelector("img"); });
     function loadAround(i) {
       for (var k = Math.max(0, i - 2); k <= Math.min(N - 1, i + 5); k++) {
         var im = imgs[k]; if (!im || im.getAttribute("srcset")) continue;
@@ -76,10 +81,14 @@
       book.style.setProperty("--lw", Math.min(7, left * 0.45).toFixed(2) + "px");
       book.style.setProperty("--rw", Math.min(7, Math.max(0, right) * 0.45).toFixed(2) + "px");
       /* b.total varsa sayaç raporun gerçek sayfa numaralarını gösterir (4–5 / 89), yoksa sırayla (2–3 / 6) */
-      var num = b.total ? function (k) { return pages[k]; } : function (k) { return k + 1; };
-      var shown, total = b.total || N;
+      var num = function (k) {
+        if (b.total) return pages[k] != null ? pages[k] : pages[k - 1];
+        for (var c = 0, j = 0; j <= k; j++) if (pages[j] != null) c++;
+        return c;
+      };
+      var shown, total = b.total || real;
       if (portrait || i === 0 || (i === N - 1 && N % 2 === 0)) shown = String(num(i));
-      else shown = num(i) + "–" + num(Math.min(N - 1, i + 1));
+      else { var a1 = num(i), a2 = num(Math.min(N - 1, i + 1)); shown = a1 === a2 ? String(a1) : a1 + "–" + a2; }
       count.textContent = shown + " / " + total;
       prev.disabled = i === 0;
       next.disabled = portrait ? i >= N - 1 : i >= N - (N % 2 === 0 ? 1 : 2);
