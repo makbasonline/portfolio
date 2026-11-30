@@ -112,6 +112,11 @@
       "source": "/isler/freeze-frame",
       "destination": "/isler#freeze-frame",
       "permanent": false
+    },
+    {
+      "source": "/isler/tek-sayfa",
+      "destination": "/isler/post",
+      "permanent": true
     }
   ]
 }

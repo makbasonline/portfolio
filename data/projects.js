@@ -223,13 +223,13 @@ window.PROJECTS = [
     long: { base: "/projects/freeze-frame-apparel-brand/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
   },
   {
-    id: "tek-sayfa",
+    id: "post",
     category: "sosyal-medya",
-    cover: "/projects/tek-sayfa/cover.webp",
-    title: { tr: "Tek Sayfalık Görseller", en: "One-Page Visuals" },
-    summary: { tr: "Sosyal medya için tek görselde anlatılan haber, veri ve kampanya içerikleri.", en: "News, data and campaign stories told in a single social media visual." },
+    cover: "/projects/post/cover.webp",
+    title: { tr: "Postlar", en: "Posts" },
+    summary: { tr: "Sosyal medya için hazırladığım haber, veri ve kampanya postları.", en: "News, data and campaign posts for social media." },
     grid: {
-      base: "/projects/tek-sayfa/",
+      base: "/projects/post/",
       items: [[2250, 2812], [4200, 2100], [2250, 2812], [4500, 1500], [6000, 1500], [1080, 1350], [2200, 1467], [2160, 2700], [4200, 4200], [3360, 4200], [3360, 4200], [3360, 4200], [2160, 2700], [2250, 2812], [2160, 2160], [2250, 2812], [2160, 2700], [2200, 1467], [3360, 4200], [3360, 4200], [2250, 2812]]
     }
   },

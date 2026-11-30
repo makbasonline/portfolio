@@ -24,12 +24,17 @@
   var OLD_CATS = { "editoryal-tasarim": "kurumsal", "gorsel-kimlik": "marka", "etkinlik-mekansal": "etkinlik", "gorsel-hikaye": "freeze-frame", "dijital-tasarim": "sosyal-medya" };
   function filled(c) { var ps = window.PROJECTS; return !ps || ps.some(function (p) { return p.category === c.key; }); }
   function liveCats() { return CATEGORIES.filter(filled); }
+  /* Kategoride tek iş varsa doğrudan o işin sayfası açılır */
+  function catHref(c) {
+    var ps = (window.PROJECTS || []).filter(function (p) { return p.category === c.key && !p.parent; });
+    return ps.length === 1 ? "/isler/" + ps[0].id : "/isler#" + c.key;
+  }
   /* Kategori kutusu (ana sayfa ve İşler > Tümü): görsel, ad, içindeki iş sayısı */
   function catCard(c) {
     var ps = (window.PROJECTS || []).filter(function (p) { return p.category === c.key && !p.parent; });
     var img = c.cover || (ps[0] && ps[0].cover);
     var n = ps.reduce(function (a, p) { return a + Math.max(1, (window.PROJECTS || []).filter(function (x) { return x.parent === p.id; }).length, p.grid ? p.grid.items.length : 0, p.videos ? p.videos.length : 0); }, 0);
-    return '<a class="card is-project is-cat reveal" href="/isler#' + c.key + '"><div class="card-media">' +
+    return '<a class="card is-project is-cat reveal" href="' + catHref(c) + '"><div class="card-media">' +
       (img ? '<img src="' + esc(url(img)) + '" alt="" loading="lazy">' : artFor(c)) + "</div>" +
       '<div class="card-body"><div><h3>' + esc(c[lang]) + "</h3><p>" + esc(n + " " + t(n === 1 ? "cat.one" : "cat.many")) + "</p></div></div></a>";
   }
@@ -254,7 +259,7 @@
     var d = document.getElementById("navDrop");
     if (!d) return;
     d.innerHTML = liveCats().map(function (c) {
-      return '<a class="drop-link" href="/isler#' + c.key + '"><span class="drop-art">' + artFor(c) + '</span><span>' + esc(c[lang]) + "</span></a>";
+      return '<a class="drop-link" href="' + catHref(c) + '"><span class="drop-art">' + artFor(c) + '</span><span>' + esc(c[lang]) + "</span></a>";
     }).join("") + '<a class="drop-all" href="/isler">' + esc(t("nav.allWork")) + " →</a>";
   }
 
@@ -319,7 +324,7 @@
   }
 
   window.Site = {
-    CATEGORIES: CATEGORIES, liveCats: liveCats, catCard: catCard, OLD_CATS: OLD_CATS, FORMATS: FORMATS, format: format, sound: sound, category: category, num: num, tag: tag, artFor: artFor,
+    CATEGORIES: CATEGORIES, liveCats: liveCats, catCard: catCard, catHref: catHref, OLD_CATS: OLD_CATS, FORMATS: FORMATS, format: format, sound: sound, category: category, num: num, tag: tag, artFor: artFor,
     t: t, pick: pick, esc: esc, url: url, addText: addText, onLang: onLang, observe: observe,
     lang: function () { return lang; }, init: init,
     reduced: !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
