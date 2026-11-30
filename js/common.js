@@ -7,15 +7,32 @@
   var lang = root.getAttribute("lang") === "en" ? "en" : "tr";
   var page = document.body.getAttribute("data-page") || "";
 
-  /* ---------- Kategoriler (sıralama yok) ---------- */
+  /* ---------- Kategoriler: içerik türüne göre, bu sırayla gösterilir ----------
+     İçinde iş olmayan kategori menüde ve listelerde görünmez. cover: kategori kutusunun görseli. cols: 2 ise işler ikişerli dizilir. */
   var CATEGORIES = [
-    { key: "editoryal-tasarim", art: "kurumsal-yayin", tr: "Editoryal Tasarım", en: "Editorial Design", cap: { tr: "Sayfalar dizgide.", en: "Pages in layout." } },
-    { key: "gorsel-kimlik", art: "branding", tr: "Marka ve Görsel Kimlik", en: "Visual Identity", cap: { tr: "Kimlik şekilleniyor.", en: "Identity taking shape." } },
-    { key: "etkinlik-mekansal", art: "fuar-stand", tr: "Etkinlik ve Mekânsal Tasarım", en: "Event & Spatial Design", cap: { tr: "Stand kuruluyor.", en: "Stand under construction." } },
-    { key: "infografik", art: "infografik", tr: "İnfografik", en: "Infographics", cap: { tr: "Veriler şekilleniyor.", en: "Data taking shape." } },
-    { key: "gorsel-hikaye", art: "kolaj", tr: "Görsel Hikâye Anlatımı", en: "Visual Storytelling", cap: { tr: "Parçalar bir araya geliyor.", en: "Pieces coming together." } },
-    { key: "dijital-tasarim", art: "interaktif", tr: "Dijital Tasarım", en: "Digital Design", cap: { tr: "Dokunmatik deneyim hazırlanıyor.", en: "Touch experience in progress." } }
+    { key: "kurumsal", art: "kurumsal-yayin", tr: "Kurumsal Yayınlar", en: "Corporate Publications", cover: "/projects/elder-sektor-raporu/cover.webp", cap: { tr: "Sayfalar dizgide.", en: "Pages in layout." } },
+    { key: "sosyal-medya", art: "sosyal", tr: "Sosyal Medya", en: "Social Media", cover: "/projects/reels-kapaklari/cover.webp", cap: { tr: "Akış hazırlanıyor.", en: "Feed in progress." } },
+    { key: "kolaj", art: "kolaj", tr: "Kolaj", en: "Collage", cap: { tr: "Parçalar bir araya geliyor.", en: "Pieces coming together." } },
+    { key: "illustrasyon", art: "cizim", tr: "İllüstrasyon", en: "Illustration", cap: { tr: "Çizgiler çiziliyor.", en: "Lines being drawn." } },
+    { key: "infografik", art: "harita", tr: "İnfografik ve Harita", en: "Infographics & Maps", cap: { tr: "Veriler şekilleniyor.", en: "Data taking shape." } },
+    { key: "marka", art: "branding", tr: "Marka ve Kimlik", en: "Brand & Identity", cap: { tr: "Kimlik şekilleniyor.", en: "Identity taking shape." } },
+    { key: "etkinlik", art: "interaktif", tr: "Etkinlik ve İnteraktif", en: "Events & Interactive", cover: "/projects/elder-cop31-kiosk/cover.jpg", cap: { tr: "Stand kuruluyor.", en: "Stand under construction." } },
+    { key: "freeze-frame", art: "kare", tr: "Freeze Frame'ler", en: "Freeze Frames", cols: 2, cover: "/projects/freeze-frame/cover.webp", cap: { tr: "Sahne kuruluyor.", en: "Scene being set." } },
+    { key: "bagimsiz", art: "sosyal", tr: "Bağımsız İşler", en: "Independent Work", cover: "/projects/sunu/v2.jpg", cap: { tr: "Yakında.", en: "Coming soon." } }
   ];
+  /* eski kategori adresleri (#editoryal-tasarim gibi) yenisine çevrilir */
+  var OLD_CATS = { "editoryal-tasarim": "kurumsal", "gorsel-kimlik": "marka", "etkinlik-mekansal": "etkinlik", "gorsel-hikaye": "freeze-frame", "dijital-tasarim": "sosyal-medya" };
+  function filled(c) { var ps = window.PROJECTS; return !ps || ps.some(function (p) { return p.category === c.key; }); }
+  function liveCats() { return CATEGORIES.filter(filled); }
+  /* Kategori kutusu (ana sayfa ve İşler > Tümü): görsel, ad, içindeki iş sayısı */
+  function catCard(c) {
+    var ps = (window.PROJECTS || []).filter(function (p) { return p.category === c.key && !p.parent; });
+    var img = c.cover || (ps[0] && ps[0].cover);
+    var n = ps.reduce(function (a, p) { return a + Math.max(1, (window.PROJECTS || []).filter(function (x) { return x.parent === p.id; }).length); }, 0);
+    return '<a class="card is-project is-cat reveal" href="/isler#' + c.key + '"><div class="card-media">' +
+      (img ? '<img src="' + esc(url(img)) + '" alt="" loading="lazy">' : artFor(c)) + "</div>" +
+      '<div class="card-body"><div><h3>' + esc(c[lang]) + "</h3><p>" + esc(n + " " + t(n === 1 ? "cat.one" : "cat.many")) + "</p></div></div></a>";
+  }
 
   /* ---------- Kategori çizimleri (tek çizgi, el çizimi tarzı) ----------
      i = siyah/beyaz çizgi, t = kiremit, g = yeşil, tf/gf = dolgu */
@@ -68,6 +85,24 @@
       '<circle class="i" cx="38" cy="120" r="6"/>' +
       '<circle class="i" cx="54" cy="128" r="6"/>' +
       '<path class="i" d="M42 115 L78 92 M58 123 L78 100"/>',
+    "sosyal":
+      '<path class="i" d="M76 18 L124 18 Q130 18 130 24 L130 126 Q130 132 124 132 L76 132 Q70 132 70 126 L70 24 Q70 18 76 18 Z"/>' +
+      '<path class="i thin" d="M92 26 L108 26"/>' +
+      '<path class="t" d="M100 96 Q86 84 86 74 Q86 66 93 66 Q98 66 100 72 Q102 66 107 66 Q114 66 114 74 Q114 84 100 96 Z"/>' +
+      '<path class="g" d="M80 112 L98 112"/>' +
+      '<circle class="gf" cx="116" cy="112" r="3"/>',
+    "cizim":
+      '<path class="i" d="M40 108 Q70 60 100 82 Q128 102 160 50"/>' +
+      '<path class="t" d="M140 30 L168 58 L120 106 L104 110 L108 94 Z"/>' +
+      '<path class="i thin" d="M108 94 L120 106"/>' +
+      '<circle class="gf" cx="46" cy="118" r="3"/>',
+    "kare":
+      '<path class="i" d="M36 34 L164 34 L164 116 L36 116 Z"/>' +
+      '<path class="i thin" d="M36 46 L164 46 M36 104 L164 104"/>' +
+      '<path class="i thin" d="M46 34 L46 46 M60 34 L60 46 M74 34 L74 46 M126 104 L126 116 M140 104 L140 116 M154 104 L154 116"/>' +
+      '<circle class="t" cx="96" cy="66" r="9"/>' +
+      '<path class="t" d="M96 75 L94 92 M95 80 L112 72 M95 80 L80 88 M94 92 L108 100 M94 92 L84 102"/>' +
+      '<path class="g" d="M54 98 L146 98"/>',
     "branding":
       '<path class="i" d="M36 50 L128 44 L132 106 L40 112 Z"/>' +
       '<circle class="t" cx="68" cy="76" r="12"/>' +
@@ -85,12 +120,12 @@
   /* ---------- Ortak metinler ---------- */
   var TEXT = {
     tr: {
-      "nav.work": "İşler", "nav.about": "Hakkımda", "nav.contact": "İletişim", "nav.home": "Ana sayfa", "nav.allWork": "Tüm işler",
+      "nav.work": "İşler", "nav.about": "Hakkımda", "nav.contact": "İletişim", "nav.home": "Ana sayfa", "nav.allWork": "Tüm işler", "cat.one": "iş", "cat.many": "iş",
       "title": "Görsel İletişim Tasarımcısı & Direktörü",
       "footer.top": "Başa dön ↑", "footer.lang": "English"
     },
     en: {
-      "nav.work": "Work", "nav.about": "About", "nav.contact": "Contact", "nav.home": "Home", "nav.allWork": "All work",
+      "nav.work": "Work", "nav.about": "About", "nav.contact": "Contact", "nav.home": "Home", "nav.allWork": "All work", "cat.one": "piece", "cat.many": "pieces",
       "title": "Visual Communication Designer & Director",
       "footer.top": "Back to top ↑", "footer.lang": "Türkçe"
     }
@@ -104,8 +139,9 @@
   function pick(v) { return v && typeof v === "object" ? (v[lang] || v.tr || "") : (v == null ? "" : String(v)); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function url(p) { return !p ? "" : (/^(https?:)?\/\//.test(p) || p.charAt(0) === "/") ? p : "/" + p; }
-  /* Her kategorinin içindeki iş türleri (alt gruplar). Projede "format" alanıyla seçilir. */
-  var FORMATS = {
+  /* Kategorinin içindeki alt gruplar. Şimdilik kullanılmıyor (kategoriler zaten türe göre). */
+  var FORMATS = {};
+  var FORMATS_OLD = {
     "editoryal-tasarim": [{ key: "kurumsal-dokuman", tr: "Kurumsal Dokümanlar", en: "Corporate Documents" }],
     "gorsel-kimlik": [{ key: "logo", tr: "Logo ve Kimlik", en: "Logo & Identity" }],
     "etkinlik-mekansal": [{ key: "fuar-etkinlik", tr: "Fuar ve Etkinlik", en: "Fairs & Events" }],
@@ -217,7 +253,7 @@
   function renderDrop() {
     var d = document.getElementById("navDrop");
     if (!d) return;
-    d.innerHTML = CATEGORIES.map(function (c) {
+    d.innerHTML = liveCats().map(function (c) {
       return '<a class="drop-link" href="/isler#' + c.key + '"><span class="drop-art">' + artFor(c) + '</span><span>' + esc(c[lang]) + "</span></a>";
     }).join("") + '<a class="drop-all" href="/isler">' + esc(t("nav.allWork")) + " →</a>";
   }
@@ -283,7 +319,7 @@
   }
 
   window.Site = {
-    CATEGORIES: CATEGORIES, FORMATS: FORMATS, format: format, sound: sound, category: category, num: num, tag: tag, artFor: artFor,
+    CATEGORIES: CATEGORIES, liveCats: liveCats, catCard: catCard, OLD_CATS: OLD_CATS, FORMATS: FORMATS, format: format, sound: sound, category: category, num: num, tag: tag, artFor: artFor,
     t: t, pick: pick, esc: esc, url: url, addText: addText, onLang: onLang, observe: observe,
     lang: function () { return lang; }, init: init,
     reduced: !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)

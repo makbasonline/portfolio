@@ -63,7 +63,7 @@
         '<div class="pm-actions reveal"><p class="pm-hint">' + S.esc(S.t("p.hint")) + '</p><div class="pm-btns">' +
         '<a class="pm-page" href="' + S.esc(S.url(p.embed)) + '" target="_blank" rel="noopener">' + S.esc(S.t("p.page")) + " ↗</a>" +
         '<button class="pm-open" type="button" id="fsBtn">' + S.esc(S.t("p.full")) + "</button></div></div>";
-    } else if (p.cover && !kids.length && !p.stories && !p.frames && !p.long && !p.book && !p.books) {
+    } else if (p.cover && !kids.length && !p.stories && !p.frames && !p.long && !p.book && !p.books && !p.videos) {
       html += '<figure class="p-cover reveal"><img src="' + S.esc(S.url(p.cover)) + '" alt=""></figure>';
     }
 
@@ -74,6 +74,12 @@
           '<img src="' + S.esc(S.url(k.cover)) + '" alt="" loading="lazy"></div>' +
           '<div class="card-body"><div><h3>' + S.esc(S.pick(k.title)) + "</h3>" + (S.pick(k.summary) ? "<p>" + S.esc(S.pick(k.summary)) + "</p>" : "") + "</div></div></a>";
       }).join("") + "</div></div>";
+    }
+    /* Dikey videolar yan yana; ses kullanıcı oynatınca açılır */
+    if (p.videos && p.videos.length) {
+      html += '<div class="p-videos reveal">' + p.videos.map(function (v) {
+        return '<video src="' + S.esc(S.url(v.src)) + '" poster="' + S.esc(S.url(v.poster || "")) + '" controls playsinline preload="none"></video>';
+      }).join("") + "</div>";
     }
     if (p.stories && window.Stories) html += window.Stories.html(p.stories);
     if (p.book && window.Book) html += window.Book.html(p.book);

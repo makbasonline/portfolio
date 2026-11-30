@@ -107,6 +107,11 @@
       "source": "/files/Elder-Sector-Report-2025-EN.pdf",
       "destination": "/files/elder-rapor-en.pdf",
       "permanent": true
+    },
+    {
+      "source": "/isler/freeze-frame",
+      "destination": "/isler#freeze-frame",
+      "permanent": false
     }
   ]
 }

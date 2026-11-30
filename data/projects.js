@@ -5,22 +5,15 @@
   Yeni proje eklemek için aşağıdaki şablonu kopyalayıp doldurun. Boş bıraktığınız alanlar sitede görünmez.
   Görselleri /projects/<id>/ klasörüne koyun.
 
-  "category" şu anahtarlardan biri olmalı:
-    editoryal-tasarim, gorsel-kimlik, etkinlik-mekansal, infografik, gorsel-hikaye, dijital-tasarim
-
-  "format" (alt grup) kategoriye göre:
-    editoryal-tasarim: kurumsal-dokuman
-    gorsel-kimlik:     logo
-    etkinlik-mekansal: fuar-etkinlik
-    infografik:        harita, infografik
-    gorsel-hikaye:     kolaj, freeze-frame, cizim
-    dijital-tasarim:   reels, karusel, story, interaktif
+  "category" şu anahtarlardan biri olmalı (sıra ve adlar js/common.js > CATEGORIES):
+    kurumsal, sosyal-medya, kolaj, illustrasyon, infografik, marka, etkinlik, freeze-frame, bagimsiz
+  İçinde iş olmayan kategori sitede görünmez.
+  "parent": bir ana kutunun içinde listelenecek alt işler için (ör. story setleri → parent: "story").
 
   Şablon:
   {
     id: "ornek-proje",                         // adreste görünür: /isler/ornek-proje
-    category: "editoryal-tasarim",
-    format: "kurumsal-dokuman",                // kategorinin içindeki alt grup (aşağıdaki listeye bakın)
+    category: "editoryal-tasarim",                // kategorinin içindeki alt grup (aşağıdaki listeye bakın)
     year: 2025,
     cover: "/projects/ornek-proje/kapak.jpg",  // kart ve sayfa kapağı
     title: { tr: "Proje adı", en: "Project title" },
@@ -50,9 +43,7 @@
 window.PROJECTS = [
   {
     id: "kiosk",
-    featured: true,
-    category: "dijital-tasarim",
-    format: "interaktif",
+    category: "etkinlik",
     year: 2026,
     cover: "/projects/elder-cop31-kiosk/cover.jpg",
     title: { tr: "Elder · COP31 İnteraktif Kiosk Arayüzü", en: "Elder · COP31 Interactive Kiosk Interface" },
@@ -71,9 +62,7 @@ window.PROJECTS = [
   },
   {
     id: "elder-rapor",
-    featured: true,
-    category: "editoryal-tasarim",
-    format: "kurumsal-dokuman",
+    category: "kurumsal",
     year: 2025,
     cover: "/projects/elder-sektor-raporu/cover.webp",
     title: { tr: "Elder · Elektrik Dağıtımı Sektör Raporu 2025", en: "Elder · Electricity Distribution Sector Report 2025" },
@@ -96,8 +85,7 @@ window.PROJECTS = [
   },
   {
     id: "elder-egitim",
-    category: "editoryal-tasarim",
-    format: "kurumsal-dokuman",
+    category: "kurumsal",
     year: 2026,
     cover: "/projects/elder-egitim/cover.webp",
     title: { tr: "Elder Akademi · Eğitim Dokümanları", en: "Elder Academy · Training Documents" },
@@ -121,8 +109,7 @@ window.PROJECTS = [
   },
   {
     id: "tugiad-sunum",
-    category: "editoryal-tasarim",
-    format: "kurumsal-dokuman",
+    category: "kurumsal",
     year: 2026,
     cover: "/projects/tugiad-sunum/cover.webp",
     title: { tr: "TÜGİAD Ankara · Merkez Bankası Sunumu", en: "TÜGİAD Ankara · Central Bank Presentation" },
@@ -142,8 +129,7 @@ window.PROJECTS = [
   },
   {
     id: "katalog",
-    category: "editoryal-tasarim",
-    format: "kurumsal-dokuman",
+    category: "kurumsal",
     year: 2024,
     cover: "/projects/tt-dijital-katalog/cover.webp",
     title: { tr: "Türkiye Today · Dijital Katalog", en: "Türkiye Today · Digital Catalogue" },
@@ -161,8 +147,7 @@ window.PROJECTS = [
   },
   {
     id: "kilim",
-    category: "editoryal-tasarim",
-    format: "kurumsal-dokuman",
+    category: "kurumsal",
     year: 2024,
     cover: "/projects/kilim-brosur/cover.webp",
     title: { tr: "Kilimlerin Dili · Broşür", en: "Language of Kilims · Brochure" },
@@ -184,21 +169,8 @@ window.PROJECTS = [
     ]
   },
   {
-    /* Ana kart: Freeze Frame setleri bunun içinde listelenir (alt işlerde parent: "freeze-frame") */
-    id: "freeze-frame",
-    featured: true,
-    category: "gorsel-hikaye",
-    format: "freeze-frame",
-    year: 2025,
-    cover: "/projects/freeze-frame/cover.webp",
-    title: { tr: "Freeze Frame Serisi", en: "Freeze Frame Series" },
-    summary: { tr: "Serinin altı seti. Her birine tıklayıp tamamını görebilirsiniz.", en: "Six sets from the series. Open any of them to see it in full." }
-  },
-  {
     id: "creative-agency",
-    parent: "freeze-frame",
-    category: "gorsel-hikaye",
-    format: "freeze-frame",
+    category: "freeze-frame",
     cover: "/projects/freeze-frame-creative-agency/cover.webp",
     coverRatio: "1616 / 1264",
     title: "Creative Agency",
@@ -207,9 +179,7 @@ window.PROJECTS = [
   },
   {
     id: "fashion-magazine",
-    parent: "freeze-frame",
-    category: "gorsel-hikaye",
-    format: "freeze-frame",
+    category: "freeze-frame",
     cover: "/projects/freeze-frame-fashion-magazine/cover.webp",
     coverRatio: "1616 / 1264",
     title: "Fashion Magazine",
@@ -218,9 +188,7 @@ window.PROJECTS = [
   },
   {
     id: "weekly-magazine",
-    parent: "freeze-frame",
-    category: "gorsel-hikaye",
-    format: "freeze-frame",
+    category: "freeze-frame",
     cover: "/projects/freeze-frame-weekly-magazine/cover.webp",
     coverRatio: "1616 / 1264",
     title: "Weekly Magazine",
@@ -229,9 +197,7 @@ window.PROJECTS = [
   },
   {
     id: "esports-team",
-    parent: "freeze-frame",
-    category: "gorsel-hikaye",
-    format: "freeze-frame",
+    category: "freeze-frame",
     cover: "/projects/freeze-frame-esports-team/cover.webp",
     coverRatio: "1616 / 1264",
     title: "E-Sports Team",
@@ -240,9 +206,7 @@ window.PROJECTS = [
   },
   {
     id: "newspaper-staff",
-    parent: "freeze-frame",
-    category: "gorsel-hikaye",
-    format: "freeze-frame",
+    category: "freeze-frame",
     cover: "/projects/freeze-frame-newspaper-staff/cover.webp",
     coverRatio: "1616 / 1264",
     title: "Newspaper Staff",
@@ -251,9 +215,7 @@ window.PROJECTS = [
   },
   {
     id: "apparel-brand",
-    parent: "freeze-frame",
-    category: "gorsel-hikaye",
-    format: "freeze-frame",
+    category: "freeze-frame",
     cover: "/projects/freeze-frame-apparel-brand/cover.webp",
     coverRatio: "1616 / 1264",
     title: "Apparel Brand",
@@ -263,8 +225,7 @@ window.PROJECTS = [
   {
     /* Ana kart: story setleri bunun içinde listelenir (alt işlerde parent: "story") */
     id: "story",
-    category: "dijital-tasarim",
-    format: "story",
+    category: "sosyal-medya",
     cover: "/projects/story/cover.webp",
     title: { tr: "Story Setleri", en: "Story Sets" },
     summary: { tr: "Editoryal Instagram story setlerinden altı örnek.", en: "Six editorial Instagram story sets." }
@@ -272,8 +233,7 @@ window.PROJECTS = [
   {
     id: "life-in-timeline",
     parent: "story",
-    category: "dijital-tasarim",
-    format: "story",
+    category: "sosyal-medya",
     cover: "/projects/story-life-in-timeline/cover.webp",
     coverRatio: "1616 / 1264",
     title: "Life in Timeline",
@@ -283,8 +243,7 @@ window.PROJECTS = [
   {
     id: "nuclear-dilemma",
     parent: "story",
-    category: "dijital-tasarim",
-    format: "story",
+    category: "sosyal-medya",
     cover: "/projects/story-nuclear-dilemma/cover.webp",
     coverRatio: "1616 / 1264",
     title: "Nuclear Dilemma",
@@ -294,8 +253,7 @@ window.PROJECTS = [
   {
     id: "engines-of-war",
     parent: "story",
-    category: "dijital-tasarim",
-    format: "story",
+    category: "sosyal-medya",
     cover: "/projects/story-engines-of-war/cover.webp",
     coverRatio: "1616 / 1264",
     title: "Engines of War",
@@ -305,8 +263,7 @@ window.PROJECTS = [
   {
     id: "rise-of-ai",
     parent: "story",
-    category: "dijital-tasarim",
-    format: "story",
+    category: "sosyal-medya",
     cover: "/projects/story-rise-of-ai/cover.webp",
     coverRatio: "1616 / 1264",
     title: "Rise of AI",
@@ -316,8 +273,7 @@ window.PROJECTS = [
   {
     id: "campus-voices",
     parent: "story",
-    category: "dijital-tasarim",
-    format: "story",
+    category: "sosyal-medya",
     cover: "/projects/story-campus-voices/cover.webp",
     coverRatio: "1616 / 1264",
     title: "Campus Voices",
@@ -327,8 +283,7 @@ window.PROJECTS = [
   {
     id: "art-culture-journal",
     parent: "story",
-    category: "dijital-tasarim",
-    format: "story",
+    category: "sosyal-medya",
     cover: "/projects/story-art-culture-journal/cover.webp",
     coverRatio: "1616 / 1264",
     title: "Art & Culture Journal",
@@ -337,9 +292,7 @@ window.PROJECTS = [
   },
   {
     id: "reels",
-    featured: true,
-    category: "dijital-tasarim",
-    format: "reels",
+    category: "sosyal-medya",
     cover: "/projects/reels-kapaklari/cover.webp",
     title: { tr: "Reels Kapakları", en: "Reels Covers" },
     summary: {
@@ -382,6 +335,21 @@ window.PROJECTS = [
         ]
       }
     ]
-  }
+  },
+  {
+    id: "sunu",
+    category: "bagimsiz",
+    cover: "/projects/sunu/v2.jpg",
+    title: { tr: "Sunu · Reels Videoları", en: "Sunu · Reels Videos" },
+    summary: { tr: "Kendi markam Sunu için hazırladığım iki Reels videosu.", en: "Two Reels videos made for my own brand, Sunu." },
+    specs: {
+      client: { tr: "Sunu (kendi markam)", en: "Sunu (my own brand)" },
+      size: { tr: "1080 × 1920, dikey video", en: "1080 × 1920, vertical video" }
+    },
+    videos: [
+      { src: "/projects/sunu/v2.mp4", poster: "/projects/sunu/v2.jpg" },
+      { src: "/projects/sunu/v1.mp4", poster: "/projects/sunu/v1.jpg" }
+    ]
+  },
   // Boş kategoriler sitede çizimli kart olarak görünür.
 ];

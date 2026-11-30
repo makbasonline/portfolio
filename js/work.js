@@ -6,13 +6,13 @@
     en: { "work.heading": "Selected <em>work</em>", "work.lead": "Browse by category. No ranking; start wherever you like.", "work.all": "All", "work.live": "Live", "work.pdf": "Download PDF portfolio" }
   });
 
-  var keys = S.CATEGORIES.map(function (c) { return c.key; });
-  var active = (location.hash || "").slice(1);
-  if (keys.indexOf(active) < 0) active = "all";
+  var keys = S.liveCats().map(function (c) { return c.key; });
+  function fromHash() { var h = (location.hash || "").slice(1); h = S.OLD_CATS[h] || h; return keys.indexOf(h) < 0 ? "all" : h; }
+  var active = fromHash();
 
   function renderTabs() {
     var tabs = document.getElementById("tabs");
-    var list = [{ key: "all", tr: S.t("work.all"), en: S.t("work.all") }].concat(S.CATEGORIES);
+    var list = [{ key: "all", tr: S.t("work.all"), en: S.t("work.all") }].concat(S.liveCats());
     tabs.innerHTML = list.map(function (c) {
       return '<button class="tab" role="tab" type="button" data-key="' + c.key + '" aria-selected="' + (c.key === active) + '">' + S.esc(c[S.lang()]) + "</button>";
     }).join("");
@@ -37,36 +37,22 @@
       '<div class="card-media">' + S.artFor(cat) + "</div>" +
       '<div class="card-body"><div><h3>' + S.esc(cat[S.lang()]) + '</h3><p class="cap">' + S.esc(S.pick(cat.cap)) + "</p></div></div></article>";
   }
+  /* Tümü: kategori kutuları. Bir kategori seçiliyse o kategorinin işleri (alt işler kendi ana kutusunun içinde). */
   function renderGrid() {
     var grid = document.getElementById("grid");
-    var cats = active === "all" ? S.CATEGORIES : S.CATEGORIES.filter(function (c) { return c.key === active; });
-    var html = "";
-    cats.forEach(function (cat) {
-      /* Tümü: yalnızca ana başlıklar (alt işler ana kartın içinde). Kategori seçiliyken alt işler kendi türü altında tek tek görünür, ana kart gizlenir. */
-      var items = projects.filter(function (p) {
-        if (p.category !== cat.key) return false;
-        if (active === "all") return !p.parent;
-        return !projects.some(function (x) { return x.parent === p.id; });
-      });
-      if (!items.length) { html += placeholderFor(cat); return; }
-      if (active === "all") { html += items.map(function (p) { return cardFor(p, cat); }).join(""); return; }
-      /* Tek kategori seçiliyken işler türlerine göre alt başlıklarla gruplanır */
-      var fmts = (S.FORMATS[cat.key] || []).concat([{ key: "" }]);
-      fmts.forEach(function (f) {
-        var list = items.filter(function (p) { return f.key ? p.format === f.key : !S.format(cat.key, p.format); });
-        if (!list.length) return;
-        if (f.key) html += '<h2 class="fmt-title reveal">' + S.esc(f[S.lang()]) + "</h2>";
-        var cards = list.map(function (p) { return cardFor(p, cat); }).join("");
-        html += f.cols === 2 ? '<div class="sub-grid two">' + cards + "</div>" : cards;
-      });
-    });
+    var html;
+    if (active === "all") html = S.liveCats().map(S.catCard).join("");
+    else {
+      var cat = S.category(active);
+      var cards = projects.filter(function (p) { return p.category === cat.key && !p.parent; }).map(function (p) { return cardFor(p, cat); }).join("");
+      html = cat.cols === 2 ? '<div class="sub-grid two">' + cards + "</div>" : cards;
+    }
     grid.innerHTML = html;
     S.observe(grid.querySelectorAll(".reveal"));
   }
 
   window.addEventListener("hashchange", function () {
-    var h = (location.hash || "").slice(1);
-    active = keys.indexOf(h) < 0 ? "all" : h;
+    active = fromHash();
     renderTabs(); renderGrid();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
