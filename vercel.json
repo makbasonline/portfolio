@@ -117,6 +117,16 @@
       "source": "/isler/tek-sayfa",
       "destination": "/isler/post",
       "permanent": true
+    },
+    {
+      "source": "/isler/sunu",
+      "destination": "/isler/videolar",
+      "permanent": true
+    },
+    {
+      "source": "/isler/ankara-vektor",
+      "destination": "/isler/videolar",
+      "permanent": true
     }
   ],
   "git": {

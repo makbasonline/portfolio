@@ -517,30 +517,12 @@ window.PROJECTS = [
     summary: { tr: "Meclisteki partileri ve siyasi blokları anlatan sekiz kolajlık seri.", en: "An eight-piece series on the parties and political blocs in parliament." },
     grid: { base: "/projects/turkiye-siyaseti/", items: [[2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467]] }
   },
-  {
-    id: "balkon",
-    category: "illustrasyon",
-    cover: "/projects/balkon/cover.webp",
-    title: { tr: "Ankara Balkonları", en: "Balconies of Ankara" },
-    summary: { tr: "Ankara apartmanlarının balkon korkuluklarından yola çıkan dijital illüstrasyon serisi.", en: "A digital illustration series based on the balcony railings of Ankara apartment blocks." },
-    grid: { base: "/projects/balkon/", max: 4, items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
-  },
-  {
-    id: "kapi-pencere",
-    category: "illustrasyon",
-    cover: "/projects/kapi-pencere/cover.webp",
-    title: { tr: "Ankara Kapıları ve Pencereleri", en: "Doors & Windows of Ankara" },
-    summary: { tr: "Aynı dille çizilmiş apartman kapıları ve pencereleri.", en: "Apartment doors and windows drawn in the same visual language." },
-    grid: { base: "/projects/kapi-pencere/", max: 5, items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
-  },
-  {
-    id: "tabela",
-    category: "illustrasyon",
-    cover: "/projects/tabela/cover.webp",
-    title: { tr: "Ankara Tabelaları", en: "Street Signs of Ankara" },
-    summary: { tr: "Ankara sokaklarından cadde ve yön tabelaları.", en: "Street and direction signs from the streets of Ankara." },
-    grid: { base: "/projects/tabela/", max: 5, items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
-  },
+
+
+
+
+
+
   {
     id: "ankara",
     category: "illustrasyon",
@@ -548,24 +530,42 @@ window.PROJECTS = [
     title: { tr: "Ankara'dan Kareler", en: "Scenes from Ankara" },
     summary: { tr: "Şehrin simge yapıları, metro durakları ve gündelik görüntüleri.", en: "The city's landmarks, metro stations and everyday scenes." },
     grid: { base: "/projects/ankara/", items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
-  },
-  {
-    id: "dijital-cizim",
-    category: "illustrasyon",
-    cover: "/projects/dijital-cizim/cover.webp",
-    title: { tr: "Dijital Çizimler", en: "Digital Drawings" },
-    summary: { tr: "Portre ve nesne çalışmaları.", en: "Portrait and object studies." },
-    grid: { base: "/projects/dijital-cizim/", items: [[638, 797], [2000, 2000], [1250, 1250], [2000, 2400], [1500, 1500], [2400, 2400], [1200, 1300], [1800, 2400], [1723, 1897], [1440, 2400], [2400, 2400], [2400, 2400]] }
-  },
-  {
+  },  {
     id: "karakalem",
     category: "illustrasyon",
     cover: "/projects/karakalem/cover.webp",
     title: { tr: "Karakalem Çalışmaları", en: "Pencil Studies" },
     summary: { tr: "Resim kursunda yaptığım karakalem natürmort, figür ve portre çalışmaları.", en: "Still life, figure and portrait studies in pencil from an art course." },
     grid: { base: "/projects/karakalem/", items: [[1500, 2000], [2000, 1449], [2000, 1500], [2000, 1500], [1500, 2000], [2000, 1500], [1500, 2000], [1500, 2000], [1500, 2000], [2000, 1500]] }
-  },
-  {
+  },  {
+    id: "dijital-cizim",
+    category: "illustrasyon",
+    cover: "/projects/dijital-cizim/cover.webp",
+    title: { tr: "Dijital Çizimler", en: "Digital Drawings" },
+    summary: { tr: "Portre ve nesne çalışmaları.", en: "Portrait and object studies." },
+    grid: { base: "/projects/dijital-cizim/", items: [[638, 797], [2000, 2000], [1250, 1250], [2000, 2400], [1500, 1500], [2400, 2400], [1200, 1300], [1800, 2400], [1723, 1897], [1440, 2400], [2400, 2400], [2400, 2400]] }
+  },  {
+    id: "tabela",
+    category: "illustrasyon",
+    cover: "/projects/tabela/cover.webp",
+    title: { tr: "Ankara Tabelaları", en: "Street Signs of Ankara" },
+    summary: { tr: "Ankara sokaklarından cadde ve yön tabelaları.", en: "Street and direction signs from the streets of Ankara." },
+    grid: { base: "/projects/tabela/", max: 5, items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
+  },  {
+    id: "balkon",
+    category: "illustrasyon",
+    cover: "/projects/balkon/cover.webp",
+    title: { tr: "Ankara Balkonları", en: "Balconies of Ankara" },
+    summary: { tr: "Ankara apartmanlarının balkon korkuluklarından yola çıkan dijital illüstrasyon serisi.", en: "A digital illustration series based on the balcony railings of Ankara apartment blocks." },
+    grid: { base: "/projects/balkon/", max: 4, items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
+  },  {
+    id: "kapi-pencere",
+    category: "illustrasyon",
+    cover: "/projects/kapi-pencere/cover.webp",
+    title: { tr: "Ankara Kapıları ve Pencereleri", en: "Doors & Windows of Ankara" },
+    summary: { tr: "Aynı dille çizilmiş apartman kapıları ve pencereleri.", en: "Apartment doors and windows drawn in the same visual language." },
+    grid: { base: "/projects/kapi-pencere/", max: 5, items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
+  },  {
     id: "infografik",
     category: "infografik",
     cover: "/projects/infografik/cover.webp",
@@ -579,32 +579,21 @@ window.PROJECTS = [
     }
   },
   {
-    id: "sunu",
+    id: "videolar",
     category: "bagimsiz",
     cover: "/projects/sunu/v2.jpg",
-    title: { tr: "Sunu · Reels Videoları", en: "Sunu · Reels Videos" },
-    summary: { tr: "Kendi markam Sunu için hazırladığım iki Reels videosu.", en: "Two Reels videos made for my own brand, Sunu." },
+    title: { tr: "Reels Videoları", en: "Reels Videos" },
+    summary: { tr: "Kendi markam Sunu için iki Reels ve Ankara çizimlerimden hazırladığım Ankara Vektör Reels'ı.", en: "Two Reels for my own brand Sunu, and the Ankara Vektör Reels made from my Ankara drawings." },
     specs: {
-      client: { tr: "Sunu (kendi markam)", en: "Sunu (my own brand)" },
       size: { tr: "1080 × 1920, dikey video", en: "1080 × 1920, vertical video" }
     },
     videos: [
       { src: "/projects/sunu/v2.mp4", poster: "/projects/sunu/v2.jpg" },
-      { src: "/projects/sunu/v1.mp4", poster: "/projects/sunu/v1.jpg" }
-    ]
-  },
-  {
-    id: "ankara-vektor",
-    category: "bagimsiz",
-    cover: "/projects/ankara-vektor/cover.webp",
-    title: { tr: "Ankara Vektör · Reels", en: "Ankara Vektör · Reels" },
-    summary: { tr: "Ankara çizimlerimden hazırladığım Reels videosu.", en: "A Reels video made from my Ankara drawings." },
-    specs: {
-      size: { tr: "1080 × 1920, dikey video", en: "1080 × 1920, vertical video" }
-    },
-    videos: [
+      { src: "/projects/sunu/v1.mp4", poster: "/projects/sunu/v1.jpg" },
       { src: "/projects/ankara-vektor/reels.mp4", poster: "/projects/ankara-vektor/reels.jpg" }
     ]
   },
+
+
   // Boş kategoriler sitede çizimli kart olarak görünür.
 ];
