@@ -132,6 +132,66 @@ window.PROJECTS = [
     long: { base: "/projects/freeze-frame-apparel-brand/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
   },
   {
+    id: "story-life-in-timeline",
+    category: "dijital-tasarim",
+    format: "story",
+    cover: "/projects/story-life-in-timeline/cover.webp",
+    coverRatio: "1616 / 1264",
+    title: "Life in Timeline",
+    summary: { tr: "Editoryal Instagram Story Seti · Vol. 01", en: "Editorial Instagram Stories · Vol. 01" },
+    long: { base: "/projects/story-life-in-timeline/", tiles: 4, last: 500 }
+  },
+  {
+    id: "story-nuclear-dilemma",
+    category: "dijital-tasarim",
+    format: "story",
+    cover: "/projects/story-nuclear-dilemma/cover.webp",
+    coverRatio: "1616 / 1264",
+    title: "Nuclear Dilemma",
+    summary: { tr: "Editoryal Instagram Story Seti · Vol. 03", en: "Editorial Instagram Stories · Vol. 03" },
+    long: { base: "/projects/story-nuclear-dilemma/", tiles: 4, last: 500 }
+  },
+  {
+    id: "story-engines-of-war",
+    category: "dijital-tasarim",
+    format: "story",
+    cover: "/projects/story-engines-of-war/cover.webp",
+    coverRatio: "1616 / 1264",
+    title: "Engines of War",
+    summary: { tr: "Editoryal Instagram Story Seti · Vol. 04", en: "Editorial Instagram Stories · Vol. 04" },
+    long: { base: "/projects/story-engines-of-war/", tiles: 4, last: 500 }
+  },
+  {
+    id: "story-rise-of-ai",
+    category: "dijital-tasarim",
+    format: "story",
+    cover: "/projects/story-rise-of-ai/cover.webp",
+    coverRatio: "1616 / 1264",
+    title: "Rise of AI",
+    summary: { tr: "Editoryal Instagram Story Seti · Vol. 05", en: "Editorial Instagram Stories · Vol. 05" },
+    long: { base: "/projects/story-rise-of-ai/", tiles: 4, last: 500 }
+  },
+  {
+    id: "story-campus-voices",
+    category: "dijital-tasarim",
+    format: "story",
+    cover: "/projects/story-campus-voices/cover.webp",
+    coverRatio: "1616 / 1264",
+    title: "Campus Voices",
+    summary: { tr: "Editoryal Instagram Story Seti · Vol. 07", en: "Editorial Instagram Stories · Vol. 07" },
+    long: { base: "/projects/story-campus-voices/", tiles: 4, last: 500 }
+  },
+  {
+    id: "story-art-culture-journal",
+    category: "dijital-tasarim",
+    format: "story",
+    cover: "/projects/story-art-culture-journal/cover.webp",
+    coverRatio: "1616 / 1264",
+    title: "Art & Culture Journal",
+    summary: { tr: "Editoryal Instagram Story Seti · Vol. 09", en: "Editorial Instagram Stories · Vol. 09" },
+    long: { base: "/projects/story-art-culture-journal/", tiles: 4, last: 500 }
+  },
+  {
     id: "reels-kapaklari",
     featured: true,
     category: "dijital-tasarim",

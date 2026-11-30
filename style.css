@@ -555,7 +555,8 @@ a.card:focus-visible .card-media { box-shadow: 0 0 0 2px var(--green); }
 .p-long img { display: block; width: 100%; height: auto; }
 .sub-grid { grid-column: 1 / -1; display: grid; gap: inherit; grid-template-columns: repeat(3, 1fr); }
 .sub-grid.two { grid-template-columns: 1fr 1fr; }
-@media (max-width: 580px) { .sub-grid, .sub-grid.two { grid-template-columns: 1fr; } }
+.sub-grid.two > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - clamp(8px, 1vw, 14px)); }
+@media (max-width: 580px) { .sub-grid, .sub-grid.two { grid-template-columns: 1fr; } .sub-grid.two > :last-child:nth-child(odd) { width: auto; justify-self: stretch; } }
 
 /* ---------- Kategori içi alt başlıklar ---------- */
 .fmt-title { grid-column: 1 / -1; font-family: var(--f-head); font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 500; letter-spacing: -0.02em; padding-top: 18px; border-top: 1px solid var(--line); margin-bottom: -8px; }

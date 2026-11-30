@@ -69,7 +69,7 @@
       var lg = p.long, tiles = "";
       for (var ti = 1; ti <= lg.tiles; ti++) {
         var tb = lg.base + "p" + ti;
-        tiles += '<img src="' + S.esc(tb + "-1400.webp") + '" srcset="' + S.esc(tb + "-900.webp 900w, " + tb + "-1400.webp 1400w") + '" sizes="(max-width: 1400px) 100vw, 1400px" width="1400" height="1500" alt="' + (ti === 1 ? S.esc(S.pick(p.title)) : "") + '"' + (ti > 1 ? ' loading="lazy"' : "") + ">";
+        tiles += '<img src="' + S.esc(tb + "-1400.webp") + '" srcset="' + S.esc(tb + "-900.webp 900w, " + tb + "-1400.webp 1400w") + '" sizes="(max-width: 1400px) 100vw, 1400px" width="1400" height="' + (ti === lg.tiles && lg.last ? lg.last : 1500) + '" alt="' + (ti === 1 ? S.esc(S.pick(p.title)) : "") + '"' + (ti > 1 ? ' loading="lazy"' : "") + ">";
       }
       html += '<div class="p-long reveal">' + tiles + "</div>";
     }
