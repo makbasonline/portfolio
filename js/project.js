@@ -59,9 +59,11 @@
         '<div class="pm-actions reveal"><p class="pm-hint">' + S.esc(S.t("p.hint")) + '</p><div class="pm-btns">' +
         '<a class="pm-page" href="' + S.esc(S.url(p.embed)) + '" target="_blank" rel="noopener">' + S.esc(S.t("p.page")) + " ↗</a>" +
         '<button class="pm-open" type="button" id="fsBtn">' + S.esc(S.t("p.full")) + "</button></div></div>";
-    } else if (p.cover) {
+    } else if (p.cover && !p.stories) {
       html += '<figure class="p-cover reveal"><img src="' + S.esc(S.url(p.cover)) + '" alt=""></figure>';
     }
+
+    if (p.stories && window.Stories) html += window.Stories.html(p.stories);
 
     var specs = spec(S.t("spec.client"), sp.client) + spec(S.t("spec.role"), sp.role) + spec(S.t("spec.software"), sp.software) +
       spec(S.t("spec.size"), sp.size) + spec(S.t("spec.pages"), sp.pages) + spec(S.t("spec.date"), sp.date);
@@ -101,6 +103,7 @@
         } else open();
       });
     }
+    if (p.stories && window.Stories) window.Stories.mount(main, p.stories);
     S.observe(main.querySelectorAll(".reveal"));
     document.title = S.pick(p.title) + " · Mehmet Akbaş";
   }
