@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Üç Yıl · Gazze'de Çocuklar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF9F6; --ink:#2C2C2C; --t:#C67A60; --t2:#DDAA97; --g:#83C979;
+  --mute:rgba(44,44,44,.55); --line:rgba(44,44,44,.14); --adult:rgba(44,44,44,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#E9E6E0;overflow:hidden}
+body{font-family:Geist,system-ui,sans-serif;font-weight:450;color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1920px;height:1080px;background:var(--paper);position:relative;transform-origin:center;overflow:hidden}
+.screen{position:absolute;inset:0;padding:96px 128px 150px;opacity:0;pointer-events:none;transition:opacity .7s ease}
+.screen.on{opacity:1;pointer-events:auto}
+.kicker{font-family:Newsreader,serif;font-style:italic;font-size:30px;color:var(--mute)}
+h1,h2{font-family:Outfit,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:64px;margin-top:10px;max-width:1300px}
+h2 em{font-family:Newsreader,serif;font-style:italic;color:var(--t)}
+.big{font-family:Outfit,sans-serif;font-weight:300;font-size:150px;letter-spacing:-.04em;line-height:1;color:var(--t)}
+.lead{font-size:28px;line-height:1.45;max-width:760px;margin-top:22px}
+.src{position:absolute;left:128px;bottom:112px;font-size:18px;color:var(--mute);max-width:1500px;line-height:1.4}
+.src b{font-weight:600;color:var(--ink)}
+/* nav */
+#nav{position:absolute;left:0;right:0;bottom:0;height:84px;border-top:1px solid var(--line);display:flex;align-items:center;padding:0 128px;gap:36px;font-size:19px;background:var(--paper);z-index:5}
+#nav button{all:unset;cursor:pointer;color:var(--mute);padding:10px 0;position:relative}
+#nav button.on{color:var(--ink)}
+#nav button.on::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--t)}
+#nav .sp{flex:1}
+#nav .arr{font-size:26px;color:var(--ink);padding:10px 14px}
+/* cover */
+#s0 h1{font-size:230px;margin-top:150px}
+#s0 h1 em{font-family:Newsreader,serif;font-style:italic;color:var(--t);font-weight:400}
+#s0 .sub{font-family:Outfit;font-size:46px;font-weight:300;margin-top:18px}
+#s0 .dates{font-family:Newsreader,serif;font-style:italic;font-size:34px;color:var(--mute);margin-top:14px}
+#s0 .go{position:absolute;left:128px;top:720px;font-size:24px;border:1.5px solid var(--ink);border-radius:40px;padding:16px 34px;cursor:pointer}
+#gazamap{position:absolute;right:140px;top:90px;height:780px}
+/* dots */
+#dots{position:absolute;left:128px;top:375px}
+.legend{position:absolute;left:128px;right:128px;top:300px;display:flex;gap:44px;font-size:22px}
+.legend div{display:flex;align-items:center;gap:12px;cursor:pointer;padding:6px 0}
+.legend i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.legend span{color:var(--mute);font-variant-numeric:tabular-nums}
+.legend div.dim{opacity:.35}
+/* chart */
+svg text{font-family:Geist,sans-serif}
+.tl-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:20px;padding:12px 16px;border-radius:6px;line-height:1.35;transform:translate(-50%,-115%);white-space:nowrap;opacity:0;transition:opacity .2s}
+/* age */
+#ages{position:absolute;left:128px;right:128px;top:330px;display:flex;gap:70px;align-items:flex-end}
+.age{display:flex;flex-direction:column;gap:14px}
+.age canvas{display:block}
+.age .n{font-family:Outfit;font-size:46px;font-weight:300}
+.age .l{font-size:20px;color:var(--mute)}
+.key{display:flex;gap:28px;font-size:20px;margin-top:26px}
+.key i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-1px}
+/* split screens */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:110px;margin-top:60px}
+.stat .big{font-size:120px}
+.stat p{font-size:26px;line-height:1.45;margin-top:12px;max-width:640px}
+.stat small{display:block;font-size:18px;color:var(--mute);margin-top:10px}
+.grid-c{margin-top:28px;display:block}
+.bars{display:flex;gap:46px;align-items:flex-end;height:330px;margin-top:40px}
+.bar{display:flex;flex-direction:column;align-items:center;gap:10px;width:150px}
+.bar .b{width:100%;background:var(--t);transform-origin:bottom;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.bar .v{font-family:Outfit;font-size:34px;font-weight:300}
+.bar .d{font-size:19px;color:var(--mute);text-align:center}
+.sources{columns:2;column-gap:80px;font-size:20px;line-height:1.5;margin-top:40px}
+.sources p{break-inside:avoid;margin-bottom:18px}
+.sources b{font-weight:600}
+.note{font-family:Newsreader,serif;font-style:italic;font-size:24px;color:var(--mute);margin-top:30px;max-width:1500px;line-height:1.45}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+<!-- 0 cover -->
+<section class="screen on" id="s0">
+  <div class="kicker">Verilerle</div>
+  <h1>Üç <em>Yıl</em></h1>
+  <div class="sub">Gazze'de çocuklar</div>
+  <div class="dates">7 Ekim 2023 – 7 Ekim 2026</div>
+  <div class="go" data-go="1">Başlamak için dokunun →</div>
+  <svg id="gazamap" viewBox="0 0 600 760" aria-hidden="true"></svg>
+  <div class="src">Tüm veriler Birleşmiş Milletler kuruluşlarının (OCHA, UNICEF), IPC'nin ve Gazze Sağlık Bakanlığı'nın yayımladığı rakamlardır. Her ekranda kaynak ve tarih belirtilmiştir.</div>
+</section>
+
+<!-- 1 scale -->
+<section class="screen" id="s1">
+  <div class="kicker">Ölçek</div>
+  <h2>Kimliği belirlenen 74.237 kişiden <em>21.976'sı</em> çocuk.</h2>
+  
+  <div class="legend" id="legend"></div>
+  <canvas id="dots"></canvas>
+  <div class="src"><b>Kaynak:</b> Gazze Sağlık Bakanlığı, BM OCHA aracılığıyla (Gaza Reported Impact Snapshot, 4 Kasım 2026). Veri tarihi: 7 Ekim 2026. Kimliği belirlenmiş kişiler.</div>
+</section>
+
+<!-- 2 timeline -->
+<section class="screen" id="s2">
+  <div class="kicker">Üç yıl, adım adım</div>
+  <h2>Kimliği belirlenen çocuk sayısı, <em>zaman içinde</em></h2>
+  <svg id="tl" width="1664" height="560" style="position:absolute;left:128px;top:300px"></svg>
+  <div class="tl-tip" id="tip"></div>
+  <div class="src"><b>Kaynak:</b> Gazze Sağlık Bakanlığı isim listeleri (Mart 2024 – Mayıs 2026; Tech for Palestine derlemesi), BM OCHA (7 Ekim 2026). Ateşkes ve kıtlık tarihleri: BM, IPC. Noktalar listelerin yayımlandığı tarihlerdir; aradaki çizgi tahmin değil, bağlantıdır.</div>
+</section>
+
+<!-- 3 ages -->
+<section class="screen" id="s3">
+  <div class="kicker">Yaş</div>
+  <h2>Hayatını kaybeden çocukların <em>yaşları</em></h2>
+  <div class="key"><span><i style="background:var(--t)"></i>Erkek</span><span><i style="background:var(--t2)"></i>Kız</span><span style="color:var(--mute)">Her kare 10 çocuk</span></div>
+  <div id="ages"></div>
+  <div class="src"><b>Kaynak:</b> Gazze Sağlık Bakanlığı isim listesi, 7 Mayıs 2026 itibarıyla 21.637 çocuk (Tech for Palestine derlemesi). Yaş grupları listenin kendi gruplarıdır.</div>
+</section>
+
+<!-- 4 ceasefire -->
+<section class="screen" id="s4">
+  <div class="kicker">10 Ekim 2025 ateşkesinden sonra</div>
+  <h2>Ateşkesten sonraki bir yılda <em>340'tan fazla</em> çocuk</h2>
+  <div class="cols">
+    <div><canvas id="cf" class="grid-c"></canvas></div>
+    <div class="stat">
+      <div class="big">≈ 1</div>
+      <p>Ateşkesin ilk sekiz ayında, ortalama her gün bir çocuk hayatını kaybetti.</p>
+      <small>UNICEF, 19 Haziran 2026: 265 çocuk.</small>
+    </div>
+  </div>
+  <div class="src"><b>Kaynak:</b> UNICEF, Cenevre basın brifingi, 16 Ekim 2026 (340'tan fazla) ve 19 Haziran 2026 (265). Her nokta bir çocuk; 340 nokta gösterilmiştir.</div>
+</section>
+
+<!-- 5 families -->
+<section class="screen" id="s5">
+  <div class="kicker">Aileler</div>
+  <h2>Annesini, babasını ya da <em>ikisini birden</em> kaybeden çocuklar</h2>
+  <div class="cols">
+    <div class="stat"><div class="big" data-count="60000">60.000</div><p>çocuk, ebeveynlerinden birini ya da ikisini kaybetti.</p><small>UNICEF, Ekim 2026 (tahmin)</small><canvas id="orph" class="grid-c"></canvas></div>
+    <div class="stat"><div class="big" style="color:var(--ink)" data-count="800000">800.000</div><p>çocuk yerinden edildi.</p><small>UNICEF, 16 Ekim 2026</small><canvas id="disp" class="grid-c"></canvas></div>
+  </div>
+  <div class="src"><b>Kaynak:</b> UNICEF, 16 Ekim 2026; BM OCHA Gaza Reported Impact Snapshot, 4 Kasım 2026. Her nokta 1.000 çocuk.</div>
+</section>
+
+<!-- 6 hunger -->
+<section class="screen" id="s6">
+  <div class="kicker">Beslenme</div>
+  <h2>22 Ağustos 2025: Gazze'de kıtlık <em>ilk kez</em> resmi olarak doğrulandı</h2>
+  <div class="cols">
+    <div>
+      <p class="lead" style="margin-top:0">Akut yetersiz beslenme tedavisine alınan çocuk sayısı, aylık</p>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="stat">
+      <div class="big">1 / 8</div>
+      <p>çocukta bodurluk görülüyor (%12,2).</p>
+      <small>UNICEF SMART anketi, Ağustos 2026</small>
+      <div class="big" style="font-size:96px;margin-top:40px;color:var(--ink)">74.200</div>
+      <p>çocuğun Mayıs 2026 – Nisan 2027 arasında tedaviye ihtiyaç duyması bekleniyor; 11.400'den fazlası ağır vaka.</p>
+      <small>IPC, 23 Temmuz 2026</small>
+    </div>
+  </div>
+  <div class="src"><b>Kaynak:</b> IPC ve UNICEF, 22 Ağustos 2025; BM Haber, 24 Ağustos 2026 (Ağustos 2025 ve Mart 2026); BM OCHA, Beslenme Kümesi (Eylül 2026, 6–59 ay).</div>
+</section>
+
+<!-- 7 schools -->
+<section class="screen" id="s7">
+  <div class="kicker">Eğitim</div>
+  <h2>564 okul binasından <em>526'sının</em> yeniden yapılması ya da büyük onarım görmesi gerekiyor</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr">
+    <div><canvas id="sch" class="grid-c"></canvas></div>
+    <div class="stat">
+      <div class="big" style="color:var(--ink)">200.000</div>
+      <p>çocuk düzenli bir eğitime erişemiyor.</p>
+      <small>Eğitim Kümesi, Eylül 2026</small>
+    </div>
+  </div>
+  <div class="src"><b>Kaynak:</b> Eğitim Kümesi, Durum ve Savunuculuk Raporu (11 Ekim 2025 ve Eylül 2026), BM OCHA aracılığıyla, 4 Kasım 2026. Her kare bir okul binası.</div>
+</section>
+
+<!-- 8 sources -->
+<section class="screen" id="s8">
+  <div class="kicker">Kaynaklar ve yöntem</div>
+  <h2>Bu sunumdaki <em>her rakam</em> bir kaynağa dayanır</h2>
+  <div class="sources">
+    <p><b>BM OCHA</b>, Gaza Reported Impact Snapshot, 4 Kasım 2026; İnsani Durum Raporu, 18 Kasım 2026. ochaopt.org</p>
+    <p><b>UNICEF</b>, basın açıklamaları ve Cenevre brifingleri: 22 Ağustos 2025, 11 Eylül 2025, 19 Haziran 2026, 16 Ekim 2026. unicef.org</p>
+    <p><b>IPC</b> (Entegre Gıda Güvenliği Aşama Sınıflandırması), 22 Ağustos 2025 ve 23 Temmuz 2026 analizleri.</p>
+    <p><b>Gazze Sağlık Bakanlığı</b> isim listeleri, Tech for Palestine derlemesi (data.techforpalestine.org). Listeler yayımlandıkça güncellenir; kayıt eklenip çıkarılabilir.</p>
+    <p><b>BM Haber</b>, 24 Ağustos 2026.</p>
+  </div>
+  <p class="note">Ölüm rakamları kimliği belirlenmiş kişileri kapsar. Sunumda yorum yer almaz, yalnızca yayımlanmış veriler gösterilir. Kasım 2026.</p>
+</section>
+
+<nav id="nav"></nav>
+<div id="tipwrap"></div>
+</div></div>
+
+<script>
+(function(){
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')'}
+addEventListener('resize',fit);fit();
+const C={paper:'#FAF9F6',ink:'#2C2C2C',t:'#C67A60',t2:'#DDAA97',adult:'rgba(44,44,44,.16)'};
+const fmt=n=>n.toLocaleString('tr-TR');
+
+/* ---------- navigation ---------- */
+const names=['Giriş','Ölçek','Zaman','Yaş','Ateşkes','Aileler','Beslenme','Eğitim','Kaynaklar'];
+const screens=[...document.querySelectorAll('.screen')];
+const nav=document.getElementById('nav');
+nav.innerHTML='<button class="arr" data-d="-1">←</button>'+names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('')+'<span class="sp"></span><button class="arr" data-d="1">→</button>';
+let cur=0;
+function go(i){
+  i=Math.max(0,Math.min(screens.length-1,i));
+  screens[cur].classList.remove('on');cur=i;screens[i].classList.add('on');
+  nav.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  (enter[i]||(()=>{}))();
+}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d)go(cur+ +b.dataset.d);else go(+b.dataset.i)});
+document.querySelector('[data-go]').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let sx=null;stage.addEventListener('pointerdown',e=>sx=e.clientX);
+stage.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>80)go(cur+(e.clientX<sx?1:-1));sx=null});
+let idle;function poke(){clearTimeout(idle);idle=setTimeout(()=>go(0),90000)}
+['pointerdown','keydown'].forEach(t=>addEventListener(t,poke));poke();
+
+/* ---------- helpers ---------- */
+function canvas(el,w,h){const r=2;el.width=w*r;el.height=h*r;el.style.width=w+'px';el.style.height=h+'px';const x=el.getContext('2d');x.scale(r,r);return x}
+function unitGrid(el,total,colorAt,cols,size,gap,round,animate){
+  const rows=Math.ceil(total/cols);const st=size+gap;
+  const x=canvas(el,cols*st,rows*st);
+  let i=0;const per=Math.max(1,Math.ceil(total/60));
+  function draw(to){for(;i<to;i++){const c=i%cols,r=Math.floor(i/cols);x.fillStyle=colorAt(i);
+    if(round){x.beginPath();x.arc(c*st+size/2,r*st+size/2,size/2,0,7);x.fill()}else x.fillRect(c*st,r*st,size,size)}}
+  if(!animate){draw(total);return}
+  (function step(){draw(Math.min(total,i+per));if(i<total)requestAnimationFrame(step)})();
+}
+
+/* ---------- cover map (simplified outline of the Gaza Strip) ---------- */
+(function(){
+  // approx. lon/lat outline, simplified
+  const P=[[34.492,31.596],[34.540,31.562],[34.510,31.512],[34.475,31.455],[34.395,31.372],[34.360,31.300],[34.268,31.220],[34.219,31.318],[34.300,31.395],[34.385,31.470],[34.435,31.525],[34.492,31.596]];
+  const minX=34.20,maxY=31.61,k=700/0.41,kx=k*0.853;
+  const sx=v=>(v-minX)*kx+20, sy=v=>(maxY-v)*k+20;
+  const d=P.map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1)).join(' ');
+  const g=document.getElementById('gazamap');
+  g.innerHTML=`<path d="${d}Z" fill="none" stroke="${C.ink}" stroke-width="1.6" stroke-linejoin="round"/>`+
+  `<text x="${sx(34.50)-60}" y="${sy(31.43)}" text-anchor="start" font-size="20" fill="rgba(44,44,44,.55)">Gazze</text>`+
+  `<text x="${sx(34.24)}" y="${sy(31.43)}" text-anchor="end" font-size="16" fill="rgba(44,44,44,.55)">Akdeniz</text>`+
+  `<text x="20" y="755" font-size="15" fill="rgba(44,44,44,.55)">≈ 41 km × 6–12 km · 365 km²</text>`;
+})();
+
+/* ---------- screen 1: 74,237 dots ---------- */
+const groups=[{n:'Çocuk',v:21976,c:C.t},{n:'Kadın',v:11301,c:'rgba(44,44,44,.30)'},{n:'Erkek',v:35555,c:'rgba(44,44,44,.16)'},{n:'Yaşlı',v:5405,c:'rgba(44,44,44,.45)'}];
+const lg=document.getElementById('legend');
+let hide=-1;
+lg.innerHTML=groups.map((g,i)=>`<div data-g="${i}"><i style="background:${g.c}"></i>${g.n}<span>${fmt(g.v)}</span></div>`).join('')+`<div style="cursor:default;margin-left:auto;color:rgba(44,44,44,.55)">Her nokta bir kişi · toplam<span>${fmt(74237)}</span></div>`;
+function drawDots(anim){
+  const total=74237,cols=520,el=document.getElementById('dots');
+  const bounds=[];let a=0;groups.forEach(g=>{a+=g.v;bounds.push(a)});
+  unitGrid(el,total,i=>{const k=bounds.findIndex(b=>i<b);return hide>=0&&k!==hide?'rgba(44,44,44,.05)':groups[k].c},cols,2.4,0.8,false,anim);
+}
+lg.addEventListener('click',e=>{const d=e.target.closest('[data-g]');if(!d)return;const k=+d.dataset.g;hide=hide===k?-1:k;
+  lg.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('dim',hide>=0&&+x.dataset.g!==hide));drawDots(false)});
+
+/* ---------- screen 2: timeline ---------- */
+const series=[['2024-03-29',6358],['2024-04-30',7335],['2024-06-30',9351],['2024-08-31',11355],['2025-03-23',15613],['2025-06-15',17121],['2025-07-15',17921],['2025-07-31',18457],['2026-05-07',21637],['2026-10-07',21976,'OCHA']];
+const events=[['2023-10-07','7 Ekim 2023'],['2025-08-22','Kıtlık doğrulandı (IPC)'],['2025-10-10','Ateşkes'],['2026-10-07','Üç yıl']];
+const months=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const dlabel=s=>{const d=new Date(s);return d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear()};
+function drawTimeline(){
+  const W=1664,H=560,L=90,R=40,T=30,B=70;
+  const t0=+new Date('2023-10-07'),t1=+new Date('2026-10-07');
+  const X=s=>L+(+new Date(s)-t0)/(t1-t0)*(W-L-R), Y=v=>T+(1-v/24000)*(H-T-B);
+  let s='';
+  for(let v=0;v<=24000;v+=6000)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(44,44,44,.10)"/><text x="${L-16}" y="${Y(v)+6}" text-anchor="end" font-size="17" fill="rgba(44,44,44,.55)">${fmt(v)}</text>`;
+  ['2024-01-01','2025-01-01','2026-01-01'].forEach(d=>s+=`<text x="${X(d)}" y="${H-30}" text-anchor="middle" font-size="18" fill="rgba(44,44,44,.55)">${d.slice(0,4)}</text><line x1="${X(d)}" x2="${X(d)}" y1="${H-B}" y2="${H-B+8}" stroke="rgba(44,44,44,.4)"/>`);
+  events.forEach(([d,l],i)=>{const x=X(d);s+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${H-B}" stroke="${C.ink}" stroke-dasharray="3 5" stroke-width="1"/><text x="${x+(i===3?-10:10)}" y="${T+18+(i===1?30:0)}" text-anchor="${i===3?'end':'start'}" font-size="18" fill="${C.ink}">${l}</text>`});
+  const pts=series.map(([d,v])=>[X(d),Y(v)]);
+  s+=`<path d="M${X('2023-10-07')} ${Y(0)} L${pts[0][0]} ${pts[0][1]}" stroke="${C.t}" stroke-width="2" stroke-dasharray="2 6" fill="none"/>`;
+  s+=`<path id="tlp" d="M${pts.map(p=>p.join(' ')).join(' L')}" stroke="${C.t}" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+  pts.forEach((p,i)=>s+=`<circle class="pt" data-i="${i}" cx="${p[0]}" cy="${p[1]}" r="9" fill="${C.paper}" stroke="${C.t}" stroke-width="3" style="cursor:pointer"/>`);
+  const last=pts[pts.length-1];
+  s+=`<text x="${last[0]-18}" y="${last[1]+52}" text-anchor="end" font-family="Outfit" font-size="40" fill="${C.t}">${fmt(21976)}</text>`;
+  s+=`<text x="${pts[0][0]+14}" y="${pts[0][1]+34}" font-size="17" fill="rgba(44,44,44,.55)">İlk isim listesi, Mart 2024</text>`;
+  const svg=document.getElementById('tl');svg.innerHTML=s;
+  const p=svg.querySelector('#tlp'),len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();
+  p.style.transition='stroke-dashoffset 2.4s ease';p.style.strokeDashoffset=0;
+  const tip=document.getElementById('tip');
+  svg.querySelectorAll('.pt').forEach(c=>c.addEventListener('pointerenter',show));
+  svg.querySelectorAll('.pt').forEach(c=>c.addEventListener('pointerdown',show));
+  function show(e){const i=+e.target.dataset.i,[d,v,src]=series[i];
+    tip.innerHTML=`${dlabel(d)}<br><b style="font-size:26px">${fmt(v)}</b> çocuk${src?'<br><span style="opacity:.7">BM OCHA</span>':''}`;
+    tip.style.left=(128+pts[i][0])+'px';tip.style.top=(300+pts[i][1])+'px';tip.style.opacity=1}
+  svg.addEventListener('pointerleave',()=>tip.style.opacity=0);
+}
+
+/* ---------- screen 3: ages ---------- */
+const ages=[['1 yaş altı',560,512],['1–2 yaş',1125,1040],['3–11 yaş',5245,4531],['12–17 yaş',5873,2751]];
+(function(){
+  const box=document.getElementById('ages');
+  box.innerHTML=ages.map((a,i)=>`<div class="age"><canvas id="ag${i}"></canvas><div class="n">${fmt(a[1]+a[2])}</div><div class="l">${a[0]}</div></div>`).join('');
+})();
+function drawAges(){ages.forEach((a,i)=>{const b=Math.round(a[1]/10),g=Math.round(a[2]/10);
+  unitGrid(document.getElementById('ag'+i),b+g,k=>k<b?C.t:C.t2,30,9,3,false,true)})}
+
+/* ---------- other grids ---------- */
+const enter={
+  1:()=>drawDots(true),
+  2:drawTimeline,
+  3:drawAges,
+  4:()=>unitGrid(document.getElementById('cf'),340,()=>C.t,20,22,9,true,true),
+  5:()=>{unitGrid(document.getElementById('orph'),60,()=>C.t,40,10,4,true,true);unitGrid(document.getElementById('disp'),800,()=>C.ink,40,10,4,true,true)},
+  6:drawBars,
+  7:()=>unitGrid(document.getElementById('sch'),564,i=>i<526?C.t:'rgba(44,44,44,.18)',36,20,6,false,true)
+};
+function drawBars(){
+  const data=[['Ağustos 2025',17000],['Mart 2026',3000],['Eylül 2026',2800]];
+  const el=document.getElementById('bars');
+  el.innerHTML=data.map(([d,v])=>`<div class="bar"><div class="v">${fmt(v)}</div><div class="b" style="height:${v/17000*260}px;transform:scaleY(0)"></div><div class="d">${d}</div></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.b').forEach(b=>b.style.transform='scaleY(1)')));
+}
+go(0);
+})();
+</script>
+</body>
+</html>
