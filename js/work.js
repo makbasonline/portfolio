@@ -38,7 +38,7 @@
   }
   function placeholderFor(cat) {
     return '<article class="card is-placeholder reveal">' +
-      '<div class="card-media">' + S.artFor(cat) + "</div>" +
+      '<div class="card-media">' + (cat.cover ? '<img src="' + S.esc(S.url(cat.cover)) + '" alt="" loading="lazy">' : S.artFor(cat)) + "</div>" +
       '<div class="card-body"><div><h3>' + S.esc(cat[S.lang()]) + '</h3><p class="cap">' + S.esc(S.pick(cat.cap)) + "</p></div></div></article>";
   }
   /* Tümü: kategori kutuları. Bir kategori seçiliyse o kategorinin işleri (alt işler kendi ana kutusunun içinde). */
@@ -49,6 +49,7 @@
     else {
       var cat = S.category(active);
       var cards = projects.filter(function (p) { return p.category === cat.key && !p.parent; }).map(function (p) { return cardFor(p, cat); }).join("");
+      if (!cards) cards = placeholderFor(cat);
       html = cat.cols === 2 ? '<div class="sub-grid two">' + cards + "</div>" : cards;
     }
     grid.innerHTML = html;

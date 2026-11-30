@@ -10,19 +10,19 @@
   /* ---------- Kategoriler: içerik türüne göre, bu sırayla gösterilir ----------
      İçinde iş olmayan kategori menüde ve listelerde görünmez. cover: kategori kutusunun görseli. cols: 2 ise işler ikişerli dizilir. */
   var CATEGORIES = [
-    { key: "kurumsal", cover: "/projects/kapak/kurumsal.webp", art: "kurumsal-yayin", tr: "Kurumsal Yayınlar", en: "Corporate Publications", cap: { tr: "Sayfalar dizgide.", en: "Pages in layout." } },
-    { key: "sosyal-medya", cover: "/projects/kapak/sosyal-medya.webp", art: "sosyal", tr: "Sosyal Medya", en: "Social Media", cap: { tr: "Akış hazırlanıyor.", en: "Feed in progress." } },
-    { key: "kolaj", cover: "/projects/kapak/kolaj.webp", art: "kolaj", tr: "Kolaj", en: "Collage", cap: { tr: "Parçalar bir araya geliyor.", en: "Pieces coming together." } },
-    { key: "illustrasyon", art: "cizim", tr: "İllüstrasyon", en: "Illustration", cap: { tr: "Çizgiler çiziliyor.", en: "Lines being drawn." } },
-    { key: "infografik", cover: "/projects/kapak/infografik.webp", art: "harita", tr: "İnfografik ve Harita", en: "Infographics & Maps", cap: { tr: "Veriler şekilleniyor.", en: "Data taking shape." } },
+    { key: "kurumsal", cover: "/projects/kapak2/kurumsal.webp", art: "kurumsal-yayin", tr: "Kurumsal Yayınlar", en: "Corporate Publications", cap: { tr: "Sayfalar dizgide.", en: "Pages in layout." } },
+    { key: "sosyal-medya", cover: "/projects/kapak2/sosyal-medya.webp", art: "sosyal", tr: "Sosyal Medya", en: "Social Media", cap: { tr: "Akış hazırlanıyor.", en: "Feed in progress." } },
+    { key: "kolaj", cover: "/projects/kapak2/kolaj.webp", art: "kolaj", tr: "Kolaj", en: "Collage", cap: { tr: "Parçalar bir araya geliyor.", en: "Pieces coming together." } },
+    { key: "illustrasyon", cover: "/projects/kapak2/illustrasyon.webp", always: true, art: "cizim", tr: "Çizim ve İllüstrasyon", en: "Drawing & Illustration", cap: { tr: "Yakında.", en: "Coming soon." } },
+    { key: "infografik", cover: "/projects/kapak2/infografik.webp", art: "harita", tr: "İnfografik ve Harita", en: "Infographics & Maps", cap: { tr: "Veriler şekilleniyor.", en: "Data taking shape." } },
     { key: "marka", art: "branding", tr: "Marka ve Kimlik", en: "Brand & Identity", cap: { tr: "Kimlik şekilleniyor.", en: "Identity taking shape." } },
-    { key: "etkinlik", cover: "/projects/kapak/etkinlik.webp", art: "interaktif", tr: "Etkinlik ve İnteraktif", en: "Events & Interactive", cap: { tr: "Stand kuruluyor.", en: "Stand under construction." } },
-    { key: "freeze-frame", cover: "/projects/kapak/freeze-frame.webp", art: "kare", tr: "Freeze Frame'ler", en: "Freeze Frames", cols: 2, cap: { tr: "Sahne kuruluyor.", en: "Scene being set." } },
-    { key: "bagimsiz", cover: "/projects/kapak/bagimsiz.webp", art: "sosyal", tr: "Bağımsız İşler", en: "Independent Work", cap: { tr: "Yakında.", en: "Coming soon." } }
+    { key: "etkinlik", cover: "/projects/kapak2/etkinlik.webp", art: "interaktif", tr: "Etkinlik ve İnteraktif", en: "Events & Interactive", cap: { tr: "Stand kuruluyor.", en: "Stand under construction." } },
+    { key: "freeze-frame", cover: "/projects/kapak2/freeze-frame.webp", art: "kare", tr: "Freeze Frame'ler", en: "Freeze Frames", cols: 2, cap: { tr: "Sahne kuruluyor.", en: "Scene being set." } },
+    { key: "bagimsiz", cover: "/projects/kapak2/bagimsiz.webp", art: "sosyal", tr: "Bağımsız İşler", en: "Independent Work", cap: { tr: "Yakında.", en: "Coming soon." } }
   ];
   /* eski kategori adresleri (#editoryal-tasarim gibi) yenisine çevrilir */
   var OLD_CATS = { "editoryal-tasarim": "kurumsal", "gorsel-kimlik": "marka", "etkinlik-mekansal": "etkinlik", "gorsel-hikaye": "freeze-frame", "dijital-tasarim": "sosyal-medya" };
-  function filled(c) { var ps = window.PROJECTS; return !ps || ps.some(function (p) { return p.category === c.key; }); }
+  function filled(c) { if (c.always) return true; var ps = window.PROJECTS; return !ps || ps.some(function (p) { return p.category === c.key; }); }
   function liveCats() { return CATEGORIES.filter(filled); }
   /* Kategoride tek iş varsa doğrudan o işin sayfası açılır */
   function catHref(c) {
@@ -36,7 +36,7 @@
     var n = ps.reduce(function (a, p) { return a + Math.max(1, (window.PROJECTS || []).filter(function (x) { return x.parent === p.id; }).length, p.grid ? p.grid.items.length : 0, p.videos ? p.videos.length : 0, p.carousels ? p.carousels.length : 0); }, 0);
     return '<a class="card is-project is-cat reveal" href="' + catHref(c) + '"><div class="card-media">' +
       (img ? '<img src="' + esc(url(img)) + '" alt="" loading="lazy">' : artFor(c)) + "</div>" +
-      '<div class="card-body"><div><h3>' + esc(c[lang]) + "</h3><p>" + esc(n + " " + t(n === 1 ? "cat.one" : "cat.many")) + "</p></div></div></a>";
+      '<div class="card-body"><div><h3>' + esc(c[lang]) + "</h3><p>" + esc(n ? n + " " + t(n === 1 ? "cat.one" : "cat.many") : t("cat.soon")) + "</p></div></div></a>";
   }
 
   /* ---------- Kategori çizimleri (tek çizgi, el çizimi tarzı) ----------
@@ -125,12 +125,12 @@
   /* ---------- Ortak metinler ---------- */
   var TEXT = {
     tr: {
-      "nav.work": "Seçili İşler", "nav.about": "Hakkımda", "nav.contact": "İletişim", "nav.home": "Ana sayfa", "nav.allWork": "Tüm işler", "cat.one": "iş", "cat.many": "iş",
+      "nav.work": "Seçili İşler", "nav.about": "Hakkımda", "nav.contact": "İletişim", "nav.home": "Ana sayfa", "nav.allWork": "Tüm işler", "cat.one": "iş", "cat.many": "iş", "cat.soon": "Yakında",
       "title": "Görsel İletişim Tasarımcısı & Direktörü",
       "footer.top": "Başa dön ↑", "footer.lang": "English"
     },
     en: {
-      "nav.work": "Selected Work", "nav.about": "About", "nav.contact": "Contact", "nav.home": "Home", "nav.allWork": "All work", "cat.one": "piece", "cat.many": "pieces",
+      "nav.work": "Selected Work", "nav.about": "About", "nav.contact": "Contact", "nav.home": "Home", "nav.allWork": "All work", "cat.one": "piece", "cat.many": "pieces", "cat.soon": "Coming soon",
       "title": "Visual Communication Designer & Director",
       "footer.top": "Back to top ↑", "footer.lang": "Türkçe"
     }
@@ -259,7 +259,7 @@
     var d = document.getElementById("navDrop");
     if (!d) return;
     d.innerHTML = liveCats().map(function (c) {
-      return '<a class="drop-link" href="' + catHref(c) + '"><span class="drop-art">' + (c.cover ? '<img src="' + esc(url(c.cover)) + '" alt="" loading="lazy">' : artFor(c)) + '</span><span>' + esc(c[lang]) + "</span></a>";
+      return '<a class="drop-link" href="' + catHref(c) + '"><span class="drop-art">' + (c.cover ? '<img src="' + esc(url(c.cover.replace(".webp", "-th.webp"))) + '" alt="" loading="lazy">' : artFor(c)) + '</span><span>' + esc(c[lang]) + "</span></a>";
     }).join("") + '<a class="drop-all" href="/isler">' + esc(t("nav.allWork")) + " →</a>";
   }
 
