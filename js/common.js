@@ -35,7 +35,7 @@
   function catCard(c) {
     var ps = (window.PROJECTS || []).filter(function (p) { return p.category === c.key && !p.parent; });
     var img = c.cover || (ps[0] && ps[0].cover);
-    var n = ps.reduce(function (a, p) { return a + Math.max(1, (window.PROJECTS || []).filter(function (x) { return x.parent === p.id; }).length, p.grid ? p.grid.items.length : 0, p.videos ? p.videos.length : 0, p.carousels ? p.carousels.length : 0); }, 0);
+    var n = ps.reduce(function (a, p) { return a + Math.max(1, (window.PROJECTS || []).filter(function (x) { return x.parent === p.id; }).length, p.grid && !p.grid.max ? p.grid.items.length : 0, p.videos ? p.videos.length : 0, p.carousels ? p.carousels.length : 0, p.stories ? p.stories.reduce(function (a, g) { return a + (g.items ? g.items.length : 0) + (g.row ? g.row.n : 0); }, 0) : 0); }, 0);
     return '<a class="card is-project is-cat reveal" href="' + catHref(c) + '"><div class="cat-frame"><div class="card-media">' +
       (img ? '<img src="' + esc(url(img)) + '" alt="" loading="lazy">' : artFor(c)) + "</div>" + CAT_RING + "</div>" +
       '<div class="card-body"><div><h3>' + esc(c[lang]) + "</h3><p>" + esc(n ? n + " " + t(n === 1 ? "cat.one" : "cat.many") : t("cat.soon")) + "</p></div></div></a>";
@@ -261,7 +261,7 @@
     var d = document.getElementById("navDrop");
     if (!d) return;
     d.innerHTML = liveCats().map(function (c) {
-      return '<a class="drop-link" href="' + catHref(c) + '"><svg class="drop-dot" viewBox="0 0 10 10" aria-hidden="true"><path d="M5.2 1.6 C7.4 1.4 8.7 3.1 8.5 5.1 C8.3 7.3 6.6 8.6 4.7 8.4 C2.8 8.2 1.5 6.7 1.7 4.8 C1.9 3 3.2 1.8 5.2 1.6 Z M3.1 3.4 C3.6 2.9 4.2 2.7 4.8 2.8"/></svg><span>' + esc(c[lang]) + "</span></a>";
+      return '<a class="drop-link" href="' + catHref(c) + '"><svg class="drop-dot" viewBox="0 0 10 10" aria-hidden="true"><path d="M7.96 5.00 L7.63 5.95 L6.81 6.66 L6.15 7.93 L5.05 7.86 L3.96 7.20 L2.68 7.12 L1.84 6.15 L2.06 5.00 L2.35 3.92 L2.89 2.96 L3.98 2.51 L4.92 2.56 L6.32 2.26 L6.94 3.07 L7.49 4.01 Z"/><circle cx="8.9" cy="3.2" r="0.45"/><circle cx="1.4" cy="6.9" r="0.35"/><circle cx="7.6" cy="8.9" r="0.3"/></svg><span>' + esc(c[lang]) + "</span></a>";
     }).join("") + '<a class="drop-all" href="/isler">' + esc(t("nav.allWork")) + " →</a>";
   }
 

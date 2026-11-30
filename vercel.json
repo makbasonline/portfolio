@@ -118,5 +118,21 @@
       "destination": "/isler/post",
       "permanent": true
     }
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "claude/*": false
+    }
+  },
+  "headers": [
+    {
+      "source": "/(projects|files|img|images)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
   ]
 }
