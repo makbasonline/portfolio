@@ -68,6 +68,47 @@ window.PROJECTS = [
     embed: "/projects/elder-cop31-kiosk/kiosk.html"
   },
   {
+    id: "freeze-frame",
+    category: "gorsel-hikaye",
+    format: "freeze-frame",
+    year: 2025,
+    cover: "/projects/freeze-frame/cover.webp",
+    title: { tr: "Freeze Frame Serisi", en: "Freeze Frame Series" },
+    summary: {
+      tr: "Katmanlı tipografi, doku ve kesik kelimelerle kurulan, hareketli videoya da dönüşebilen freeze frame setleri.",
+      en: "Freeze frame sets built from layered typography, textures and cut-out words, ready to come alive in motion."
+    },
+    /* Her set ayrı bir bölüm: büyük sahne + film şeridi + açıklama + teknik bilgiler. Yeni set için bir blok daha ekleyin. */
+    frames: [
+      {
+        title: "Creative Agency",
+        kicker: { tr: "Freeze Frame Serisi · Vol. 01", en: "Freeze Frame Series · Vol. 01" },
+        desc: {
+          tr: "Canlı bir kreatif ajansı anlatan 9 karelik bir freeze frame serisi. Her kare bir ekip üyesini cesur tipografi, denim dokuları, bilet koçanları ve kesilmiş kelimelerle tanıtıyor; gençliği, bireyselliği ve özgürlüğü yansıtıyor.",
+          en: "A 9-frame freeze frame series portraying a vibrant creative agency. Each frame introduces a team member through bold typography, denim-inspired textures, ticket stubs and cut-out words, reflecting youth, individuality and freedom."
+        },
+        specs: {
+          layers: { tr: "Sahne başına 25–30 katman (toplam ~250)", en: "25–30 per scene (~250 in total)" },
+          resolution: "3840 × 2160 (4K UHD)",
+          software: "Adobe Photoshop, Adobe Illustrator",
+          role: { tr: "Sanat Yönetimi ve Tasarım", en: "Art Direction & Design" },
+          year: "2025"
+        },
+        items: [
+          { src: "/projects/freeze-frame/creative-agency/jodie-frozer.webp", thumb: "/projects/freeze-frame/creative-agency/jodie-frozer-th.webp", title: "Jodie Frozer" },
+          { src: "/projects/freeze-frame/creative-agency/tomas-roland.webp", thumb: "/projects/freeze-frame/creative-agency/tomas-roland-th.webp", title: "Tomas Roland" },
+          { src: "/projects/freeze-frame/creative-agency/adams-turner.webp", thumb: "/projects/freeze-frame/creative-agency/adams-turner-th.webp", title: "Adams Turner" },
+          { src: "/projects/freeze-frame/creative-agency/mariah-kocher.webp", thumb: "/projects/freeze-frame/creative-agency/mariah-kocher-th.webp", title: "Mariah Kocher" },
+          { src: "/projects/freeze-frame/creative-agency/milton-parsons.webp", thumb: "/projects/freeze-frame/creative-agency/milton-parsons-th.webp", title: "Milton Parsons" },
+          { src: "/projects/freeze-frame/creative-agency/mateo-quinn.webp", thumb: "/projects/freeze-frame/creative-agency/mateo-quinn-th.webp", title: "Mateo Quinn" },
+          { src: "/projects/freeze-frame/creative-agency/justin-hampton.webp", thumb: "/projects/freeze-frame/creative-agency/justin-hampton-th.webp", title: "Justin Hampton" },
+          { src: "/projects/freeze-frame/creative-agency/steven-hansen.webp", thumb: "/projects/freeze-frame/creative-agency/steven-hansen-th.webp", title: "Steven Hansen" },
+          { src: "/projects/freeze-frame/creative-agency/susan-daniels.webp", thumb: "/projects/freeze-frame/creative-agency/susan-daniels-th.webp", title: "Susan Daniels" }
+        ]
+      }
+    ]
+  },
+  {
     id: "reels-kapaklari",
     category: "dijital-tasarim",
     format: "reels",
