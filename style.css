@@ -510,8 +510,8 @@ a.card:focus-visible .card-media { box-shadow: 0 0 0 2px var(--green); }
   transition: transform .5s cubic-bezier(.3,.8,.3,1), outline-color .2s; outline: 1.5px solid transparent; outline-offset: 3px; }
 .st-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 .st-deck { --step: min(3vw, 46px); }
-.st-card { --k: calc(var(--i) - (var(--n) - 1) / 2); --lift: 0px;
-  transform: translate(calc(var(--i) * var(--step)), calc(-50% + var(--k) * var(--k) * 2.4px - var(--lift))) rotate(calc(var(--k) * 3deg)); }
+.st-card { --k: calc(var(--i) - (var(--n) - 1) / 2); --lift: 0px; --f: min(1, 7 / max(1, var(--n) - 1));
+  transform: translate(calc(var(--i) * var(--step) * var(--f)), calc(-50% + var(--k) * var(--k) * 2.4px * var(--f) * var(--f) - var(--lift))) rotate(calc(var(--k) * 3deg * var(--f))); }
 .st-card:hover, .st-card:focus-visible { --lift: 16px; }
 .st-card.on { outline-color: var(--terra); }
 .st-deck .st-card:hover, .st-deck .st-card:focus-visible { z-index: 20; }

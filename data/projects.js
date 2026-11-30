@@ -338,6 +338,40 @@ window.PROJECTS = [
     /* Her grup bir telefon + kart destesi. Masaüstünde yan yana ikişer dizilir. Grup adları ve sırası geçici; blokların yerini değiştirerek sıralayın. */
     stories: [
       {
+        title: { tr: "Yaşam", en: "Life" },
+        items: [
+          { src: "/projects/reels-kapaklari/life/us-dream.webp", thumb: "/projects/reels-kapaklari/life/us-dream-th.webp", title: "US dream" },
+          { src: "/projects/reels-kapaklari/life/street-foods.webp", thumb: "/projects/reels-kapaklari/life/street-foods-th.webp", title: "Street foods" },
+          { src: "/projects/reels-kapaklari/life/camlica.webp", thumb: "/projects/reels-kapaklari/life/camlica-th.webp", title: "Camlica" },
+          { src: "/projects/reels-kapaklari/life/k9.webp", thumb: "/projects/reels-kapaklari/life/k9-th.webp", title: "K9" },
+          { src: "/projects/reels-kapaklari/life/spotify.webp", thumb: "/projects/reels-kapaklari/life/spotify-th.webp", title: "Spotify" },
+          { src: "/projects/reels-kapaklari/life/abaci.webp", thumb: "/projects/reels-kapaklari/life/abaci-th.webp", title: "Abacı" },
+          { src: "/projects/reels-kapaklari/life/angora-cat.webp", thumb: "/projects/reels-kapaklari/life/angora-cat-th.webp", title: "Angora cat" },
+          { src: "/projects/reels-kapaklari/life/aspendos.webp", thumb: "/projects/reels-kapaklari/life/aspendos-th.webp", title: "Aspendos" },
+          { src: "/projects/reels-kapaklari/life/blamon.webp", thumb: "/projects/reels-kapaklari/life/blamon-th.webp", title: "Blamon" },
+          { src: "/projects/reels-kapaklari/life/brands.webp", thumb: "/projects/reels-kapaklari/life/brands-th.webp", title: "Brands" },
+          { src: "/projects/reels-kapaklari/life/cars.webp", thumb: "/projects/reels-kapaklari/life/cars-th.webp", title: "Cars" },
+          { src: "/projects/reels-kapaklari/life/climate.webp", thumb: "/projects/reels-kapaklari/life/climate-th.webp", title: "Climate" },
+          { src: "/projects/reels-kapaklari/life/dark-net.webp", thumb: "/projects/reels-kapaklari/life/dark-net-th.webp", title: "Dark net" },
+          { src: "/projects/reels-kapaklari/life/discord.webp", thumb: "/projects/reels-kapaklari/life/discord-th.webp", title: "Discord" },
+          { src: "/projects/reels-kapaklari/life/dog-gym.webp", thumb: "/projects/reels-kapaklari/life/dog-gym-th.webp", title: "Dog gym" },
+          { src: "/projects/reels-kapaklari/life/ghost.webp", thumb: "/projects/reels-kapaklari/life/ghost-th.webp", title: "Ghost" },
+          { src: "/projects/reels-kapaklari/life/google.webp", thumb: "/projects/reels-kapaklari/life/google-th.webp", title: "Google" },
+          { src: "/projects/reels-kapaklari/life/hotel.webp", thumb: "/projects/reels-kapaklari/life/hotel-th.webp", title: "Hotel" },
+          { src: "/projects/reels-kapaklari/life/layover.webp", thumb: "/projects/reels-kapaklari/life/layover-th.webp", title: "Layover" },
+          { src: "/projects/reels-kapaklari/life/sengun.webp", thumb: "/projects/reels-kapaklari/life/sengun-th.webp", title: "Sengun" },
+          { src: "/projects/reels-kapaklari/life/sengun-allstar.webp", thumb: "/projects/reels-kapaklari/life/sengun-allstar-th.webp", title: "Sengun allstar" },
+          { src: "/projects/reels-kapaklari/life/squid.webp", thumb: "/projects/reels-kapaklari/life/squid-th.webp", title: "Squid" },
+          { src: "/projects/reels-kapaklari/life/sustainable.webp", thumb: "/projects/reels-kapaklari/life/sustainable-th.webp", title: "Sustainable" },
+          { src: "/projects/reels-kapaklari/life/teknofest.webp", thumb: "/projects/reels-kapaklari/life/teknofest-th.webp", title: "Teknofest" },
+          { src: "/projects/reels-kapaklari/life/teknofest2025.webp", thumb: "/projects/reels-kapaklari/life/teknofest2025-th.webp", title: "Teknofest2025" },
+          { src: "/projects/reels-kapaklari/life/tobacco.webp", thumb: "/projects/reels-kapaklari/life/tobacco-th.webp", title: "Tobacco" },
+          { src: "/projects/reels-kapaklari/life/tobacco-2.webp", thumb: "/projects/reels-kapaklari/life/tobacco-2-th.webp", title: "Tobacco" },
+          { src: "/projects/reels-kapaklari/life/tryellow.webp", thumb: "/projects/reels-kapaklari/life/tryellow-th.webp", title: "TRyellow" },
+          { src: "/projects/reels-kapaklari/life/university.webp", thumb: "/projects/reels-kapaklari/life/university-th.webp", title: "University" }
+        ]
+      },
+      {
         title: { tr: "Politika", en: "Politics" },
         items: [
           { src: "/projects/reels-kapaklari/politics/lebanon.webp", thumb: "/projects/reels-kapaklari/politics/lebanon-th.webp", title: "Lebanon's ancient treasures under threat" },
