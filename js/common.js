@@ -12,7 +12,7 @@
   var CATEGORIES = [
     { key: "kurumsal", art: "kurumsal-yayin", tr: "Kurumsal Yayınlar", en: "Corporate Publications", cover: "/projects/elder-sektor-raporu/cover.webp", cap: { tr: "Sayfalar dizgide.", en: "Pages in layout." } },
     { key: "sosyal-medya", art: "sosyal", tr: "Sosyal Medya", en: "Social Media", cover: "/projects/reels-kapaklari/cover.webp", cap: { tr: "Akış hazırlanıyor.", en: "Feed in progress." } },
-    { key: "kolaj", art: "kolaj", tr: "Kolaj", en: "Collage", cap: { tr: "Parçalar bir araya geliyor.", en: "Pieces coming together." } },
+    { key: "kolaj", art: "kolaj", tr: "Kolaj", en: "Collage", cover: "/projects/kolaj/cover.webp", cap: { tr: "Parçalar bir araya geliyor.", en: "Pieces coming together." } },
     { key: "illustrasyon", art: "cizim", tr: "İllüstrasyon", en: "Illustration", cap: { tr: "Çizgiler çiziliyor.", en: "Lines being drawn." } },
     { key: "infografik", art: "harita", tr: "İnfografik ve Harita", en: "Infographics & Maps", cap: { tr: "Veriler şekilleniyor.", en: "Data taking shape." } },
     { key: "marka", art: "branding", tr: "Marka ve Kimlik", en: "Brand & Identity", cap: { tr: "Kimlik şekilleniyor.", en: "Identity taking shape." } },

@@ -370,6 +370,38 @@ window.PROJECTS = [
     ]
   },
   {
+    id: "kolaj",
+    category: "kolaj",
+    cover: "/projects/kolaj/cover.webp",
+    title: { tr: "Kolaj Seçkisi", en: "Selected Collages" },
+    summary: { tr: "Türkiye Today için haber ve analizlere hazırladığım editoryal kolajlar.", en: "Editorial collages made for Türkiye Today news and analysis pieces." },
+    grid: { base: "/projects/kolaj/", items: [[2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467]] }
+  },
+  {
+    id: "trump",
+    category: "kolaj",
+    cover: "/projects/trump/01.webp",
+    title: { tr: "Trump Serisi", en: "Trump Series" },
+    summary: { tr: "Aynı görsel dille hazırlanmış dört kolajlık seri.", en: "A four-piece collage series in a shared visual language." },
+    grid: { base: "/projects/trump/", items: [[2400, 1714], [2400, 1714], [2400, 1714], [2400, 1714]] }
+  },
+  {
+    id: "trump-wins",
+    category: "kolaj",
+    cover: "/projects/trump-wins/01.webp",
+    title: { tr: "Trump Wins Serisi", en: "Trump Wins Series" },
+    summary: { tr: "Aynı kurguyla hazırlanmış dört kolajlık ikinci seri.", en: "A second four-piece collage series built on one layout." },
+    grid: { base: "/projects/trump-wins/", items: [[2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467]] }
+  },
+  {
+    id: "turkiye-siyaseti",
+    category: "kolaj",
+    cover: "/projects/turkiye-siyaseti/01.webp",
+    title: { tr: "Türkiye Siyaseti Serisi", en: "Turkish Politics Series" },
+    summary: { tr: "Meclisteki partileri ve siyasi blokları anlatan sekiz kolajlık seri.", en: "An eight-piece series on the parties and political blocs in parliament." },
+    grid: { base: "/projects/turkiye-siyaseti/", items: [[2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467]] }
+  },
+  {
     id: "infografik",
     category: "infografik",
     cover: "/projects/infografik/cover.webp",
