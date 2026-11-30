@@ -132,7 +132,7 @@
       var box = keepFrame;
       if (!box) {
         box = document.createElement("div");
-        box.className = "pm-embed p-embed reveal";
+        box.className = "pm-embed p-embed reveal" + (p.embedTall ? " pm-embed-tall" : "");
         box.innerHTML = '<iframe src="' + S.esc(S.url(p.embed)) + '" title="' + S.esc(S.pick(p.title)) + '" allow="fullscreen"></iframe>';
       }
       slot.parentNode.replaceChild(box, slot);

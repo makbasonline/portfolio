@@ -579,6 +579,29 @@ window.PROJECTS = [
     }
   },
   {
+    id: "gazze",
+    category: "bagimsiz",
+    year: 2026,
+    cover: "/projects/gazze/cover.webp",
+    title: { tr: "Üç Yıl · Gazze'de Çocuklar", en: "Three Years · Children in Gaza" },
+    summary: {
+      tr: "7 Ekim 2023'ten bu yana Gazze'deki çocukların durumunu BM, UNICEF ve Gazze Sağlık Bakanlığı verileriyle anlatan interaktif veri hikâyesi.",
+      en: "An interactive data story on children in Gaza since 7 October 2023, built on UN, UNICEF and Gaza Ministry of Health data."
+    },
+    specs: {
+      role: { tr: "Veri derleme, görselleştirme ve etkileşim kurgusu", en: "Data research, visualisation and interaction" },
+      software: { tr: "HTML, CSS, JavaScript · yapay zekâ destekli geliştirme", en: "HTML, CSS, JavaScript · AI-assisted development" },
+      size: { tr: "Tam ekran interaktif sunum, dokunmatik ve telefon uyumlu (Türkçe)", en: "Full-screen interactive presentation, touch and phone friendly (in Turkish)" },
+      date: "2026"
+    },
+    approach: {
+      tr: "Kişisel bir çalışma. Her ekranda yalnızca kaynaklı rakamlar, haritalar ve grafikler var; yorum ve fotoğraf yok. Kaynakların tam listesi son ekranda.",
+      en: "A personal project. Every screen shows only sourced figures, maps and charts; no commentary and no photographs. The full source list is on the last screen."
+    },
+    embed: "/projects/gazze/gazze.html",
+    embedTall: true
+  },
+  {
     id: "videolar",
     category: "bagimsiz",
     cover: "/projects/sunu/v2.jpg",
