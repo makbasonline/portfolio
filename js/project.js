@@ -68,10 +68,10 @@
       /* Uzun sunum görseli (Behance sayfası gibi): dikey parçalar halinde, boşluksuz */
       var lg = p.long, tiles = "";
       for (var ti = 1; ti <= lg.tiles; ti++) {
-        var tb = lg.base + "p" + ti;
-        tiles += '<img src="' + S.esc(tb + "-1400.webp") + '" srcset="' + S.esc(tb + "-900.webp 900w, " + tb + "-1400.webp 1400w") + '" sizes="(max-width: 1400px) 100vw, 1400px" width="1400" height="' + (ti === lg.tiles && lg.last ? lg.last : 1500) + '" alt="' + (ti === 1 ? S.esc(S.pick(p.title)) : "") + '"' + (ti > 1 ? ' loading="lazy"' : "") + ">";
+        var tb = lg.base + "p" + ti, ws = lg.widths || [900, 1400], big = ws[ws.length - 1], mx = lg.max || 1400;
+        tiles += '<img src="' + S.esc(tb + "-" + big + ".webp") + '" srcset="' + S.esc(ws.map(function (w) { return tb + "-" + w + ".webp " + w + "w"; }).join(", ")) + '" sizes="(max-width: ' + mx + 'px) 100vw, ' + mx + 'px" width="' + big + '" height="' + (ti === lg.tiles && lg.last ? lg.last : 1500) + '" alt="' + (ti === 1 ? S.esc(S.pick(p.title)) : "") + '"' + (ti > 1 ? ' loading="lazy"' : "") + ">";
       }
-      html += '<div class="p-long reveal">' + tiles + "</div>";
+      html += '<div class="p-long reveal"' + (lg.max ? ' style="max-width:' + (+lg.max) + 'px"' : "") + ">" + tiles + "</div>";
     }
 
     var specs = spec(S.t("spec.client"), sp.client) + spec(S.t("spec.role"), sp.role) + spec(S.t("spec.software"), sp.software) +

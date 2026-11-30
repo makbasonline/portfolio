@@ -70,6 +70,49 @@ window.PROJECTS = [
     embed: "/projects/elder-cop31-kiosk/kiosk.html"
   },
   {
+    id: "tt-dijital-katalog",
+    category: "editoryal-tasarim",
+    format: "kurumsal-dokuman",
+    year: 2024,
+    cover: "/projects/tt-dijital-katalog/cover.webp",
+    title: { tr: "Türkiye Today · Dijital Katalog", en: "Türkiye Today · Digital Catalogue" },
+    summary: {
+      tr: "Türkiye Today'i tanıtan, e-postayla gönderilen dikey dijital katalog.",
+      en: "A vertical digital catalogue introducing Türkiye Today, sent by email."
+    },
+    specs: {
+      client: "Türkiye Today",
+      role: { tr: "Grafik Tasarım", en: "Graphic Design" },
+      size: { tr: "390 × 1500 px, e-posta kataloğu", en: "390 × 1500 px, email catalogue" },
+      date: "2024"
+    },
+    long: { base: "/projects/tt-dijital-katalog/", tiles: 4, widths: [800, 1200], max: 600, last: 115 }
+  },
+  {
+    id: "kilimlerin-dili-brosur",
+    category: "editoryal-tasarim",
+    format: "kurumsal-dokuman",
+    year: 2024,
+    cover: "/projects/kilim-brosur/cover.webp",
+    title: { tr: "Kilimlerin Dili · Broşür", en: "Language of Kilims · Brochure" },
+    summary: {
+      tr: "Anadolu kilim motiflerini ve anlamlarını anlatan, Türkiye Today için hazırlanmış basılı broşür.",
+      en: "A printed brochure for Türkiye Today on Anatolian kilim motifs and their meanings."
+    },
+    specs: {
+      client: "Türkiye Today",
+      role: { tr: "Grafik Tasarım", en: "Graphic Design" },
+      software: "Adobe Illustrator",
+      size: { tr: "A5 kitapçık (A4 baskı tabakası)", en: "A5 booklet (printed on A4 sheets)" },
+      pages: { tr: "8 sayfa", en: "8 pages" },
+      date: "2024"
+    },
+    gallery: [
+      { src: "/projects/kilim-brosur/mockup2.webp" },
+      { src: "/projects/kilim-brosur/mockup3.webp" }
+    ]
+  },
+  {
     id: "freeze-frame-creative-agency",
     featured: true,
     category: "gorsel-hikaye",
