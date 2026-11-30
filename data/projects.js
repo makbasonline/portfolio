@@ -342,82 +342,81 @@ window.PROJECTS = [
         row: { base: "/projects/reels-kapaklari/map/", n: 10 }
       },
       {
-        title: { tr: "Yaşam", en: "Life" },
+        title: { tr: "Teknoloji ve Savunma", en: "Technology & Defence" },
         items: [
-          { src: "/projects/reels-kapaklari/life/us-dream.webp", thumb: "/projects/reels-kapaklari/life/us-dream-th.webp", title: "US dream" },
-          { src: "/projects/reels-kapaklari/life/street-foods.webp", thumb: "/projects/reels-kapaklari/life/street-foods-th.webp", title: "Street foods" },
-          { src: "/projects/reels-kapaklari/life/camlica.webp", thumb: "/projects/reels-kapaklari/life/camlica-th.webp", title: "Camlica" },
-          { src: "/projects/reels-kapaklari/life/k9.webp", thumb: "/projects/reels-kapaklari/life/k9-th.webp", title: "K9" },
-          { src: "/projects/reels-kapaklari/life/abaci.webp", thumb: "/projects/reels-kapaklari/life/abaci-th.webp", title: "Abacı" },
-          { src: "/projects/reels-kapaklari/life/angora-cat.webp", thumb: "/projects/reels-kapaklari/life/angora-cat-th.webp", title: "Angora cat" },
-          { src: "/projects/reels-kapaklari/life/aspendos.webp", thumb: "/projects/reels-kapaklari/life/aspendos-th.webp", title: "Aspendos" },
-          { src: "/projects/reels-kapaklari/life/brands.webp", thumb: "/projects/reels-kapaklari/life/brands-th.webp", title: "Brands" },
-          { src: "/projects/reels-kapaklari/life/cars.webp", thumb: "/projects/reels-kapaklari/life/cars-th.webp", title: "Cars" },
-          { src: "/projects/reels-kapaklari/life/dog-gym.webp", thumb: "/projects/reels-kapaklari/life/dog-gym-th.webp", title: "Dog gym" },
-          { src: "/projects/reels-kapaklari/life/ghost.webp", thumb: "/projects/reels-kapaklari/life/ghost-th.webp", title: "Ghost" },
-          { src: "/projects/reels-kapaklari/life/hotel.webp", thumb: "/projects/reels-kapaklari/life/hotel-th.webp", title: "Hotel" },
-          { src: "/projects/reels-kapaklari/life/layover.webp", thumb: "/projects/reels-kapaklari/life/layover-th.webp", title: "Layover" },
-          { src: "/projects/reels-kapaklari/life/sustainable.webp", thumb: "/projects/reels-kapaklari/life/sustainable-th.webp", title: "Sustainable" },
-          { src: "/projects/reels-kapaklari/life/tobacco.webp", thumb: "/projects/reels-kapaklari/life/tobacco-th.webp", title: "Tobacco" },
-          { src: "/projects/reels-kapaklari/life/tobacco-2.webp", thumb: "/projects/reels-kapaklari/life/tobacco-2-th.webp", title: "Tobacco" },
-          { src: "/projects/reels-kapaklari/life/tryellow.webp", thumb: "/projects/reels-kapaklari/life/tryellow-th.webp", title: "TRyellow" },
-          { src: "/projects/reels-kapaklari/life/university.webp", thumb: "/projects/reels-kapaklari/life/university-th.webp", title: "University" }
+          { src: "/projects/reels-kapaklari/politics/kaan.webp", thumb: "/projects/reels-kapaklari/politics/kaan-th.webp", title: "KAAN's global debut" },
+          { src: "/projects/reels-kapaklari/life/teknofest2025.webp", thumb: "/projects/reels-kapaklari/life/teknofest2025-th.webp", title: "Teknofest2025" },
+          { src: "/projects/reels-kapaklari/life/teknofest.webp", thumb: "/projects/reels-kapaklari/life/teknofest-th.webp", title: "Teknofest" },
+          { src: "/projects/reels-kapaklari/life/google.webp", thumb: "/projects/reels-kapaklari/life/google-th.webp", title: "Google" },
+          { src: "/projects/reels-kapaklari/life/discord.webp", thumb: "/projects/reels-kapaklari/life/discord-th.webp", title: "Discord" },
+          { src: "/projects/reels-kapaklari/life/dark-net.webp", thumb: "/projects/reels-kapaklari/life/dark-net-th.webp", title: "Dark net" },
+          { src: "/projects/reels-kapaklari/life/spotify.webp", thumb: "/projects/reels-kapaklari/life/spotify-th.webp", title: "Spotify" },
+          { src: "/projects/reels-kapaklari/soft/astronaut.webp", thumb: "/projects/reels-kapaklari/soft/astronaut-th.webp", title: "Astronaut" }
         ]
       },
       {
-        title: { tr: "Teknoloji ve Gündem", en: "Tech & Trends" },
+        title: { tr: "Ekonomi", en: "Economy" },
         items: [
-          { src: "/projects/reels-kapaklari/life/spotify.webp", thumb: "/projects/reels-kapaklari/life/spotify-th.webp", title: "Spotify" },
+          { src: "/projects/reels-kapaklari/politics/inflation.webp", thumb: "/projects/reels-kapaklari/politics/inflation-th.webp", title: "Inflation: a timeless struggle" },
           { src: "/projects/reels-kapaklari/life/blamon.webp", thumb: "/projects/reels-kapaklari/life/blamon-th.webp", title: "Blamon" },
+          { src: "/projects/reels-kapaklari/politics/china.webp", thumb: "/projects/reels-kapaklari/politics/china-th.webp", title: "Is China fooling Türkiye?" },
+          { src: "/projects/reels-kapaklari/life/hotel.webp", thumb: "/projects/reels-kapaklari/life/hotel-th.webp", title: "Hotel" },
+          { src: "/projects/reels-kapaklari/life/university.webp", thumb: "/projects/reels-kapaklari/life/university-th.webp", title: "University" },
+          { src: "/projects/reels-kapaklari/life/sustainable.webp", thumb: "/projects/reels-kapaklari/life/sustainable-th.webp", title: "Sustainable" },
+          { src: "/projects/reels-kapaklari/life/cars.webp", thumb: "/projects/reels-kapaklari/life/cars-th.webp", title: "Cars" }
+        ]
+      },
+      {
+        title: { tr: "Türkiye'de Yaşam", en: "Life in Türkiye" },
+        items: [
+          { src: "/projects/reels-kapaklari/life/street-foods.webp", thumb: "/projects/reels-kapaklari/life/street-foods-th.webp", title: "Street foods" },
+          { src: "/projects/reels-kapaklari/life/camlica.webp", thumb: "/projects/reels-kapaklari/life/camlica-th.webp", title: "Camlica" },
+          { src: "/projects/reels-kapaklari/soft/culture.webp", thumb: "/projects/reels-kapaklari/soft/culture-th.webp", title: "Culture" },
+          { src: "/projects/reels-kapaklari/soft/turkish.webp", thumb: "/projects/reels-kapaklari/soft/turkish-th.webp", title: "Turkish" },
+          { src: "/projects/reels-kapaklari/soft/snacks.webp", thumb: "/projects/reels-kapaklari/soft/snacks-th.webp", title: "Snacks" },
+          { src: "/projects/reels-kapaklari/life/layover.webp", thumb: "/projects/reels-kapaklari/life/layover-th.webp", title: "Layover" },
+          { src: "/projects/reels-kapaklari/life/ghost.webp", thumb: "/projects/reels-kapaklari/life/ghost-th.webp", title: "Ghost" },
+          { src: "/projects/reels-kapaklari/life/k9.webp", thumb: "/projects/reels-kapaklari/life/k9-th.webp", title: "K9" },
+          { src: "/projects/reels-kapaklari/life/dog-gym.webp", thumb: "/projects/reels-kapaklari/life/dog-gym-th.webp", title: "Dog gym" },
+          { src: "/projects/reels-kapaklari/life/angora-cat.webp", thumb: "/projects/reels-kapaklari/life/angora-cat-th.webp", title: "Angora cat" },
+          { src: "/projects/reels-kapaklari/life/abaci.webp", thumb: "/projects/reels-kapaklari/life/abaci-th.webp", title: "Abacı" },
+          { src: "/projects/reels-kapaklari/soft/yaren.webp", thumb: "/projects/reels-kapaklari/soft/yaren-th.webp", title: "Yaren" }
+        ]
+      },
+      {
+        title: { tr: "Dünya ve Gündem", en: "World & Current Affairs" },
+        items: [
+          { src: "/projects/reels-kapaklari/life/us-dream.webp", thumb: "/projects/reels-kapaklari/life/us-dream-th.webp", title: "US dream" },
+          { src: "/projects/reels-kapaklari/politics/assad.webp", thumb: "/projects/reels-kapaklari/politics/assad-th.webp", title: "Life under the Assad regime" },
           { src: "/projects/reels-kapaklari/life/climate.webp", thumb: "/projects/reels-kapaklari/life/climate-th.webp", title: "Climate" },
-          { src: "/projects/reels-kapaklari/life/dark-net.webp", thumb: "/projects/reels-kapaklari/life/dark-net-th.webp", title: "Dark net" },
-          { src: "/projects/reels-kapaklari/life/discord.webp", thumb: "/projects/reels-kapaklari/life/discord-th.webp", title: "Discord" },
-          { src: "/projects/reels-kapaklari/life/google.webp", thumb: "/projects/reels-kapaklari/life/google-th.webp", title: "Google" },
+          { src: "/projects/reels-kapaklari/life/tryellow.webp", thumb: "/projects/reels-kapaklari/life/tryellow-th.webp", title: "TRyellow" },
           { src: "/projects/reels-kapaklari/life/squid.webp", thumb: "/projects/reels-kapaklari/life/squid-th.webp", title: "Squid" },
-          { src: "/projects/reels-kapaklari/life/teknofest.webp", thumb: "/projects/reels-kapaklari/life/teknofest-th.webp", title: "Teknofest" },
-          { src: "/projects/reels-kapaklari/life/teknofest2025.webp", thumb: "/projects/reels-kapaklari/life/teknofest2025-th.webp", title: "Teknofest2025" },
           { src: "/projects/reels-kapaklari/life/sengun-allstar.webp", thumb: "/projects/reels-kapaklari/life/sengun-allstar-th.webp", title: "Sengun allstar" },
           { src: "/projects/reels-kapaklari/life/sengun.webp", thumb: "/projects/reels-kapaklari/life/sengun-th.webp", title: "Sengun" }
         ]
       },
       {
-        title: { tr: "Politika", en: "Politics" },
-        items: [
-          { src: "/projects/reels-kapaklari/politics/lebanon.webp", thumb: "/projects/reels-kapaklari/politics/lebanon-th.webp", title: "Lebanon's ancient treasures under threat" },
-          { src: "/projects/reels-kapaklari/politics/kaan.webp", thumb: "/projects/reels-kapaklari/politics/kaan-th.webp", title: "KAAN's global debut" },
-          { src: "/projects/reels-kapaklari/politics/china.webp", thumb: "/projects/reels-kapaklari/politics/china-th.webp", title: "Is China fooling Türkiye?" },
-          { src: "/projects/reels-kapaklari/politics/inflation.webp", thumb: "/projects/reels-kapaklari/politics/inflation-th.webp", title: "Inflation: a timeless struggle" },
-          { src: "/projects/reels-kapaklari/politics/assad.webp", thumb: "/projects/reels-kapaklari/politics/assad-th.webp", title: "Life under the Assad regime" }
-        ]
-      },
-      {
         title: { tr: "Tarih", en: "History" },
         items: [
+          { src: "/projects/reels-kapaklari/history/rocketman.webp", thumb: "/projects/reels-kapaklari/history/rocketman-th.webp", title: "World's 1st rocketman!" },
           { src: "/projects/reels-kapaklari/history/japan.webp", thumb: "/projects/reels-kapaklari/history/japan-th.webp", title: "Japan's forgotten plan to crown an Ottoman prince" },
           { src: "/projects/reels-kapaklari/history/mehmed.webp", thumb: "/projects/reels-kapaklari/history/mehmed-th.webp", title: "Mehmed the Conqueror: Caesar in East" },
-          { src: "/projects/reels-kapaklari/history/rocketman.webp", thumb: "/projects/reels-kapaklari/history/rocketman-th.webp", title: "World's 1st rocketman!" },
-          { src: "/projects/reels-kapaklari/history/sumela.webp", thumb: "/projects/reels-kapaklari/history/sumela-th.webp", title: "Secrets of Sumela unlocked" },
-          { src: "/projects/reels-kapaklari/history/tobacco.webp", thumb: "/projects/reels-kapaklari/history/tobacco-th.webp", title: "Turks & tobacco" }
+          { src: "/projects/reels-kapaklari/history/tobacco.webp", thumb: "/projects/reels-kapaklari/history/tobacco-th.webp", title: "Turks & tobacco" },
+          { src: "/projects/reels-kapaklari/life/tobacco.webp", thumb: "/projects/reels-kapaklari/life/tobacco-th.webp", title: "Tobacco" },
+          { src: "/projects/reels-kapaklari/life/brands.webp", thumb: "/projects/reels-kapaklari/life/brands-th.webp", title: "Brands" }
         ]
       },
       {
         title: { tr: "Kültür Mirası", en: "Heritage" },
         items: [
           { src: "/projects/reels-kapaklari/heritage/amphora.webp", thumb: "/projects/reels-kapaklari/heritage/amphora-th.webp", title: "1,100-year-old amphora found in Antalya" },
-          { src: "/projects/reels-kapaklari/heritage/curtain.webp", thumb: "/projects/reels-kapaklari/heritage/curtain-th.webp", title: "When curtains rise, history speaks" },
+          { src: "/projects/reels-kapaklari/heritage/sultanahmet.webp", thumb: "/projects/reels-kapaklari/heritage/sultanahmet-th.webp", title: "Sultanahmet's ancient stone legacy" },
           { src: "/projects/reels-kapaklari/heritage/antiphellos.webp", thumb: "/projects/reels-kapaklari/heritage/antiphellos-th.webp", title: "Antiphellos Theater: Sea meets stone" },
+          { src: "/projects/reels-kapaklari/heritage/curtain.webp", thumb: "/projects/reels-kapaklari/heritage/curtain-th.webp", title: "When curtains rise, history speaks" },
           { src: "/projects/reels-kapaklari/heritage/diggers.webp", thumb: "/projects/reels-kapaklari/heritage/diggers-th.webp", title: "Women dig up 12,000 years" },
-          { src: "/projects/reels-kapaklari/heritage/sultanahmet.webp", thumb: "/projects/reels-kapaklari/heritage/sultanahmet-th.webp", title: "Sultanahmet's ancient stone legacy" }
-        ]
-      },
-      {
-        title: { tr: "Hafif Konular", en: "Soft Stories" },
-        items: [
-          { src: "/projects/reels-kapaklari/soft/snacks.webp", thumb: "/projects/reels-kapaklari/soft/snacks-th.webp", title: "Snacks" },
-          { src: "/projects/reels-kapaklari/soft/astronaut.webp", thumb: "/projects/reels-kapaklari/soft/astronaut-th.webp", title: "Astronaut" },
-          { src: "/projects/reels-kapaklari/soft/culture.webp", thumb: "/projects/reels-kapaklari/soft/culture-th.webp", title: "Culture" },
-          { src: "/projects/reels-kapaklari/soft/turkish.webp", thumb: "/projects/reels-kapaklari/soft/turkish-th.webp", title: "Turkish" },
-          { src: "/projects/reels-kapaklari/soft/yaren.webp", thumb: "/projects/reels-kapaklari/soft/yaren-th.webp", title: "Yaren" }
+          { src: "/projects/reels-kapaklari/life/aspendos.webp", thumb: "/projects/reels-kapaklari/life/aspendos-th.webp", title: "Aspendos" },
+          { src: "/projects/reels-kapaklari/history/sumela.webp", thumb: "/projects/reels-kapaklari/history/sumela-th.webp", title: "Secrets of Sumela unlocked" },
+          { src: "/projects/reels-kapaklari/politics/lebanon.webp", thumb: "/projects/reels-kapaklari/politics/lebanon-th.webp", title: "Lebanon's ancient treasures under threat" }
         ]
       }
     ]

@@ -77,12 +77,25 @@
     for (var i = 0; i < r.n; i++) cells += '<button class="st-rcard" type="button" data-i="' + i + '"><img src="' + S.esc(S.url(r.base + pad2(i) + "-th.webp")) + '" alt="" loading="lazy"></button>';
     return '<section class="st-group st-rowgrp reveal" id="set-' + gi + '">' +
       (S.pick(g.title) ? '<h2 class="sub-title st-title">' + S.esc(S.pick(g.title)) + "</h2>" : "") +
-      '<div class="st-row">' + cells + "</div></section>";
+      '<div class="st-rowwrap"><button class="st-rnav prev" type="button" aria-label="' + S.esc(S.t("st.prev")) + '">←</button>' +
+      '<div class="st-row">' + cells + '</div><button class="st-rnav next" type="button" aria-label="' + S.esc(S.t("st.next")) + '">→</button></div></section>';
   }
   function rowMount(el, g) {
     var items = []; for (var i = 0; i < g.row.n; i++) items.push([1080, 1920]);
     var gg = { base: g.row.base, items: items };
-    el.querySelector(".st-row").addEventListener("click", function (e) {
+    var row = el.querySelector(".st-row");
+    function step(d) { var c = row.querySelector(".st-rcard"); S.sound.tick(); row.scrollBy({ left: d * (c ? c.offsetWidth + 14 : 200), behavior: "smooth" }); }
+    el.querySelector(".st-rnav.prev").addEventListener("click", function () { step(-1); });
+    el.querySelector(".st-rnav.next").addEventListener("click", function () { step(1); });
+    /* fareyle sürükleyerek kaydırma */
+    var dx = null, sl = 0, moved = false;
+    row.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; dx = e.clientX; sl = row.scrollLeft; moved = false; row.classList.add("drag"); });
+    window.addEventListener("pointermove", function (e) { if (dx === null) return; var d = e.clientX - dx; if (Math.abs(d) > 4) moved = true; row.scrollLeft = sl - d; });
+    window.addEventListener("pointerup", function () { if (dx === null) return; dx = null; row.classList.remove("drag"); });
+    row.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    /* açılışta ortadaki kartlardan biri ortada dursun, iki yanı dolu görünsün */
+    requestAnimationFrame(function () { var c = row.querySelector(".st-rcard"); if (c) row.scrollLeft = Math.min(2, g.row.n - 1) * (c.offsetWidth + 14); });
+    row.addEventListener("click", function (e) {
       var b = e.target.closest(".st-rcard"); if (!b || !window.Grid) return;
       S.sound.tick(); window.Grid.open(gg, +b.getAttribute("data-i"));
     });

@@ -125,12 +125,12 @@
   /* ---------- Ortak metinler ---------- */
   var TEXT = {
     tr: {
-      "nav.work": "İşler", "nav.about": "Hakkımda", "nav.contact": "İletişim", "nav.home": "Ana sayfa", "nav.allWork": "Tüm işler", "cat.one": "iş", "cat.many": "iş",
+      "nav.work": "Seçili İşler", "nav.about": "Hakkımda", "nav.contact": "İletişim", "nav.home": "Ana sayfa", "nav.allWork": "Tüm işler", "cat.one": "iş", "cat.many": "iş",
       "title": "Görsel İletişim Tasarımcısı & Direktörü",
       "footer.top": "Başa dön ↑", "footer.lang": "English"
     },
     en: {
-      "nav.work": "Work", "nav.about": "About", "nav.contact": "Contact", "nav.home": "Home", "nav.allWork": "All work", "cat.one": "piece", "cat.many": "pieces",
+      "nav.work": "Selected Work", "nav.about": "About", "nav.contact": "Contact", "nav.home": "Home", "nav.allWork": "All work", "cat.one": "piece", "cat.many": "pieces",
       "title": "Visual Communication Designer & Director",
       "footer.top": "Back to top ↑", "footer.lang": "Türkçe"
     }
@@ -259,7 +259,7 @@
     var d = document.getElementById("navDrop");
     if (!d) return;
     d.innerHTML = liveCats().map(function (c) {
-      return '<a class="drop-link" href="' + catHref(c) + '"><span class="drop-art">' + artFor(c) + '</span><span>' + esc(c[lang]) + "</span></a>";
+      return '<a class="drop-link" href="' + catHref(c) + '"><span class="drop-art">' + (c.cover ? '<img src="' + esc(url(c.cover)) + '" alt="" loading="lazy">' : artFor(c)) + '</span><span>' + esc(c[lang]) + "</span></a>";
     }).join("") + '<a class="drop-all" href="/isler">' + esc(t("nav.allWork")) + " →</a>";
   }
 

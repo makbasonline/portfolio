@@ -9,6 +9,7 @@
   var keys = S.liveCats().map(function (c) { return c.key; });
   function fromHash() { var h = (location.hash || "").slice(1); h = S.OLD_CATS[h] || h; return keys.indexOf(h) < 0 ? "all" : h; }
   var active = fromHash();
+  if (active !== "all") { var h0 = S.catHref(S.category(active)); if (h0.indexOf("#") < 0) location.replace(h0); }
 
   function renderTabs() {
     var tabs = document.getElementById("tabs");
@@ -18,7 +19,10 @@
     }).join("");
     tabs.querySelectorAll(".tab").forEach(function (b) {
       b.addEventListener("click", function () {
-        active = b.getAttribute("data-key"); S.sound.tick();
+        var k = b.getAttribute("data-key"); S.sound.tick();
+        /* tek işi olan kategori doğrudan o işi açar */
+        if (k !== "all") { var href = S.catHref(S.category(k)); if (href.indexOf("#") < 0) { location.href = href; return; } }
+        active = k;
         try { history.replaceState(null, "", active === "all" ? location.pathname : "#" + active); } catch (e) {}
         renderTabs(); renderGrid();
       });

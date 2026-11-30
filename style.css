@@ -742,15 +742,26 @@ html.lb-open { overflow: hidden; }
   .cr-arrow { display: none; }
 }
 
-/* Reels: tek satırlık grup (ör. Harita, 10 kapak yan yana) */
-.st-rowgrp { margin-top: clamp(28px, 4vw, 48px); margin-bottom: clamp(28px, 3vw, 48px); }
-.st-row { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(6px, .9vw, 14px); }
-.st-rcard { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 6px; overflow: hidden; aspect-ratio: 9 / 16; box-shadow: 0 10px 24px rgba(0,0,0,.22); transition: transform .3s ease; }
-.st-rcard img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Reels: Harita grubu — ortada blok, sağa sola kaydırılan şerit */
+.st-rowgrp { margin-top: clamp(28px, 4vw, 48px); margin-bottom: clamp(36px, 4vw, 64px); }
+.st-rowwrap { position: relative; max-width: 980px; margin: 0 auto; }
+.st-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 calc(50% - 95px); padding: 14px calc(50% - 95px) 22px; scrollbar-width: none; cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.st-row.drag { cursor: grabbing; scroll-snap-type: none; }
+.st-row::-webkit-scrollbar { display: none; }
+.st-rcard { flex: 0 0 190px; scroll-snap-align: center; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 8px; overflow: hidden; aspect-ratio: 9 / 16; box-shadow: 0 12px 28px rgba(0,0,0,.25); transition: transform .3s ease; }
+.st-rcard img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
 .st-rcard:hover, .st-rcard:focus-visible { transform: translateY(-6px); }
+.st-rnav { position: absolute; top: 50%; z-index: 2; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font-size: 1.1rem; cursor: pointer; }
+.st-rnav.prev { left: 0; } .st-rnav.next { right: 0; }
+.st-rnav:hover { border-color: var(--fg); }
 @media (max-width: 860px) {
-  .st-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px var(--gutter) 12px; margin: 0 calc(-1 * var(--gutter)); scrollbar-width: none; }
-  .st-row::-webkit-scrollbar { display: none; }
-  .st-rcard { flex: 0 0 120px; scroll-snap-align: start; box-shadow: none; }
+  .st-rowwrap { margin: 0 calc(-1 * var(--gutter)); }
+  .st-rcard { flex-basis: 150px; }
+  .st-row { scroll-padding: 0 calc(50% - 75px); padding: 10px calc(50% - 75px) 16px; }
+  .st-rnav { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .st-rcard { transition: none; } }
+
+.drop-art { width: 64px; height: 48px; overflow: hidden; }
+.drop-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
