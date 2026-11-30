@@ -1,4 +1,4 @@
-/* Sağ kenarda el çizimi perde ipi: sayfa kaydıkça aşağı çekilir.
+/* Sol kenarda el çizimi perde ipi: sayfa kaydıkça aşağı çekilir.
    Tutulan noktaya ileride el çizimi gelecek. Kaldırmak için
    sayfalardaki cord.js satırını silmeniz yeterli. */
 (function () {

@@ -475,7 +475,7 @@ a.card:focus-visible .card-media { box-shadow: 0 0 0 2px var(--green); }
 .p-cat .tag { font-size: 0.875rem; margin-bottom: 0; }
 
 /* ---------- Perde ipi (sağ kenar, kaydırma göstergesi) ---------- */
-.cord { position: fixed; top: 0; right: max(4px, calc(var(--gutter) * .35 - 12px)); width: 40px; height: 100vh; height: 100dvh; z-index: 15; pointer-events: none; transition: opacity .4s; }
+.cord { position: fixed; top: 0; left: max(4px, calc(var(--gutter) * .35 - 12px)); width: 40px; height: 100vh; height: 100dvh; z-index: 15; pointer-events: none; transition: opacity .4s; }
 .cord.off { opacity: 0; }
 .cord svg { display: block; width: 40px; overflow: visible; }
 .cord-line { fill: none; stroke: var(--muted); stroke-width: 1; opacity: .55; }
@@ -485,7 +485,7 @@ a.card:focus-visible .card-media { box-shadow: 0 0 0 2px var(--green); }
 .cord.pulling .cord-hit { position: absolute; top: 0; left: 6px; width: 28px; height: 30px; pointer-events: auto; cursor: grab; touch-action: none; }
 .cord.off .cord-hit { pointer-events: none; }
 .cord.pulling .cord-hit { cursor: grabbing; }
-@media (max-width: 720px) { .cord { right: -6px; } }
+@media (max-width: 720px) { .cord { left: -12px; } }
 @media print { .cord { display: none; } }
 
 /* ---------- Story setleri ---------- */
