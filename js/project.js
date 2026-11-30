@@ -63,7 +63,7 @@
         '<div class="pm-actions reveal"><p class="pm-hint">' + S.esc(S.t("p.hint")) + '</p><div class="pm-btns">' +
         '<a class="pm-page" href="' + S.esc(S.url(p.embed)) + '" target="_blank" rel="noopener">' + S.esc(S.t("p.page")) + " ↗</a>" +
         '<button class="pm-open" type="button" id="fsBtn">' + S.esc(S.t("p.full")) + "</button></div></div>";
-    } else if (p.cover && !kids.length && !p.stories && !p.frames && !p.long && !p.book && !p.books && !p.videos) {
+    } else if (p.cover && !kids.length && !p.stories && !p.frames && !p.long && !p.book && !p.books && !p.videos && !p.grid) {
       html += '<figure class="p-cover reveal"><img src="' + S.esc(S.url(p.cover)) + '" alt=""></figure>';
     }
 
@@ -81,6 +81,7 @@
         return '<video src="' + S.esc(S.url(v.src)) + '" poster="' + S.esc(S.url(v.poster || "")) + '" controls playsinline preload="none"></video>';
       }).join("") + "</div>";
     }
+    if (p.grid && window.Grid) html += window.Grid.html(p.grid);
     if (p.stories && window.Stories) html += window.Stories.html(p.stories);
     if (p.book && window.Book) html += window.Book.html(p.book);
     if (p.books && window.Book) p.books.forEach(function (b, i) { html += window.Book.html(Object.assign({ hint: i === 0 }, b)); });
@@ -139,6 +140,7 @@
         } else open();
       });
     }
+    if (p.grid && window.Grid) window.Grid.mount(main, p.grid);
     if (p.stories && window.Stories) window.Stories.mount(main, p.stories);
     if ((p.book || p.books) && window.Book) window.Book.mount(main, p.book || p.books);
     S.observe(main.querySelectorAll(".reveal"));

@@ -223,6 +223,17 @@ window.PROJECTS = [
     long: { base: "/projects/freeze-frame-apparel-brand/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
   },
   {
+    id: "tek-sayfa",
+    category: "sosyal-medya",
+    cover: "/projects/tek-sayfa/cover.webp",
+    title: { tr: "Tek Sayfalık Görseller", en: "One-Page Visuals" },
+    summary: { tr: "Sosyal medya için tek görselde anlatılan haber, veri ve kampanya içerikleri.", en: "News, data and campaign stories told in a single social media visual." },
+    grid: {
+      base: "/projects/tek-sayfa/",
+      items: [[2250, 2812], [4200, 2100], [2250, 2812], [4500, 1500], [6000, 1500], [1080, 1350], [2200, 1467], [2160, 2700], [4200, 4200], [3360, 4200], [3360, 4200], [3360, 4200], [2160, 2700], [2250, 2812], [2160, 2160], [2250, 2812], [2160, 2700], [2200, 1467], [3360, 4200], [3360, 4200], [2250, 2812]]
+    }
+  },
+  {
     /* Ana kart: story setleri bunun içinde listelenir (alt işlerde parent: "story") */
     id: "story",
     category: "sosyal-medya",
@@ -335,6 +346,19 @@ window.PROJECTS = [
         ]
       }
     ]
+  },
+  {
+    id: "infografik",
+    category: "infografik",
+    cover: "/projects/infografik/cover.webp",
+    title: { tr: "İnfografik ve Harita Seçkisi", en: "Selected Infographics & Maps" },
+    summary: { tr: "Türkiye Today ve Elder için hazırladığım haritalar, veri görselleri ve infografikler.", en: "Maps, data visuals and infographics made for Türkiye Today and Elder." },
+    /* Sıra dosya numaralarına göre; görsellere tıklayınca büyür ve yakınlaştırılır */
+    grid: {
+      base: "/projects/infografik/",
+      captions: { 1: { tr: "Elder · Elektrik Dağıtım Şebekeleri Yatırımları. Bakanlık ziyaretinde sunulan iki sayfalık bilgi notu.", en: "Elder · Electricity Distribution Network Investments. A two-page briefing note presented during a ministry visit." } },
+      items: [[4200, 2970], [4500, 1500], [2250, 2812], [3600, 1500], [4200, 2625], [4200, 2100], [2200, 1467], [3508, 2480], [3360, 4200], [4200, 2801], [4200, 2625], [2250, 2250], [2250, 2812], [3360, 4200], [4200, 2940], [4200, 2625], [2250, 2812], [4200, 2625], [2160, 2700], [2250, 2812], [3360, 4200], [4800, 1500], [4200, 2100], [3360, 4200], [2160, 2700], [2160, 2700], [2160, 2700], [4200, 2102], [2200, 1467], [4200, 2625], [2250, 2250]]
+    }
   },
   {
     id: "sunu",

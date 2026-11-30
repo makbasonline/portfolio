@@ -693,3 +693,29 @@ a.card:focus-visible .card-media { box-shadow: 0 0 0 2px var(--green); }
 .p-dl { margin-top: 24px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .p-dl-size { font-size: 0.8125rem; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .bk-book, .bk-bed, .bk-edge { transition-duration: .01s; } }
+
+/* ---------- Esnek satır galerisi ve tam ekran görüntüleyici ---------- */
+.gr-hint { margin-top: clamp(28px, 4vw, 44px); font-size: 0.875rem; color: var(--muted); }
+.gr { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+.gr-item { display: block; padding: 0; border-radius: 4px; overflow: hidden; background: var(--surface); cursor: zoom-in; transition: transform .25s ease, box-shadow .25s ease; }
+.gr-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gr-item:hover, .gr-item:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 30px -14px rgba(0,0,0,.45); }
+html.lb-open { overflow: hidden; }
+.lb { position: fixed; inset: 0; z-index: 1000; background: rgba(20,20,20,.94); color: #FAF9F6; }
+.lb[hidden] { display: none; }
+.lb-stage { position: absolute; inset: 56px 64px 48px; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; cursor: zoom-in; }
+.lb.zoomed .lb-stage { cursor: grab; }
+.lb.zoomed .lb-stage:active { cursor: grabbing; }
+.lb-img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center; user-select: none; -webkit-user-select: none; will-change: transform; }
+.lb-img.loading { filter: blur(.4px); }
+.lb-bar { position: absolute; top: 10px; right: 12px; display: flex; gap: 8px; }
+.lb-b, .lb-nav { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(250,249,246,.3); color: #FAF9F6; background: rgba(44,44,44,.6); font-size: 1rem; }
+.lb-b:hover, .lb-nav:hover { border-color: #FAF9F6; }
+.lb-nav { position: absolute; top: 50%; transform: translateY(-50%); }
+.lb-nav.prev { left: 12px; } .lb-nav.next { right: 12px; }
+.lb-cap { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 0.875rem; color: rgba(250,249,246,.8); padding: 0 64px; }
+@media (max-width: 700px) {
+  .lb-stage { inset: 56px 0 44px; }
+  .lb-nav { top: auto; bottom: 6px; transform: none; width: 36px; height: 36px; }
+  .lb-cap { bottom: 12px; padding: 0 56px; }
+}

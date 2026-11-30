@@ -28,7 +28,7 @@
   function catCard(c) {
     var ps = (window.PROJECTS || []).filter(function (p) { return p.category === c.key && !p.parent; });
     var img = c.cover || (ps[0] && ps[0].cover);
-    var n = ps.reduce(function (a, p) { return a + Math.max(1, (window.PROJECTS || []).filter(function (x) { return x.parent === p.id; }).length); }, 0);
+    var n = ps.reduce(function (a, p) { return a + Math.max(1, (window.PROJECTS || []).filter(function (x) { return x.parent === p.id; }).length, p.grid ? p.grid.items.length : 0, p.videos ? p.videos.length : 0); }, 0);
     return '<a class="card is-project is-cat reveal" href="/isler#' + c.key + '"><div class="card-media">' +
       (img ? '<img src="' + esc(url(img)) + '" alt="" loading="lazy">' : artFor(c)) + "</div>" +
       '<div class="card-body"><div><h3>' + esc(c[lang]) + "</h3><p>" + esc(n + " " + t(n === 1 ? "cat.one" : "cat.many")) + "</p></div></div></a>";
