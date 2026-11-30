@@ -86,12 +86,12 @@
   var TEXT = {
     tr: {
       "nav.work": "İşler", "nav.about": "Hakkımda", "nav.contact": "İletişim", "nav.home": "Ana sayfa", "nav.allWork": "Tüm işler",
-      "title": "Art Director & Görsel İletişim Tasarımcısı",
+      "title": "Görsel İletişim Tasarımcısı / Sanat Yönetmeni",
       "footer.top": "Başa dön ↑", "footer.lang": "English"
     },
     en: {
       "nav.work": "Work", "nav.about": "About", "nav.contact": "Contact", "nav.home": "Home", "nav.allWork": "All work",
-      "title": "Art Director & Visual Communication Designer",
+      "title": "Visual Communication Designer / Art Director",
       "footer.top": "Back to top ↑", "footer.lang": "Türkçe"
     }
   };
