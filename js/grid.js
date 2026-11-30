@@ -23,12 +23,12 @@
   /* satırları kur: hedef yükseklikte yan yana diz, satır dolunca tam genişliğe ölçekle */
   function layout(box, g) {
     var W = box.clientWidth; if (!W) return;
-    var gap = W < 600 ? 8 : 14, target = W < 600 ? 170 : W < 1000 ? 230 : 300, max = W < 600 ? 2 : 3;
+    var gap = W < 600 ? 8 : 14, target = W < 600 ? 170 : W < 1000 ? 230 : 300, max = g.max || (W < 600 ? 2 : 3);
     var els = [].slice.call(box.children), row = [], sum = 0;
     function flush(last) {
       if (!row.length) return;
       var h = (W - gap * (row.length - 1)) / sum;
-      h = Math.min(h, last ? target * 1.25 : target * 1.6);
+      if (!g.max) h = Math.min(h, last ? target * 1.25 : target * 1.6);
       row.forEach(function (e) { e.style.width = Math.floor(h * +e.style.getPropertyValue("--r") * 10) / 10 - 0.2 + "px"; e.style.height = h + "px"; });
       row = []; sum = 0;
     }
