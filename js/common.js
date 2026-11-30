@@ -29,13 +29,15 @@
     var ps = (window.PROJECTS || []).filter(function (p) { return p.category === c.key && !p.parent; });
     return ps.length === 1 ? "/isler/" + ps[0].id : "/isler#" + c.key;
   }
+  /* Koyu temada kategori kutusunun etrafında ince, elle çizilmiş kalem çerçeve */
+  var CAT_RING = '<svg class="cat-ring" viewBox="0 0 100 75" preserveAspectRatio="none" aria-hidden="true"><path d="M3.50 0.60 L19.57 0.72 L35.67 0.81 L51.62 0.75 L67.10 0.38 L83.73 0.45 L99.40 0.30 L99.73 12.40 L99.48 24.86 L99.58 37.45 L99.26 49.57 L99.50 62.42 L99.70 74.50 L83.34 74.30 L66.81 74.31 L50.13 74.34 L33.15 74.89 L16.75 74.47 L0.40 74.70 L0.75 62.94 L0.29 50.99 L0.48 38.77 L0.26 26.94 L0.62 14.94 L0.50 2.60" vector-effect="non-scaling-stroke"/></svg>';
   /* Kategori kutusu (ana sayfa ve İşler > Tümü): görsel, ad, içindeki iş sayısı */
   function catCard(c) {
     var ps = (window.PROJECTS || []).filter(function (p) { return p.category === c.key && !p.parent; });
     var img = c.cover || (ps[0] && ps[0].cover);
     var n = ps.reduce(function (a, p) { return a + Math.max(1, (window.PROJECTS || []).filter(function (x) { return x.parent === p.id; }).length, p.grid ? p.grid.items.length : 0, p.videos ? p.videos.length : 0, p.carousels ? p.carousels.length : 0); }, 0);
-    return '<a class="card is-project is-cat reveal" href="' + catHref(c) + '"><div class="card-media">' +
-      (img ? '<img src="' + esc(url(img)) + '" alt="" loading="lazy">' : artFor(c)) + "</div>" +
+    return '<a class="card is-project is-cat reveal" href="' + catHref(c) + '"><div class="cat-frame"><div class="card-media">' +
+      (img ? '<img src="' + esc(url(img)) + '" alt="" loading="lazy">' : artFor(c)) + "</div>" + CAT_RING + "</div>" +
       '<div class="card-body"><div><h3>' + esc(c[lang]) + "</h3><p>" + esc(n ? n + " " + t(n === 1 ? "cat.one" : "cat.many") : t("cat.soon")) + "</p></div></div></a>";
   }
 
@@ -259,7 +261,7 @@
     var d = document.getElementById("navDrop");
     if (!d) return;
     d.innerHTML = liveCats().map(function (c) {
-      return '<a class="drop-link" href="' + catHref(c) + '"><span class="drop-art">' + (c.cover ? '<img src="' + esc(url(c.cover.replace(".webp", "-th.webp"))) + '" alt="" loading="lazy">' : artFor(c)) + '</span><span>' + esc(c[lang]) + "</span></a>";
+      return '<a class="drop-link" href="' + catHref(c) + '"><svg class="drop-dot" viewBox="0 0 10 10" aria-hidden="true"><path d="M5.2 1.6 C7.4 1.4 8.7 3.1 8.5 5.1 C8.3 7.3 6.6 8.6 4.7 8.4 C2.8 8.2 1.5 6.7 1.7 4.8 C1.9 3 3.2 1.8 5.2 1.6 Z M3.1 3.4 C3.6 2.9 4.2 2.7 4.8 2.8"/></svg><span>' + esc(c[lang]) + "</span></a>";
     }).join("") + '<a class="drop-all" href="/isler">' + esc(t("nav.allWork")) + " →</a>";
   }
 
@@ -324,7 +326,7 @@
   }
 
   window.Site = {
-    CATEGORIES: CATEGORIES, liveCats: liveCats, catCard: catCard, catHref: catHref, OLD_CATS: OLD_CATS, FORMATS: FORMATS, format: format, sound: sound, category: category, num: num, tag: tag, artFor: artFor,
+    CATEGORIES: CATEGORIES, liveCats: liveCats, catCard: catCard, CAT_RING: CAT_RING, catHref: catHref, OLD_CATS: OLD_CATS, FORMATS: FORMATS, format: format, sound: sound, category: category, num: num, tag: tag, artFor: artFor,
     t: t, pick: pick, esc: esc, url: url, addText: addText, onLang: onLang, observe: observe,
     lang: function () { return lang; }, init: init,
     reduced: !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)

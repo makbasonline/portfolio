@@ -780,3 +780,13 @@ html.lb-open { overflow: hidden; }
 .me-ten, .me-beard { object-fit: contain; }
 .me-hero { width: clamp(180px, 22vw, 290px); margin-bottom: clamp(14px, 2vw, 24px); }
 .hero .me-hero { z-index: 2; }
+
+/* Kategori kutuları: koyu temada ince kalem çerçeve (portredeki çizgi gibi) */
+.cat-frame { position: relative; }
+.cat-ring { position: absolute; left: -7px; top: -7px; width: calc(100% + 14px); height: calc(100% + 14px); overflow: visible; pointer-events: none; display: none; }
+.cat-ring path { fill: none; stroke: var(--fg); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+:root[data-theme="dark"] .cat-ring { display: block; }
+/* Menü: kategori adlarının başında küçük, kalemle konmuş gibi nokta */
+.drop-dot { flex: none; width: 7px; height: 7px; overflow: visible; }
+.drop-dot path { fill: var(--terracotta, #C67A60); stroke: var(--terracotta, #C67A60); stroke-width: .6; stroke-linecap: round; }
+.drop-link:hover .drop-dot { transform: scale(1.25); transition: transform .2s; }

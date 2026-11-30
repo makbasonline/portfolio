@@ -38,7 +38,7 @@
   }
   function placeholderFor(cat) {
     return '<article class="card is-placeholder reveal">' +
-      '<div class="card-media">' + (cat.cover ? '<img src="' + S.esc(S.url(cat.cover)) + '" alt="" loading="lazy">' : S.artFor(cat)) + "</div>" +
+      '<div class="cat-frame"><div class="card-media">' + (cat.cover ? '<img src="' + S.esc(S.url(cat.cover)) + '" alt="" loading="lazy">' : S.artFor(cat)) + "</div>" + S.CAT_RING + "</div>" +
       '<div class="card-body"><div><h3>' + S.esc(cat[S.lang()]) + '</h3><p class="cap">' + S.esc(S.pick(cat.cap)) + "</p></div></div></article>";
   }
   /* Tümü: kategori kutuları. Bir kategori seçiliyse o kategorinin işleri (alt işler kendi ana kutusunun içinde). */
