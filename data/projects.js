@@ -94,16 +94,18 @@ window.PROJECTS = [
           role: { tr: "Sanat Yönetimi ve Tasarım", en: "Art Direction & Design" },
           year: "2025"
         },
+        base: "/projects/freeze-frame/creative-agency/",
+        /* Sıra = dosya numarası: scene1, raw1, cut1 ... raw / cut yoksa o adım atlanır */
         items: [
-          { src: "/projects/freeze-frame/creative-agency/jodie-frozer.webp", thumb: "/projects/freeze-frame/creative-agency/jodie-frozer-th.webp", title: "Jodie Frozer" },
-          { src: "/projects/freeze-frame/creative-agency/tomas-roland.webp", thumb: "/projects/freeze-frame/creative-agency/tomas-roland-th.webp", title: "Tomas Roland" },
-          { src: "/projects/freeze-frame/creative-agency/adams-turner.webp", thumb: "/projects/freeze-frame/creative-agency/adams-turner-th.webp", title: "Adams Turner" },
-          { src: "/projects/freeze-frame/creative-agency/mariah-kocher.webp", thumb: "/projects/freeze-frame/creative-agency/mariah-kocher-th.webp", title: "Mariah Kocher" },
-          { src: "/projects/freeze-frame/creative-agency/milton-parsons.webp", thumb: "/projects/freeze-frame/creative-agency/milton-parsons-th.webp", title: "Milton Parsons" },
-          { src: "/projects/freeze-frame/creative-agency/mateo-quinn.webp", thumb: "/projects/freeze-frame/creative-agency/mateo-quinn-th.webp", title: "Mateo Quinn" },
-          { src: "/projects/freeze-frame/creative-agency/justin-hampton.webp", thumb: "/projects/freeze-frame/creative-agency/justin-hampton-th.webp", title: "Justin Hampton" },
-          { src: "/projects/freeze-frame/creative-agency/steven-hansen.webp", thumb: "/projects/freeze-frame/creative-agency/steven-hansen-th.webp", title: "Steven Hansen" },
-          { src: "/projects/freeze-frame/creative-agency/susan-daniels.webp", thumb: "/projects/freeze-frame/creative-agency/susan-daniels-th.webp", title: "Susan Daniels" }
+          { name: "Jodie Frozer", bg: "#90712A", raw: true },
+          { name: "Tomas Roland", bg: "#11512B", raw: true },
+          { name: "Adams Turner", bg: "#B89F3B", raw: true, cut: true },
+          { name: "Mariah Kocher", bg: "#C1AD3D", raw: true },
+          { name: "Milton Parsons", bg: "#242221", raw: true },
+          { name: "Mateo Quinn", bg: "#CDAB0D", raw: true },
+          { name: "Justin Hampton", bg: "#9F9F83", raw: true, cut: true },
+          { name: "Steven Hansen", bg: "#E0C328", cut: true },
+          { name: "Susan Daniels", bg: "#D3CCA7", cut: true }
         ]
       }
     ]
