@@ -247,7 +247,7 @@ function unitGrid(el,total,colorAt,cols,size,gap,round,animate){
   const d=P.map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1)).join(' ');
   const g=document.getElementById('gazamap');
   g.innerHTML=`<path d="${d}Z" fill="none" stroke="${C.ink}" stroke-width="1.6" stroke-linejoin="round"/>`+
-  `<text x="${sx(34.50)-60}" y="${sy(31.43)}" text-anchor="start" font-size="20" fill="rgba(44,44,44,.55)">Gazze</text>`+
+  `<text x="${sx(34.385)}" y="${sy(31.425)}" text-anchor="middle" font-size="20" fill="rgba(44,44,44,.55)">Gazze</text>`+
   `<text x="${sx(34.24)}" y="${sy(31.43)}" text-anchor="end" font-size="16" fill="rgba(44,44,44,.55)">Akdeniz</text>`+
   `<text x="20" y="755" font-size="15" fill="rgba(44,44,44,.55)">≈ 41 km × 6–12 km · 365 km²</text>`;
 })();
