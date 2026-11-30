@@ -593,5 +593,18 @@ window.PROJECTS = [
       { src: "/projects/sunu/v1.mp4", poster: "/projects/sunu/v1.jpg" }
     ]
   },
+  {
+    id: "ankara-vektor",
+    category: "bagimsiz",
+    cover: "/projects/ankara-vektor/cover.webp",
+    title: { tr: "Ankara Vektör · Reels", en: "Ankara Vektör · Reels" },
+    summary: { tr: "Ankara çizimlerimden hazırladığım Reels videosu.", en: "A Reels video made from my Ankara drawings." },
+    specs: {
+      size: { tr: "1080 × 1920, dikey video", en: "1080 × 1920, vertical video" }
+    },
+    videos: [
+      { src: "/projects/ankara-vektor/reels.mp4", poster: "/projects/ankara-vektor/reels.jpg" }
+    ]
+  },
   // Boş kategoriler sitede çizimli kart olarak görünür.
 ];
