@@ -59,12 +59,13 @@
         '<div class="pm-actions reveal"><p class="pm-hint">' + S.esc(S.t("p.hint")) + '</p><div class="pm-btns">' +
         '<a class="pm-page" href="' + S.esc(S.url(p.embed)) + '" target="_blank" rel="noopener">' + S.esc(S.t("p.page")) + " ↗</a>" +
         '<button class="pm-open" type="button" id="fsBtn">' + S.esc(S.t("p.full")) + "</button></div></div>";
-    } else if (p.cover && !p.stories && !p.frames && !p.long && !p.book) {
+    } else if (p.cover && !p.stories && !p.frames && !p.long && !p.book && !p.books) {
       html += '<figure class="p-cover reveal"><img src="' + S.esc(S.url(p.cover)) + '" alt=""></figure>';
     }
 
     if (p.stories && window.Stories) html += window.Stories.html(p.stories);
     if (p.book && window.Book) html += window.Book.html(p.book);
+    if (p.books && window.Book) p.books.forEach(function (b, i) { html += window.Book.html(Object.assign({ hint: i === 0 }, b)); });
     if (p.long) {
       /* Uzun sunum görseli (Behance sayfası gibi): dikey parçalar halinde, boşluksuz */
       var lg = p.long, tiles = "";
@@ -118,7 +119,7 @@
       });
     }
     if (p.stories && window.Stories) window.Stories.mount(main, p.stories);
-    if (p.book && window.Book) window.Book.mount(main, p.book);
+    if ((p.book || p.books) && window.Book) window.Book.mount(main, p.book || p.books);
     S.observe(main.querySelectorAll(".reveal"));
     document.title = S.pick(p.title) + " · Mehmet Akbaş";
   }

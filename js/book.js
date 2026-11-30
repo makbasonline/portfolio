@@ -5,27 +5,29 @@
    Kullanım (data/projects.js): book: { base: "/projects/x/", lang: true, pages: [1, 4, 5, ...], ratio: 297 / 210 }
    Görseller: <base>/<tr|en>/p<N>-700|1200|1600.webp (lang: false ise doğrudan <base>/p<N>-...). */
 (function () {
-  var S = window.Site, live = null;
+  var S = window.Site, live = [];
   S.addText({
     tr: { "bk.prev": "Önceki sayfa", "bk.next": "Sonraki sayfa", "bk.hint": "Sayfayı köşesinden tutup çevirin ya da oklara tıklayın.", "bk.shown": "Raporun tamamı {t} sayfa · bu önizlemede {n} sayfa var, tamamı PDF'te." },
     en: { "bk.prev": "Previous page", "bk.next": "Next page", "bk.hint": "Drag a page corner to turn it, or use the arrows.", "bk.shown": "The full report runs to {t} pages · {n} are shown here, all of them in the PDF." }
   });
 
+  function widths(b) { return b.widths || [700, 1200, 1600]; }
   function src(b, n, w) { return b.base + (b.lang ? S.lang() + "/" : "") + "p" + n + "-" + w + ".webp"; }
 
+  /* b.title: kitabın üstünde küçük başlık; b.hint === false: ipucu satırı gösterilmez */
   function html(b) {
-    return '<div class="bk reveal"><div class="bk-stage"><div class="bk-book">' +
+    return (b && b.title ? '<h2 class="fmt-title bk-title reveal">' + S.esc(S.pick(b.title)) + "</h2>" : "") +
+      '<div class="bk reveal"' + (b && b.maxWidth ? ' style="--bk-max:' + (+b.maxWidth) + 'px"' : "") + '><div class="bk-stage"><div class="bk-book">' +
       '<span class="bk-bed"></span><span class="bk-edge l"></span><span class="bk-edge r"></span>' +
       '<div class="bk-flip"></div></div></div>' +
       '<div class="bk-ctrl"><button class="bk-btn prev" type="button" aria-label="' + S.esc(S.t("bk.prev")) + '">←</button>' +
       '<span class="bk-count"></span>' +
       '<button class="bk-btn next" type="button" aria-label="' + S.esc(S.t("bk.next")) + '">→</button></div>' +
-      '<p class="bk-hint">' + S.esc(S.t("bk.hint")) + "</p>" +
+      (b && b.hint === false ? "" : '<p class="bk-hint">' + S.esc(S.t("bk.hint")) + "</p>") +
       (b && b.total ? '<p class="bk-total">' + S.esc(S.t("bk.shown").replace("{t}", b.total).replace("{n}", b.pages.length)) + "</p>" : "") + "</div>";
   }
 
   function mount(root, b) {
-    if (live) { try { live.destroy(); } catch (x) {} live = null; }
     var book = root.querySelector(".bk-book"), flipEl = root.querySelector(".bk-flip");
     var count = root.querySelector(".bk-count"), prev = root.querySelector(".bk-btn.prev"), next = root.querySelector(".bk-btn.next");
     var pages = b.pages, N = pages.length, ratio = b.ratio || 297 / 210;
@@ -37,7 +39,7 @@
       var side = i === 0 ? "cover" : i % 2 ? "left" : "right";
       var hard = i === 0 || i === N - 1;
       return '<div class="bk-page ' + side + '"' + (hard ? ' data-density="hard"' : "") + ">" +
-        '<img data-src="' + S.esc(src(b, n, 1200)) + '" data-srcset="' + S.esc(src(b, n, 700) + " 700w, " + src(b, n, 1200) + " 1200w, " + src(b, n, 1600) + " 1600w") +
+        '<img data-src="' + S.esc(src(b, n, 1200)) + '" data-srcset="' + S.esc(widths(b).map(function (w) { return src(b, n, w) + " " + w + "w"; }).join(", ")) +
         '" sizes="(max-width: 720px) 92vw, 560px" alt="" draggable="false" decoding="async"></div>';
     }).join("");
 
@@ -49,7 +51,7 @@
       flippingTime: S.reduced ? 1 : 1000, usePortrait: true,
       mobileScrollSupport: true, swipeDistance: 30, showPageCorners: true
     });
-    live = pf;
+    live.push(pf);
     /* görseller yalnızca açık sayfanın çevresinde yüklenir (sayfa hafif kalsın) */
     var imgs = [].slice.call(flipEl.querySelectorAll("img"));
     function loadAround(i) {
@@ -73,10 +75,11 @@
       var left = portrait ? 0 : i, right = N - 1 - (portrait ? i : Math.min(N - 1, i + (i === 0 ? 0 : 1)));
       book.style.setProperty("--lw", Math.min(7, left * 0.45).toFixed(2) + "px");
       book.style.setProperty("--rw", Math.min(7, Math.max(0, right) * 0.45).toFixed(2) + "px");
-      /* sayaç raporun gerçek sayfa numaralarını gösterir: 4–5 / 89 */
-      var shown, total = b.total || pages[N - 1];
-      if (portrait || i === 0 || (i === N - 1 && N % 2 === 0)) shown = String(pages[i]);
-      else shown = pages[i] + "–" + pages[Math.min(N - 1, i + 1)];
+      /* b.total varsa sayaç raporun gerçek sayfa numaralarını gösterir (4–5 / 89), yoksa sırayla (2–3 / 6) */
+      var num = b.total ? function (k) { return pages[k]; } : function (k) { return k + 1; };
+      var shown, total = b.total || N;
+      if (portrait || i === 0 || (i === N - 1 && N % 2 === 0)) shown = String(num(i));
+      else shown = num(i) + "–" + num(Math.min(N - 1, i + 1));
       count.textContent = shown + " / " + total;
       prev.disabled = i === 0;
       next.disabled = portrait ? i >= N - 1 : i >= N - (N % 2 === 0 ? 1 : 2);
@@ -100,6 +103,11 @@
 
   window.Book = {
     html: html,
-    mount: function (c, b) { var el = c.querySelector(".bk"); if (el) mount(el, b); }
+    /* b: tek kitap ya da kitap listesi (sayfadaki .bk sırasıyla eşleşir) */
+    mount: function (c, b) {
+      live.forEach(function (pf) { try { pf.destroy(); } catch (x) {} }); live = [];
+      var list = [].concat(b), els = c.querySelectorAll(".bk");
+      list.forEach(function (bk, i) { if (els[i]) mount(els[i], bk); });
+    }
   };
 })();

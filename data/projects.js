@@ -49,13 +49,13 @@
 */
 window.PROJECTS = [
   {
-    id: "elder-cop31-kiosk",
+    id: "kiosk",
     featured: true,
     category: "dijital-tasarim",
     format: "interaktif",
     year: 2026,
     cover: "/projects/elder-cop31-kiosk/cover.jpg",
-    title: { tr: "Elder · COP31 Kiosk Sunumu", en: "Elder · COP31 Kiosk Presentation" },
+    title: { tr: "Elder · COP31 İnteraktif Kiosk Arayüzü", en: "Elder · COP31 Interactive Kiosk Interface" },
     summary: {
       tr: "COP31 fuar standı için dokunmatik ekranda çalışan, iki dilli etkileşimli sunum.",
       en: "A bilingual interactive touchscreen presentation for the COP31 fair stand."
@@ -70,7 +70,7 @@ window.PROJECTS = [
     embed: "/projects/elder-cop31-kiosk/kiosk.html"
   },
   {
-    id: "elder-sektor-raporu-2025",
+    id: "elder-rapor",
     featured: true,
     category: "editoryal-tasarim",
     format: "kurumsal-dokuman",
@@ -89,13 +89,38 @@ window.PROJECTS = [
       pages: { tr: "89 sayfa · Türkçe ve İngilizce", en: "89 pages · Turkish and English" },
       date: "2025"
     },
-    /* Sayfaları çevrilebilen kitapçık: seçilmiş 16 sayfa, dile göre TR / EN */
+    /* Sayfaları çevrilebilen kitapçık: seçilmiş 32 sayfa, dile göre TR / EN */
     book: { base: "/projects/elder-sektor-raporu/", lang: true, ratio: 297 / 210, total: 89, pages: [1, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15, 16, 17, 28, 29, 36, 37, 44, 45, 52, 53, 56, 57, 62, 63, 64, 65, 74, 75, 80, 81, 89] },
-    download: { tr: "/files/Elder-Sektor-Raporu-2025-TR.pdf", en: "/files/Elder-Sector-Report-2025-EN.pdf" },
+    download: { tr: "/files/elder-rapor-tr.pdf", en: "/files/elder-rapor-en.pdf" },
     downloadSize: { tr: "PDF · 15 MB", en: "PDF · 9 MB" }
   },
   {
-    id: "tt-dijital-katalog",
+    id: "elder-egitim",
+    category: "editoryal-tasarim",
+    format: "kurumsal-dokuman",
+    year: 2026,
+    cover: "/projects/elder-egitim/cover.webp",
+    title: { tr: "Elder Akademi · Eğitim Dokümanları", en: "Elder Academy · Training Documents" },
+    summary: {
+      tr: "Elder Akademi'nin 2027 eğitim programı kitapçığı ve aynı tasarım dilindeki eğitim duyuruları.",
+      en: "Elder Academy's 2027 training programme booklet and training announcements in the same design language."
+    },
+    specs: {
+      client: "Elder — Elektrik Dağıtım Hizmetleri Derneği",
+      role: { tr: "Grafik Tasarım", en: "Graphic Design" },
+      software: "Adobe Illustrator",
+      size: { tr: "A4 dikey", en: "Portrait A4" },
+      date: "2026"
+    },
+    /* Üç kitapçık alt alta. Ödeme (IBAN) ve eğitmen sayfaları gösterilmiyor. */
+    books: [
+      { title: { tr: "2027 Eğitim Programı", en: "2027 Training Programme" }, base: "/projects/elder-egitim/program/", ratio: 210 / 297, widths: [700, 1200], maxWidth: 860, pages: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+      { title: { tr: "Enerji Nakil Hatları Proje Eğitimi", en: "Power Transmission Lines Project Training" }, base: "/projects/elder-egitim/nakil/", ratio: 210 / 297, widths: [700, 1200], maxWidth: 860, pages: [1, 2, 5, 6, 7, 8] },
+      { title: { tr: "Lisanssız GES Mevzuatı ve Proje Onayı Eğitimi", en: "Unlicensed Solar Plant Regulation and Project Approval Training" }, base: "/projects/elder-egitim/ges/", ratio: 210 / 297, widths: [700, 1200], maxWidth: 860, pages: [1, 2, 5, 6] }
+    ]
+  },
+  {
+    id: "katalog",
     category: "editoryal-tasarim",
     format: "kurumsal-dokuman",
     year: 2024,
@@ -114,7 +139,7 @@ window.PROJECTS = [
     long: { base: "/projects/tt-dijital-katalog/", tiles: 4, widths: [800, 1200], max: 600, last: 115 }
   },
   {
-    id: "kilimlerin-dili-brosur",
+    id: "kilim",
     category: "editoryal-tasarim",
     format: "kurumsal-dokuman",
     year: 2024,
@@ -138,7 +163,7 @@ window.PROJECTS = [
     ]
   },
   {
-    id: "freeze-frame-creative-agency",
+    id: "creative-agency",
     featured: true,
     category: "gorsel-hikaye",
     format: "freeze-frame",
@@ -149,7 +174,7 @@ window.PROJECTS = [
     long: { base: "/projects/freeze-frame-creative-agency/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
   },
   {
-    id: "freeze-frame-fashion-magazine",
+    id: "fashion-magazine",
     category: "gorsel-hikaye",
     format: "freeze-frame",
     cover: "/projects/freeze-frame-fashion-magazine/cover.webp",
@@ -159,7 +184,7 @@ window.PROJECTS = [
     long: { base: "/projects/freeze-frame-fashion-magazine/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
   },
   {
-    id: "freeze-frame-weekly-magazine",
+    id: "weekly-magazine",
     category: "gorsel-hikaye",
     format: "freeze-frame",
     cover: "/projects/freeze-frame-weekly-magazine/cover.webp",
@@ -169,7 +194,7 @@ window.PROJECTS = [
     long: { base: "/projects/freeze-frame-weekly-magazine/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
   },
   {
-    id: "freeze-frame-esports-team",
+    id: "esports-team",
     category: "gorsel-hikaye",
     format: "freeze-frame",
     cover: "/projects/freeze-frame-esports-team/cover.webp",
@@ -179,7 +204,7 @@ window.PROJECTS = [
     long: { base: "/projects/freeze-frame-esports-team/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
   },
   {
-    id: "freeze-frame-newspaper-staff",
+    id: "newspaper-staff",
     category: "gorsel-hikaye",
     format: "freeze-frame",
     cover: "/projects/freeze-frame-newspaper-staff/cover.webp",
@@ -189,7 +214,7 @@ window.PROJECTS = [
     long: { base: "/projects/freeze-frame-newspaper-staff/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
   },
   {
-    id: "freeze-frame-apparel-brand",
+    id: "apparel-brand",
     category: "gorsel-hikaye",
     format: "freeze-frame",
     cover: "/projects/freeze-frame-apparel-brand/cover.webp",
@@ -199,7 +224,7 @@ window.PROJECTS = [
     long: { base: "/projects/freeze-frame-apparel-brand/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
   },
   {
-    id: "story-life-in-timeline",
+    id: "life-in-timeline",
     category: "dijital-tasarim",
     format: "story",
     cover: "/projects/story-life-in-timeline/cover.webp",
@@ -209,7 +234,7 @@ window.PROJECTS = [
     long: { base: "/projects/story-life-in-timeline/", tiles: 4, last: 500 }
   },
   {
-    id: "story-nuclear-dilemma",
+    id: "nuclear-dilemma",
     category: "dijital-tasarim",
     format: "story",
     cover: "/projects/story-nuclear-dilemma/cover.webp",
@@ -219,7 +244,7 @@ window.PROJECTS = [
     long: { base: "/projects/story-nuclear-dilemma/", tiles: 4, last: 500 }
   },
   {
-    id: "story-engines-of-war",
+    id: "engines-of-war",
     category: "dijital-tasarim",
     format: "story",
     cover: "/projects/story-engines-of-war/cover.webp",
@@ -229,7 +254,7 @@ window.PROJECTS = [
     long: { base: "/projects/story-engines-of-war/", tiles: 4, last: 500 }
   },
   {
-    id: "story-rise-of-ai",
+    id: "rise-of-ai",
     category: "dijital-tasarim",
     format: "story",
     cover: "/projects/story-rise-of-ai/cover.webp",
@@ -239,7 +264,7 @@ window.PROJECTS = [
     long: { base: "/projects/story-rise-of-ai/", tiles: 4, last: 500 }
   },
   {
-    id: "story-campus-voices",
+    id: "campus-voices",
     category: "dijital-tasarim",
     format: "story",
     cover: "/projects/story-campus-voices/cover.webp",
@@ -249,7 +274,7 @@ window.PROJECTS = [
     long: { base: "/projects/story-campus-voices/", tiles: 4, last: 500 }
   },
   {
-    id: "story-art-culture-journal",
+    id: "art-culture-journal",
     category: "dijital-tasarim",
     format: "story",
     cover: "/projects/story-art-culture-journal/cover.webp",
@@ -259,7 +284,7 @@ window.PROJECTS = [
     long: { base: "/projects/story-art-culture-journal/", tiles: 4, last: 500 }
   },
   {
-    id: "reels-kapaklari",
+    id: "reels",
     featured: true,
     category: "dijital-tasarim",
     format: "reels",

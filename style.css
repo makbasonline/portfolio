@@ -638,7 +638,7 @@ a.card:focus-visible .card-media { box-shadow: 0 0 0 2px var(--green); }
 /* ---------- Sayfaları çevrilen kitapçık ---------- */
 .bk { margin-top: clamp(32px, 5vw, 56px); outline: none; }
 .bk-stage { position: relative; padding: clamp(36px, 6vw, 80px) clamp(16px, 5vw, 72px); background: var(--surface); border-radius: 6px; user-select: none; -webkit-user-select: none; overflow-x: clip; overflow-y: visible; }
-.bk-book { position: relative; max-width: 1100px; margin: 0 auto; transition: transform .8s cubic-bezier(.4,.1,.2,1); }
+.bk-book { position: relative; max-width: var(--bk-max, 1100px); margin: 0 auto; transition: transform .8s cubic-bezier(.4,.1,.2,1); }
 .bk-book.closed-front { transform: translateX(-25%); }
 .bk-book.closed-back { transform: translateX(25%); }
 .bk-flip { position: relative; z-index: 2; }
@@ -664,6 +664,8 @@ a.card:focus-visible .card-media { box-shadow: 0 0 0 2px var(--green); }
 .bk-btn:disabled { opacity: .3; cursor: default; }
 .bk-count { font-size: 0.875rem; color: var(--muted); min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
 .bk-hint { text-align: center; font-size: 0.8125rem; color: var(--muted); margin-top: 8px; }
+.bk-title { margin-top: clamp(48px, 7vw, 88px); }
+.bk-title + .bk { margin-top: 20px; }
 .bk-total { text-align: center; font-size: 0.8125rem; color: var(--muted); margin-top: 4px; }
 .bk.single .bk-stage { padding: 24px 16px; }
 .bk.single .bk-page::after, .bk.single .bk-edge { display: none; }
