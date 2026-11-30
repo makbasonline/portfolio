@@ -2,6 +2,16 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/isler/:id", "destination": "/proje" }
+    {
+      "source": "/isler/:id",
+      "destination": "/proje"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/isler/story-setleri",
+      "destination": "/isler/reels-kapaklari",
+      "permanent": true
+    }
   ]
 }

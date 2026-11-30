@@ -34,7 +34,7 @@
       { src: "/projects/ornek-proje/03.jpg", layout: "half" }
     ],
     embed: "/projects/ornek-proje/sunum.html", // yalnızca canlı HTML işler için
-    stories: [ { title: { tr: "Grup adı", en: "Group name" }, items: [ { src: "...webp", thumb: "...-th.webp", title: "Başlık" } ] } ]  // story setleri için
+    stories: [ { title: { tr: "Grup adı", en: "Group name" }, items: [ { src: "...webp", thumb: "...-th.webp", title: "Başlık" } ] } ]  // telefon çerçevesinde gösterilen dikey işler (Reels kapakları vb.)
   },
 */
 window.PROJECTS = [
@@ -58,27 +58,27 @@ window.PROJECTS = [
     embed: "/projects/elder-cop31-kiosk/kiosk.html"
   },
   {
-    id: "story-setleri",
-    category: "gorsel-hikaye",
-    cover: "/projects/story-setleri/cover.webp",
-    title: { tr: "Story Setleri", en: "Story Sets" },
+    id: "reels-kapaklari",
+    category: "dijital-tasarim",
+    cover: "/projects/reels-kapaklari/cover.webp",
+    title: { tr: "Reels Kapakları", en: "Reels Covers" },
     summary: {
-      tr: "Instagram için hazırlanmış story kapakları, konularına göre gruplanmış.",
-      en: "Instagram story covers, grouped by subject."
+      tr: "Instagram Reels için hazırlanmış kapaklar, konularına göre gruplanmış.",
+      en: "Instagram Reels covers, grouped by subject."
     },
     specs: {
-      size: { tr: "1080 × 1920, Instagram story", en: "1080 × 1920, Instagram story" }
+      size: { tr: "1080 × 1920, Instagram Reels", en: "1080 × 1920, Instagram Reels" }
     },
     /* Her grup ayrı bir telefon + kart destesi olarak görünür. Yeni grup için bir blok daha ekleyin. */
     stories: [
       {
         title: { tr: "Politika", en: "Politics" },
         items: [
-          { src: "/projects/story-setleri/politics/lebanon.webp", thumb: "/projects/story-setleri/politics/lebanon-th.webp", title: "Lebanon's ancient treasures under threat" },
-          { src: "/projects/story-setleri/politics/kaan.webp", thumb: "/projects/story-setleri/politics/kaan-th.webp", title: "KAAN's global debut" },
-          { src: "/projects/story-setleri/politics/china.webp", thumb: "/projects/story-setleri/politics/china-th.webp", title: "Is China fooling Türkiye?" },
-          { src: "/projects/story-setleri/politics/inflation.webp", thumb: "/projects/story-setleri/politics/inflation-th.webp", title: "Inflation: a timeless struggle" },
-          { src: "/projects/story-setleri/politics/assad.webp", thumb: "/projects/story-setleri/politics/assad-th.webp", title: "Life under the Assad regime" }
+          { src: "/projects/reels-kapaklari/politics/lebanon.webp", thumb: "/projects/reels-kapaklari/politics/lebanon-th.webp", title: "Lebanon's ancient treasures under threat" },
+          { src: "/projects/reels-kapaklari/politics/kaan.webp", thumb: "/projects/reels-kapaklari/politics/kaan-th.webp", title: "KAAN's global debut" },
+          { src: "/projects/reels-kapaklari/politics/china.webp", thumb: "/projects/reels-kapaklari/politics/china-th.webp", title: "Is China fooling Türkiye?" },
+          { src: "/projects/reels-kapaklari/politics/inflation.webp", thumb: "/projects/reels-kapaklari/politics/inflation-th.webp", title: "Inflation: a timeless struggle" },
+          { src: "/projects/reels-kapaklari/politics/assad.webp", thumb: "/projects/reels-kapaklari/politics/assad-th.webp", title: "Life under the Assad regime" }
         ]
       }
     ]
