@@ -75,13 +75,10 @@ window.PROJECTS = [
         title: { tr: "Politika", en: "Politics" },
         items: [
           { src: "/projects/story-setleri/politics/lebanon.webp", thumb: "/projects/story-setleri/politics/lebanon-th.webp", title: "Lebanon's ancient treasures under threat" },
-          { src: "/projects/story-setleri/politics/assad.webp", thumb: "/projects/story-setleri/politics/assad-th.webp", title: "Life under the Assad regime" },
-          { src: "/projects/story-setleri/politics/china.webp", thumb: "/projects/story-setleri/politics/china-th.webp", title: "Is China fooling Türkiye?" },
-          { src: "/projects/story-setleri/politics/far-right.webp", thumb: "/projects/story-setleri/politics/far-right-th.webp", title: "Anatomy of the new far right" },
-          { src: "/projects/story-setleri/politics/inflation.webp", thumb: "/projects/story-setleri/politics/inflation-th.webp", title: "Inflation: a timeless struggle" },
-          { src: "/projects/story-setleri/politics/india-pakistan.webp", thumb: "/projects/story-setleri/politics/india-pakistan-th.webp", title: "Pakistan and India on the edge of nuclear conflict, again" },
           { src: "/projects/story-setleri/politics/kaan.webp", thumb: "/projects/story-setleri/politics/kaan-th.webp", title: "KAAN's global debut" },
-          { src: "/projects/story-setleri/politics/us-dream.webp", thumb: "/projects/story-setleri/politics/us-dream-th.webp", title: "American Dream: Chasing Turks" }
+          { src: "/projects/story-setleri/politics/china.webp", thumb: "/projects/story-setleri/politics/china-th.webp", title: "Is China fooling Türkiye?" },
+          { src: "/projects/story-setleri/politics/inflation.webp", thumb: "/projects/story-setleri/politics/inflation-th.webp", title: "Inflation: a timeless struggle" },
+          { src: "/projects/story-setleri/politics/assad.webp", thumb: "/projects/story-setleri/politics/assad-th.webp", title: "Life under the Assad regime" }
         ]
       }
     ]
