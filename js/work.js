@@ -18,7 +18,7 @@
     }).join("");
     tabs.querySelectorAll(".tab").forEach(function (b) {
       b.addEventListener("click", function () {
-        active = b.getAttribute("data-key");
+        active = b.getAttribute("data-key"); S.sound.tick();
         try { history.replaceState(null, "", active === "all" ? location.pathname : "#" + active); } catch (e) {}
         renderTabs(); renderGrid();
       });
@@ -43,7 +43,16 @@
     var html = "";
     cats.forEach(function (cat) {
       var items = projects.filter(function (p) { return p.category === cat.key; });
-      html += items.length ? items.map(function (p) { return cardFor(p, cat); }).join("") : placeholderFor(cat);
+      if (!items.length) { html += placeholderFor(cat); return; }
+      if (active === "all") { html += items.map(function (p) { return cardFor(p, cat); }).join(""); return; }
+      /* Tek kategori seçiliyken işler türlerine göre alt başlıklarla gruplanır */
+      var fmts = (S.FORMATS[cat.key] || []).concat([{ key: "" }]);
+      fmts.forEach(function (f) {
+        var list = items.filter(function (p) { return f.key ? p.format === f.key : !S.format(cat.key, p.format); });
+        if (!list.length) return;
+        if (f.key) html += '<h2 class="fmt-title reveal">' + S.esc(f[S.lang()]) + "</h2>";
+        html += list.map(function (p) { return cardFor(p, cat); }).join("");
+      });
     });
     grid.innerHTML = html;
     S.observe(grid.querySelectorAll(".reveal"));

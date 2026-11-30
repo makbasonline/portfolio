@@ -104,6 +104,16 @@
   function pick(v) { return v && typeof v === "object" ? (v[lang] || v.tr || "") : (v == null ? "" : String(v)); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function url(p) { return !p ? "" : (/^(https?:)?\/\//.test(p) || p.charAt(0) === "/") ? p : "/" + p; }
+  /* Her kategorinin içindeki iş türleri (alt gruplar). Projede "format" alanıyla seçilir. */
+  var FORMATS = {
+    "editoryal-tasarim": [{ key: "kurumsal-dokuman", tr: "Kurumsal Dokümanlar", en: "Corporate Documents" }],
+    "gorsel-kimlik": [{ key: "logo", tr: "Logo ve Kimlik", en: "Logo & Identity" }],
+    "etkinlik-mekansal": [{ key: "fuar-etkinlik", tr: "Fuar ve Etkinlik", en: "Fairs & Events" }],
+    "infografik": [{ key: "harita", tr: "Haritalar", en: "Maps" }, { key: "infografik", tr: "İnfografikler", en: "Infographics" }],
+    "gorsel-hikaye": [{ key: "kolaj", tr: "Kolajlar", en: "Collages" }, { key: "freeze-frame", tr: "Freeze Frame", en: "Freeze Frames" }, { key: "cizim", tr: "Çizimler", en: "Drawings" }],
+    "dijital-tasarim": [{ key: "reels", tr: "Reels Kapakları", en: "Reels Covers" }, { key: "karusel", tr: "Karuseller", en: "Carousels" }, { key: "story", tr: "Story Setleri", en: "Story Sets" }, { key: "interaktif", tr: "İnteraktif İşler", en: "Interactive Work" }]
+  };
+  function format(catKey, key) { return (FORMATS[catKey] || []).filter(function (f) { return f.key === key; })[0]; }
   function category(key) { return CATEGORIES.filter(function (c) { return c.key === key; })[0]; }
   /* Küçük kategori etiketi */
   function num(cat) { var i = CATEGORIES.indexOf(cat); return i < 0 ? "" : (i < 9 ? "0" : "") + (i + 1); }
@@ -115,6 +125,41 @@
   /* ---------- Menü ---------- */
   var ICON_MOON = '<svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
   var ICON_SUN = '<svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  var ICON_SND = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path class="snd-on" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7.5a6.5 6.5 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="snd-off" d="M16 10l4 4M20 10l-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
+  /* ---------- Editoryal sesler: çok kısa, yumuşak "tık" (Web Audio ile üretilir, dosya yok) ----------
+     Kullanım: Site.sound.tick() / Site.sound.flip(). Sağ üstteki hoparlör simgesi sesi açar / kapatır. */
+  var sound = (function () {
+    var ctx = null, on;
+    try { var v = localStorage.getItem("sound"); on = v === null ? !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) : v === "on"; } catch (e) { on = true; }
+    function ac() {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      if (!ctx) ctx = new C();
+      if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    }
+    function noise(c, dur, freq, q, vol) {
+      var n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      var src = c.createBufferSource(); src.buffer = buf;
+      var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = freq; f.Q.value = q;
+      var g = c.createGain(); g.gain.value = vol;
+      src.connect(f); f.connect(g); g.connect(c.destination); src.start();
+    }
+    function play(kind) {
+      if (!on) return;
+      var c = ac(); if (!c) return;
+      if (kind === "flip") { noise(c, 0.09, 2600, 0.7, 0.10); noise(c, 0.03, 5200, 1.2, 0.05); }
+      else { noise(c, 0.018, 3800, 2.5, 0.22); }
+    }
+    return {
+      tick: function () { play("tick"); }, flip: function () { play("flip"); },
+      isOn: function () { return on; },
+      set: function (v) { on = !!v; try { localStorage.setItem("sound", on ? "on" : "off"); } catch (e) {} if (on) play("tick"); }
+    };
+  })();
+
   var header = document.getElementById("site-header");
   if (header) {
     header.className = "site-header";
@@ -130,6 +175,7 @@
       "</nav>" +
       '<div class="controls">' +
         '<button class="lang-btn" id="langBtn" type="button" aria-label="Dil / Language"><span data-lang="tr">TR</span><span class="sep">/</span><span data-lang="en">EN</span></button>' +
+        '<button class="icon-btn snd-btn" id="soundBtn" type="button" aria-label="Ses / Sound" aria-pressed="false">' + ICON_SND + "</button>" +
         '<button class="icon-btn" id="themeBtn" type="button" aria-label="Tema / Theme">' + ICON_MOON + ICON_SUN + "</button>" +
         '<button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>' +
       "</div>";
@@ -187,6 +233,10 @@
     document.getElementById("langBtn").addEventListener("click", function () {
       lang = lang === "tr" ? "en" : "tr"; save("lang", lang); applyLang();
     });
+    var sb = document.getElementById("soundBtn");
+    var syncSnd = function () { sb.setAttribute("aria-pressed", String(sound.isOn())); sb.classList.toggle("is-on", sound.isOn()); };
+    syncSnd();
+    sb.addEventListener("click", function () { sound.set(!sound.isOn()); syncSnd(); });
     document.getElementById("themeBtn").addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       root.setAttribute("data-theme", next); save("theme", next);
@@ -206,7 +256,7 @@
   }
 
   window.Site = {
-    CATEGORIES: CATEGORIES, category: category, num: num, tag: tag, artFor: artFor,
+    CATEGORIES: CATEGORIES, FORMATS: FORMATS, format: format, sound: sound, category: category, num: num, tag: tag, artFor: artFor,
     t: t, pick: pick, esc: esc, url: url, addText: addText, onLang: onLang, observe: observe,
     lang: function () { return lang; }, init: init,
     reduced: !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)

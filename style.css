@@ -529,3 +529,14 @@ a.card:focus-visible .card-media { box-shadow: 0 0 0 2px var(--green); }
   .st-hint { text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .st-card { transition: none; } }
+
+/* ---------- Kategori içi alt başlıklar ---------- */
+.fmt-title { grid-column: 1 / -1; font-family: var(--f-head); font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 500; letter-spacing: -0.02em; padding-top: 18px; border-top: 1px solid var(--line); margin-bottom: -8px; }
+.fmt-title:not(:first-child) { margin-top: clamp(16px, 3vw, 40px); }
+
+/* ---------- Ses düğmesi ---------- */
+.snd-btn { color: var(--muted); }
+.snd-btn .snd-on { display: none; }
+.snd-btn.is-on { color: var(--fg); }
+.snd-btn.is-on .snd-on { display: inline; }
+.snd-btn.is-on .snd-off { display: none; }

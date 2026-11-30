@@ -42,7 +42,8 @@
     if (!items.length) return;
     var img = root.querySelector(".st-img"), cards = root.querySelectorAll(".st-card"), screen = root.querySelector(".st-screen");
     var cur = 0;
-    function show(i) {
+    function show(i, quiet) {
+      if (!quiet) S.sound.flip();
       cur = (i + items.length) % items.length;
       img.classList.remove("in"); void img.offsetWidth;
       img.src = S.url(items[cur].src);
@@ -66,7 +67,7 @@
       var dx = e.changedTouches[0].clientX - sx; sx = null;
       if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
     }, { passive: true });
-    show(0);
+    show(0, true);
   }
 
   window.Stories = {

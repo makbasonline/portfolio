@@ -8,10 +8,19 @@
   "category" şu anahtarlardan biri olmalı:
     editoryal-tasarim, gorsel-kimlik, etkinlik-mekansal, infografik, gorsel-hikaye, dijital-tasarim
 
+  "format" (alt grup) kategoriye göre:
+    editoryal-tasarim: kurumsal-dokuman
+    gorsel-kimlik:     logo
+    etkinlik-mekansal: fuar-etkinlik
+    infografik:        harita, infografik
+    gorsel-hikaye:     kolaj, freeze-frame, cizim
+    dijital-tasarim:   reels, karusel, story, interaktif
+
   Şablon:
   {
     id: "ornek-proje",                         // adreste görünür: /isler/ornek-proje
     category: "editoryal-tasarim",
+    format: "kurumsal-dokuman",                // kategorinin içindeki alt grup (aşağıdaki listeye bakın)
     year: 2025,
     cover: "/projects/ornek-proje/kapak.jpg",  // kart ve sayfa kapağı
     title: { tr: "Proje adı", en: "Project title" },
@@ -41,6 +50,7 @@ window.PROJECTS = [
   {
     id: "elder-cop31-kiosk",
     category: "dijital-tasarim",
+    format: "interaktif",
     year: 2026,
     cover: "/projects/elder-cop31-kiosk/cover.jpg",
     title: { tr: "Elder · COP31 Kiosk Sunumu", en: "Elder · COP31 Kiosk Presentation" },
@@ -60,6 +70,7 @@ window.PROJECTS = [
   {
     id: "reels-kapaklari",
     category: "dijital-tasarim",
+    format: "reels",
     cover: "/projects/reels-kapaklari/cover.webp",
     title: { tr: "Reels Kapakları", en: "Reels Covers" },
     summary: {
