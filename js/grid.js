@@ -23,7 +23,7 @@
   /* satırları kur: hedef yükseklikte yan yana diz, satır dolunca tam genişliğe ölçekle */
   function layout(box, g) {
     var W = box.clientWidth; if (!W) return;
-    var gap = W < 600 ? 8 : 14, target = W < 600 ? 170 : W < 1000 ? 230 : 300, max = g.max || (W < 600 ? 2 : 3);
+    var gap = W < 600 ? 8 : 14, target = W < 600 ? 170 : W < 1000 ? 230 : 300, max = g.max ? (W < 600 ? Math.min(g.max, 2) : g.max) : (W < 600 ? 2 : 3);
     var els = [].slice.call(box.children), row = [], sum = 0;
     function flush(last) {
       if (!row.length) return;

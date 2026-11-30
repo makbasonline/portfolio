@@ -38,7 +38,7 @@
   function catCard(c) {
     var ps = (window.PROJECTS || []).filter(function (p) { return p.category === c.key && !p.parent; });
     var img = c.cover || (ps[0] && ps[0].cover);
-    var n = ps.reduce(function (a, p) { return a + Math.max(1, (window.PROJECTS || []).filter(function (x) { return x.parent === p.id; }).length, p.grid && !p.grid.max ? p.grid.items.length : 0, p.videos ? p.videos.length : 0, p.carousels ? p.carousels.length : 0, p.stories ? p.stories.reduce(function (a, g) { return a + (g.items ? g.items.length : 0) + (g.row ? g.row.n : 0); }, 0) : 0); }, 0);
+    var n = ps.reduce(function (a, p) { return a + Math.max(1, (window.PROJECTS || []).filter(function (x) { return x.parent === p.id; }).length, p.grid && p.grid.max !== 1 ? p.grid.items.length : 0, p.videos ? p.videos.length : 0, p.carousels ? p.carousels.length : 0, p.stories ? p.stories.reduce(function (a, g) { return a + (g.items ? g.items.length : 0) + (g.row ? g.row.n : 0); }, 0) : 0); }, 0);
     return '<a class="card is-project is-cat reveal" href="' + catHref(c) + '"><div class="cat-frame"><div class="card-media">' +
       (img ? '<img src="' + esc(url(img)) + '" alt="" loading="lazy">' : artFor(c)) + "</div>" + CAT_RING + "</div>" +
       '<div class="card-body"><div><h3>' + esc(c[lang]) + "</h3><p>" + esc(n ? (n > ps.length && ps.length > 1 ? ps.length + " " + t("cat.subs") + " · " : "") + n + " " + t(n === 1 ? "cat.one" : "cat.many") : t("cat.soon")) + "</p></div></div></a>";
