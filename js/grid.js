@@ -12,7 +12,8 @@
   function pad(i) { return (i < 9 ? "0" : "") + (i + 1); }
 
   function html(g) {
-    return '<p class="gr-hint reveal">' + S.esc(S.t("gr.hint")) + '</p><div class="gr reveal">' + g.items.map(function (it, i) {
+    return (g.title ? '<h2 class="fmt-title gr-title reveal">' + S.esc(S.pick(g.title)) + "</h2>" : "") +
+      (g.hint === false ? "" : '<p class="gr-hint reveal">' + S.esc(S.t("gr.hint")) + "</p>") + '<div class="gr reveal">' + g.items.map(function (it, i) {
       var cap = g.captions && g.captions[i + 1] ? S.pick(g.captions[i + 1]) : "";
       return '<button class="gr-item" type="button" data-i="' + i + '" style="--r:' + (it[0] / it[1]).toFixed(4) + '">' +
         '<img src="' + S.esc(g.base + pad(i) + ".webp") + '" alt="' + S.esc(cap) + '" loading="lazy" decoding="async"></button>';

@@ -765,3 +765,6 @@ html.lb-open { overflow: hidden; }
 
 .drop-art { width: 64px; height: 48px; overflow: hidden; }
 .drop-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.p-gsec + .p-gsec { margin-top: clamp(48px, 6vw, 96px); }
+.gr-title { margin-bottom: 18px; }

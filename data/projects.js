@@ -42,6 +42,27 @@
 */
 window.PROJECTS = [
   {
+    id: "zirve",
+    category: "etkinlik",
+    year: 2026,
+    cover: "/projects/zirve/cover.webp",
+    title: { tr: "TÜGİAD Ankara · Ekonomi Zirvesi", en: "TÜGİAD Ankara · Economy Summit" },
+    summary: {
+      tr: "TÜGİAD Ankara ve Yatırım Finansman'ın 12 Mayıs 2026'daki Ekonomi Zirvesi için davetiyeden sahne ekranlarına, backdrop'tan yaka kartlarına kadar etkinliğin bütün görsel uygulamaları.",
+      en: "The complete visual rollout for the Economy Summit held by TÜGİAD Ankara and Yatırım Finansman on 12 May 2026, from the invitation and stage screens to the backdrop and name badges."
+    },
+    specs: {
+      client: { tr: "TÜGİAD Ankara Şubesi · Yatırım Finansman", en: "TÜGİAD Ankara Branch · Yatırım Finansman" },
+      role: { tr: "Etkinlik tasarımı: LED sahne ekranları, backdrop, yönlendirme, kürsü, yaka kartı, davetiye, sponsorluk dosyası", en: "Event design: LED stage screens, backdrop, wayfinding, lectern, name badges, invitation, sponsorship deck" },
+      date: { tr: "Mayıs 2026", en: "May 2026" }
+    },
+    grids: [
+      { title: { tr: "Etkinlik günü", en: "On the day" }, base: "/projects/zirve/foto/", items: [[2600, 1950], [2600, 1950], [2600, 1950], [2600, 1950], [1600, 1066], [1600, 1066], [1600, 1066], [1950, 2600], [1600, 1066], [1600, 1066]] },
+      { title: { tr: "Tasarımlar", en: "The designs" }, base: "/projects/zirve/tasarim/", items: [[2600, 1733], [2600, 743], [2600, 743], [2600, 743], [1080, 1920], [1080, 1920], [2600, 1342], [1156, 2600], [1418, 2600], [1418, 2600], [1418, 2600], [1063, 1536], [1063, 1536], [1063, 1536], [1754, 1240], [1080, 1350], [1754, 1241], [1600, 400]], captions: { 1: { tr: "Etkinliğin bütün tasarımları bir arada", en: "The full event kit at a glance" }, 2: { tr: "Ana sahne LED ekranı", en: "Main stage LED screen" }, 3: { tr: "Ana sahne LED ekranı, oturum ekranı", en: "Main stage LED screen, session slide" }, 4: { tr: "Konuşmacı için sahne ekranı", en: "Stage screen for a speaker" }, 5: { tr: "Konuşmacı tanıtım ekranı, dikey", en: "Speaker introduction screen, portrait" }, 6: { tr: "Konuşmacı tanıtım ekranı, dikey", en: "Speaker introduction screen, portrait" }, 7: { tr: "Backdrop", en: "Backdrop" }, 8: { tr: "Ayaklı yönlendirme", en: "Floor-standing wayfinding sign" }, 9: { tr: "Kürsü giydirmesi", en: "Lectern wrap" }, 10: { tr: "Kürsü giydirmesi, konuşmacıya göre", en: "Lectern wrap, per speaker" }, 11: { tr: "Kürsü giydirmesi, konuşmacıya göre", en: "Lectern wrap, per speaker" }, 12: { tr: "Yaka kartı", en: "Name badge" }, 13: { tr: "Yaka kartı", en: "Name badge" }, 14: { tr: "Yaka kartı", en: "Name badge" }, 15: { tr: "A4 baskı", en: "A4 print" }, 16: { tr: "Davet görseli, sosyal medya", en: "Invitation visual for social media" }, 17: { tr: "Dijital davetiye", en: "Digital invitation" }, 18: { tr: "Kayıt formu banner'ı", en: "Registration form banner" } } }
+    ],
+    books: [{ title: { tr: "Sponsorluk dosyası", en: "Sponsorship deck" }, base: "/projects/zirve/sponsor/", ratio: 841.89 / 595.276, maxWidth: 1000, pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }]
+  },
+  {
     id: "kiosk",
     category: "etkinlik",
     year: 2026,
