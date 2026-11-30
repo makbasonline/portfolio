@@ -2,8 +2,8 @@
 (function () {
   var S = Site, projects = window.PROJECTS || [];
   S.addText({
-    tr: { "home.featured": "<em>İşler</em>", "home.bycat": "Kategoriye göre", "work.live": "Canlı", "hero.hintMouse": "Çizmek için tıklayıp sürükleyin", "hero.hintTouch": "Çizmek için basılı tutup sürükleyin" },
-    en: { "home.featured": "<em>Work</em>", "home.bycat": "By category", "work.live": "Live", "hero.hintMouse": "Click and drag to draw", "hero.hintTouch": "Press, hold and drag to draw" }
+    tr: { "home.featured": "Seçili <em>işler</em>", "home.bycat": "Kategoriye göre", "work.live": "Canlı", "hero.hintMouse": "Çizmek için tıklayıp sürükleyin", "hero.hintTouch": "Çizmek için basılı tutup sürükleyin" },
+    en: { "home.featured": "Selected <em>work</em>", "home.bycat": "By category", "work.live": "Live", "hero.hintMouse": "Click and drag to draw", "hero.hintTouch": "Press, hold and drag to draw" }
   });
   /* Ana sayfada İşler > Tümü ile aynı liste: tüm ana başlıklar (alt işler kendi ana kartının içinde) */
   function render() {
