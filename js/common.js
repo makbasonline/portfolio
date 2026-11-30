@@ -10,15 +10,15 @@
   /* ---------- Kategoriler: içerik türüne göre, bu sırayla gösterilir ----------
      İçinde iş olmayan kategori menüde ve listelerde görünmez. cover: kategori kutusunun görseli. cols: 2 ise işler ikişerli dizilir. */
   var CATEGORIES = [
-    { key: "kurumsal", art: "kurumsal-yayin", tr: "Kurumsal Yayınlar", en: "Corporate Publications", cover: "/projects/elder-sektor-raporu/cover.webp", cap: { tr: "Sayfalar dizgide.", en: "Pages in layout." } },
-    { key: "sosyal-medya", art: "sosyal", tr: "Sosyal Medya", en: "Social Media", cover: "/projects/reels-kapaklari/cover.webp", cap: { tr: "Akış hazırlanıyor.", en: "Feed in progress." } },
-    { key: "kolaj", art: "kolaj", tr: "Kolaj", en: "Collage", cover: "/projects/kolaj/cover.webp", cap: { tr: "Parçalar bir araya geliyor.", en: "Pieces coming together." } },
+    { key: "kurumsal", cover: "/projects/kapak/kurumsal.webp", art: "kurumsal-yayin", tr: "Kurumsal Yayınlar", en: "Corporate Publications", cap: { tr: "Sayfalar dizgide.", en: "Pages in layout." } },
+    { key: "sosyal-medya", cover: "/projects/kapak/sosyal-medya.webp", art: "sosyal", tr: "Sosyal Medya", en: "Social Media", cap: { tr: "Akış hazırlanıyor.", en: "Feed in progress." } },
+    { key: "kolaj", cover: "/projects/kapak/kolaj.webp", art: "kolaj", tr: "Kolaj", en: "Collage", cap: { tr: "Parçalar bir araya geliyor.", en: "Pieces coming together." } },
     { key: "illustrasyon", art: "cizim", tr: "İllüstrasyon", en: "Illustration", cap: { tr: "Çizgiler çiziliyor.", en: "Lines being drawn." } },
-    { key: "infografik", art: "harita", tr: "İnfografik ve Harita", en: "Infographics & Maps", cap: { tr: "Veriler şekilleniyor.", en: "Data taking shape." } },
+    { key: "infografik", cover: "/projects/kapak/infografik.webp", art: "harita", tr: "İnfografik ve Harita", en: "Infographics & Maps", cap: { tr: "Veriler şekilleniyor.", en: "Data taking shape." } },
     { key: "marka", art: "branding", tr: "Marka ve Kimlik", en: "Brand & Identity", cap: { tr: "Kimlik şekilleniyor.", en: "Identity taking shape." } },
-    { key: "etkinlik", art: "interaktif", tr: "Etkinlik ve İnteraktif", en: "Events & Interactive", cover: "/projects/elder-cop31-kiosk/cover.jpg", cap: { tr: "Stand kuruluyor.", en: "Stand under construction." } },
-    { key: "freeze-frame", art: "kare", tr: "Freeze Frame'ler", en: "Freeze Frames", cols: 2, cover: "/projects/freeze-frame/cover.webp", cap: { tr: "Sahne kuruluyor.", en: "Scene being set." } },
-    { key: "bagimsiz", art: "sosyal", tr: "Bağımsız İşler", en: "Independent Work", cover: "/projects/sunu/v2.jpg", cap: { tr: "Yakında.", en: "Coming soon." } }
+    { key: "etkinlik", cover: "/projects/kapak/etkinlik.webp", art: "interaktif", tr: "Etkinlik ve İnteraktif", en: "Events & Interactive", cap: { tr: "Stand kuruluyor.", en: "Stand under construction." } },
+    { key: "freeze-frame", cover: "/projects/kapak/freeze-frame.webp", art: "kare", tr: "Freeze Frame'ler", en: "Freeze Frames", cols: 2, cap: { tr: "Sahne kuruluyor.", en: "Scene being set." } },
+    { key: "bagimsiz", cover: "/projects/kapak/bagimsiz.webp", art: "sosyal", tr: "Bağımsız İşler", en: "Independent Work", cap: { tr: "Yakında.", en: "Coming soon." } }
   ];
   /* eski kategori adresleri (#editoryal-tasarim gibi) yenisine çevrilir */
   var OLD_CATS = { "editoryal-tasarim": "kurumsal", "gorsel-kimlik": "marka", "etkinlik-mekansal": "etkinlik", "gorsel-hikaye": "freeze-frame", "dijital-tasarim": "sosyal-medya" };
