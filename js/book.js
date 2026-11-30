@@ -7,8 +7,8 @@
 (function () {
   var S = window.Site, live = null;
   S.addText({
-    tr: { "bk.prev": "Önceki sayfa", "bk.next": "Sonraki sayfa", "bk.hint": "Sayfayı köşesinden tutup çevirin ya da oklara tıklayın.", "bk.pages": "sayfa", "bk.shown": "Raporun tamamı {t} sayfa. Bu önizlemede {n} sayfa var; tamamı aşağıdaki PDF'te." },
-    en: { "bk.prev": "Previous page", "bk.next": "Next page", "bk.hint": "Drag a page corner to turn it, or use the arrows.", "bk.pages": "pages", "bk.shown": "The full report runs to {t} pages. This preview shows {n} of them; the complete PDF is below." }
+    tr: { "bk.prev": "Önceki sayfa", "bk.next": "Sonraki sayfa", "bk.hint": "Sayfayı köşesinden tutup çevirin ya da oklara tıklayın.", "bk.shown": "Raporun tamamı {t} sayfa · bu önizlemede {n} sayfa var, tamamı PDF'te." },
+    en: { "bk.prev": "Previous page", "bk.next": "Next page", "bk.hint": "Drag a page corner to turn it, or use the arrows.", "bk.shown": "The full report runs to {t} pages · {n} are shown here, all of them in the PDF." }
   });
 
   function src(b, n, w) { return b.base + (b.lang ? S.lang() + "/" : "") + "p" + n + "-" + w + ".webp"; }
@@ -21,8 +21,7 @@
       '<span class="bk-count"></span>' +
       '<button class="bk-btn next" type="button" aria-label="' + S.esc(S.t("bk.next")) + '">→</button></div>' +
       '<p class="bk-hint">' + S.esc(S.t("bk.hint")) + "</p>" +
-      (b && b.total ? '<div class="bk-total"><span class="bk-total-n">' + b.total + '</span><span class="bk-total-l">' + S.esc(S.t("bk.pages")) + "</span>" +
-        '<p class="bk-total-s">' + S.esc(S.t("bk.shown").replace("{t}", b.total).replace("{n}", b.pages.length)) + "</p></div>" : "") + "</div>";
+      (b && b.total ? '<p class="bk-total">' + S.esc(S.t("bk.shown").replace("{t}", b.total).replace("{n}", b.pages.length)) + "</p>" : "") + "</div>";
   }
 
   function mount(root, b) {
