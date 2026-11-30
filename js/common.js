@@ -161,7 +161,26 @@
       g.gain.value = 0.16;
       src.connect(hp); hp.connect(g); g.connect(c.destination); src.start();
     }
+    /* Kâğıt sayfa çevirme: kısa, yumuşak bir hışırtı (alçak sesli, filtreli) */
+    function page() {
+      if (!on) return;
+      var c = ac(); if (!c) return;
+      var sr = c.sampleRate, n = Math.floor(sr * 0.42), buf = c.createBuffer(1, n, sr), d = buf.getChannelData(0), last = 0;
+      for (var i = 0; i < n; i++) {
+        var t = i / n, env = Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.15)), 1.6) * (1 - t * 0.4);
+        last = last * 0.55 + (Math.random() * 2 - 1) * 0.45;
+        d[i] = last * env;
+      }
+      var src = c.createBufferSource(); src.buffer = buf;
+      var f = c.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 0.6;
+      var now = c.currentTime;
+      f.frequency.setValueAtTime(900, now); f.frequency.exponentialRampToValueAtTime(2600, now + 0.3);
+      var lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 5000;
+      var g = c.createGain(); g.gain.value = 0.22;
+      src.connect(f); f.connect(lp); lp.connect(g); g.connect(c.destination); src.start();
+    }
     return {
+      page: page,
       tick: function () { play("tick"); }, flip: function () { play("flip"); },
       isOn: function () { return on; },
       set: function (v) { on = !!v; try { localStorage.setItem("sound", on ? "on" : "off"); } catch (e) {} if (on) play("tick"); }

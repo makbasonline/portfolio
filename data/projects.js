@@ -70,6 +70,31 @@ window.PROJECTS = [
     embed: "/projects/elder-cop31-kiosk/kiosk.html"
   },
   {
+    id: "elder-sektor-raporu-2025",
+    featured: true,
+    category: "editoryal-tasarim",
+    format: "kurumsal-dokuman",
+    year: 2025,
+    cover: "/projects/elder-sektor-raporu/cover.webp",
+    title: { tr: "Elder · Elektrik Dağıtımı Sektör Raporu 2025", en: "Elder · Electricity Distribution Sector Report 2025" },
+    summary: {
+      tr: "Elektrik dağıtım sektörünün 2025 verilerini harita, grafik ve infografiklerle anlatan 89 sayfalık rapor.",
+      en: "An 89-page report presenting the electricity distribution sector's 2025 data through maps, charts and infographics."
+    },
+    specs: {
+      client: "Elder — Elektrik Dağıtım Hizmetleri Derneği",
+      role: { tr: "Sanat Yönetimi ve Tasarım", en: "Art Direction & Design" },
+      software: "Adobe Illustrator",
+      size: { tr: "A4 yatay basılı kitapçık", en: "Landscape A4 printed booklet" },
+      pages: { tr: "89 sayfa · Türkçe ve İngilizce", en: "89 pages · Turkish and English" },
+      date: "2025"
+    },
+    /* Sayfaları çevrilebilen kitapçık: seçilmiş 16 sayfa, dile göre TR / EN */
+    book: { base: "/projects/elder-sektor-raporu/", lang: true, ratio: 297 / 210, pages: [1, 4, 5, 7, 9, 10, 16, 24, 36, 45, 53, 63, 66, 74, 81, 89] },
+    download: { tr: "/files/Elder-Sektor-Raporu-2025-TR.pdf", en: "/files/Elder-Sector-Report-2025-EN.pdf" },
+    downloadSize: { tr: "PDF · 15 MB", en: "PDF · 9 MB" }
+  },
+  {
     id: "tt-dijital-katalog",
     category: "editoryal-tasarim",
     format: "kurumsal-dokuman",
@@ -135,7 +160,6 @@ window.PROJECTS = [
   },
   {
     id: "freeze-frame-weekly-magazine",
-    featured: true,
     category: "gorsel-hikaye",
     format: "freeze-frame",
     cover: "/projects/freeze-frame-weekly-magazine/cover.webp",

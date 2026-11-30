@@ -6,14 +6,14 @@
     tr: {
       "p.back": "← Tüm işler", "p.notfound": "Bu proje bulunamadı.", "p.approach": "Yaklaşım",
       "p.hint": "Sunum burada çalışıyor; dokunarak ya da tıklayarak gezinebilirsiniz.",
-      "p.full": "Tam ekran", "p.page": "Ayrı sayfada aç", "p.prev": "Önceki proje", "p.next": "Sonraki proje",
+      "p.full": "Tam ekran", "p.download": "Raporu indir", "p.page": "Ayrı sayfada aç", "p.prev": "Önceki proje", "p.next": "Sonraki proje",
       "spec.client": "Müşteri", "spec.role": "Rol", "spec.software": "Araçlar", "spec.size": "Format",
       "spec.pages": "Sayfa / katman", "spec.date": "Tarih"
     },
     en: {
       "p.back": "← All work", "p.notfound": "This project could not be found.", "p.approach": "Approach",
       "p.hint": "The presentation runs right here; tap or click to explore.",
-      "p.full": "Full screen", "p.page": "Open in new page", "p.prev": "Previous project", "p.next": "Next project",
+      "p.full": "Full screen", "p.download": "Download report", "p.page": "Open in new page", "p.prev": "Previous project", "p.next": "Next project",
       "spec.client": "Client", "spec.role": "Role", "spec.software": "Tools", "spec.size": "Format",
       "spec.pages": "Pages / layers", "spec.date": "Date"
     }
@@ -59,11 +59,12 @@
         '<div class="pm-actions reveal"><p class="pm-hint">' + S.esc(S.t("p.hint")) + '</p><div class="pm-btns">' +
         '<a class="pm-page" href="' + S.esc(S.url(p.embed)) + '" target="_blank" rel="noopener">' + S.esc(S.t("p.page")) + " ↗</a>" +
         '<button class="pm-open" type="button" id="fsBtn">' + S.esc(S.t("p.full")) + "</button></div></div>";
-    } else if (p.cover && !p.stories && !p.frames && !p.long) {
+    } else if (p.cover && !p.stories && !p.frames && !p.long && !p.book) {
       html += '<figure class="p-cover reveal"><img src="' + S.esc(S.url(p.cover)) + '" alt=""></figure>';
     }
 
     if (p.stories && window.Stories) html += window.Stories.html(p.stories);
+    if (p.book && window.Book) html += window.Book.html();
     if (p.long) {
       /* Uzun sunum görseli (Behance sayfası gibi): dikey parçalar halinde, boşluksuz */
       var lg = p.long, tiles = "";
@@ -82,6 +83,10 @@
         (specs ? '<dl class="pm-specs reveal">' + specs + "</dl>" : "") +
         (approach ? '<div class="p-approach reveal"><h2 class="col-title">' + S.esc(S.t("p.approach")) + "</h2>" + approach + "</div>" : "") +
         "</div>";
+    }
+    if (p.download && S.pick(p.download)) {
+      html += '<p class="p-dl reveal"><a class="pm-open" href="' + S.esc(S.url(S.pick(p.download))) + '" download>' + S.esc(S.t("p.download")) + " ↓</a>" +
+        (S.pick(p.downloadSize) ? '<span class="p-dl-size">' + S.esc(S.pick(p.downloadSize)) + "</span>" : "") + "</p>";
     }
     if (p.gallery && p.gallery.length) html += '<div class="p-gallery">' + p.gallery.map(figure).join("") + "</div>";
 
@@ -113,6 +118,7 @@
       });
     }
     if (p.stories && window.Stories) window.Stories.mount(main, p.stories);
+    if (p.book && window.Book) window.Book.mount(main, p.book);
     S.observe(main.querySelectorAll(".reveal"));
     document.title = S.pick(p.title) + " · Mehmet Akbaş";
   }
