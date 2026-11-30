@@ -33,7 +33,7 @@
             '<button class="st-tap next" type="button" aria-label="' + S.esc(S.t("st.next")) + '"></button>' +
           "</div>" +
         "</div>" +
-        '<div class="st-side"><div class="st-deck">' + cards + '</div><p class="st-hint">' + S.esc(S.t("st.hint")) + "</p></div>" +
+        '<div class="st-side"><div class="st-deck">' + cards + "</div></div>" +
       "</div></section>";
   }
 
@@ -71,7 +71,7 @@
   }
 
   window.Stories = {
-    html: function (groups) { return (groups || []).map(html).join(""); },
+    html: function (groups) { return '<div class="st-sets">' + (groups || []).map(html).join("") + '</div><p class="st-hint">' + S.esc(S.t("st.hint")) + "</p>"; },
     mount: function (container, groups) {
       (groups || []).forEach(function (g, gi) { var el = container.querySelector("#set-" + gi); if (el) mount(el, g); });
     }

@@ -139,19 +139,20 @@
       if (ctx.state === "suspended") ctx.resume();
       return ctx;
     }
-    function noise(c, dur, freq, q, vol) {
-      var n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
-      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
-      var src = c.createBufferSource(); src.buffer = buf;
-      var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = freq; f.Q.value = q;
-      var g = c.createGain(); g.gain.value = vol;
-      src.connect(f); f.connect(g); g.connect(c.destination); src.start();
+    /* Yumuşak, tatlı bir tık: kısa sinüs tonu + hafif üst ses, hızlı sönüm, alçak geçiren filtre */
+    function tone(c, t, freq, vol, dur) {
+      var o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter();
+      o.type = "sine"; o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(freq * 0.82, t + dur);
+      f.type = "lowpass"; f.frequency.value = 3200;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
     }
     function play(kind) {
       if (!on) return;
       var c = ac(); if (!c) return;
-      if (kind === "flip") { noise(c, 0.09, 2600, 0.7, 0.10); noise(c, 0.03, 5200, 1.2, 0.05); }
-      else { noise(c, 0.018, 3800, 2.5, 0.22); }
+      var t = c.currentTime + 0.005;
+      if (kind === "flip") { tone(c, t, 1180, 0.05, 0.11); tone(c, t, 2360, 0.012, 0.06); }
+      else { tone(c, t, 1560, 0.035, 0.07); }
     }
     return {
       tick: function () { play("tick"); }, flip: function () { play("flip"); },

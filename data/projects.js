@@ -80,7 +80,7 @@ window.PROJECTS = [
     specs: {
       size: { tr: "1080 × 1920, Instagram Reels", en: "1080 × 1920, Instagram Reels" }
     },
-    /* Her grup ayrı bir telefon + kart destesi olarak görünür. Yeni grup için bir blok daha ekleyin. */
+    /* Her grup bir telefon + kart destesi. Masaüstünde yan yana ikişer dizilir. Grup adları ve sırası geçici; blokların yerini değiştirerek sıralayın. */
     stories: [
       {
         title: { tr: "Politika", en: "Politics" },
@@ -90,6 +90,26 @@ window.PROJECTS = [
           { src: "/projects/reels-kapaklari/politics/china.webp", thumb: "/projects/reels-kapaklari/politics/china-th.webp", title: "Is China fooling Türkiye?" },
           { src: "/projects/reels-kapaklari/politics/inflation.webp", thumb: "/projects/reels-kapaklari/politics/inflation-th.webp", title: "Inflation: a timeless struggle" },
           { src: "/projects/reels-kapaklari/politics/assad.webp", thumb: "/projects/reels-kapaklari/politics/assad-th.webp", title: "Life under the Assad regime" }
+        ]
+      },
+      {
+        title: { tr: "Kültür Mirası", en: "Heritage" },
+        items: [
+          { src: "/projects/reels-kapaklari/heritage/amphora.webp", thumb: "/projects/reels-kapaklari/heritage/amphora-th.webp", title: "1,100-year-old amphora found in Antalya" },
+          { src: "/projects/reels-kapaklari/heritage/curtain.webp", thumb: "/projects/reels-kapaklari/heritage/curtain-th.webp", title: "When curtains rise, history speaks" },
+          { src: "/projects/reels-kapaklari/heritage/antiphellos.webp", thumb: "/projects/reels-kapaklari/heritage/antiphellos-th.webp", title: "Antiphellos Theater: Sea meets stone" },
+          { src: "/projects/reels-kapaklari/heritage/diggers.webp", thumb: "/projects/reels-kapaklari/heritage/diggers-th.webp", title: "Women dig up 12,000 years" },
+          { src: "/projects/reels-kapaklari/heritage/sultanahmet.webp", thumb: "/projects/reels-kapaklari/heritage/sultanahmet-th.webp", title: "Sultanahmet's ancient stone legacy" }
+        ]
+      },
+      {
+        title: { tr: "Tarih", en: "History" },
+        items: [
+          { src: "/projects/reels-kapaklari/history/japan.webp", thumb: "/projects/reels-kapaklari/history/japan-th.webp", title: "Japan's forgotten plan to crown an Ottoman prince" },
+          { src: "/projects/reels-kapaklari/history/mehmed.webp", thumb: "/projects/reels-kapaklari/history/mehmed-th.webp", title: "Mehmed the Conqueror: Caesar in East" },
+          { src: "/projects/reels-kapaklari/history/rocketman.webp", thumb: "/projects/reels-kapaklari/history/rocketman-th.webp", title: "World's 1st rocketman!" },
+          { src: "/projects/reels-kapaklari/history/sumela.webp", thumb: "/projects/reels-kapaklari/history/sumela-th.webp", title: "Secrets of Sumela unlocked" },
+          { src: "/projects/reels-kapaklari/history/tobacco.webp", thumb: "/projects/reels-kapaklari/history/tobacco-th.webp", title: "Turks & tobacco" }
         ]
       }
     ]
