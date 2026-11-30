@@ -307,7 +307,7 @@
     sb.addEventListener("click", function () { sound.set(!sound.isOn()); syncSnd(); });
     document.getElementById("themeBtn").addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      root.setAttribute("data-theme", next); save("theme", next);
+      root.setAttribute("data-theme", next); save("tema", next);
     });
     var menuBtn = document.getElementById("menuBtn");
     function setMenu(open) { document.body.classList.toggle("menu-open", open); menuBtn.setAttribute("aria-expanded", open ? "true" : "false"); }
