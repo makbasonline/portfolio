@@ -10,13 +10,8 @@
   "redirects": [
     {
       "source": "/isler/story-setleri",
-      "destination": "/isler/reels",
+      "destination": "/isler/story",
       "permanent": true
-    },
-    {
-      "source": "/isler/freeze-frame",
-      "destination": "/isler#gorsel-hikaye",
-      "permanent": false
     },
     {
       "source": "/isler/elder-cop31-kiosk",

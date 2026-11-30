@@ -177,6 +177,7 @@ html[lang="en"] .lang-btn [data-lang="en"] { color: var(--fg); font-weight: 500;
 }
 
 /* ---------- Proje kartları ---------- */
+.p-kids { margin-top: clamp(32px, 5vw, 56px); }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 4vw, 56px) clamp(16px, 2vw, 28px); }
 @media (min-width: 1800px) { .grid { grid-template-columns: repeat(4, 1fr); } :root { --max: 1680px; } }
 @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, 1fr); } }

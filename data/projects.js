@@ -184,8 +184,20 @@ window.PROJECTS = [
     ]
   },
   {
-    id: "creative-agency",
+    /* Ana kart: Freeze Frame setleri bunun içinde listelenir (alt işlerde parent: "freeze-frame") */
+    id: "freeze-frame",
     featured: true,
+    category: "gorsel-hikaye",
+    format: "freeze-frame",
+    year: 2025,
+    cover: "/projects/freeze-frame/cover.webp",
+    coverRatio: "1628 / 886",
+    title: { tr: "Freeze Frame Serisi", en: "Freeze Frame Series" },
+    summary: { tr: "Serinin altı seti. Her birine tıklayıp tamamını görebilirsiniz.", en: "Six sets from the series. Open any of them to see it in full." }
+  },
+  {
+    id: "creative-agency",
+    parent: "freeze-frame",
     category: "gorsel-hikaye",
     format: "freeze-frame",
     cover: "/projects/freeze-frame-creative-agency/cover.webp",
@@ -196,6 +208,7 @@ window.PROJECTS = [
   },
   {
     id: "fashion-magazine",
+    parent: "freeze-frame",
     category: "gorsel-hikaye",
     format: "freeze-frame",
     cover: "/projects/freeze-frame-fashion-magazine/cover.webp",
@@ -206,6 +219,7 @@ window.PROJECTS = [
   },
   {
     id: "weekly-magazine",
+    parent: "freeze-frame",
     category: "gorsel-hikaye",
     format: "freeze-frame",
     cover: "/projects/freeze-frame-weekly-magazine/cover.webp",
@@ -216,6 +230,7 @@ window.PROJECTS = [
   },
   {
     id: "esports-team",
+    parent: "freeze-frame",
     category: "gorsel-hikaye",
     format: "freeze-frame",
     cover: "/projects/freeze-frame-esports-team/cover.webp",
@@ -226,6 +241,7 @@ window.PROJECTS = [
   },
   {
     id: "newspaper-staff",
+    parent: "freeze-frame",
     category: "gorsel-hikaye",
     format: "freeze-frame",
     cover: "/projects/freeze-frame-newspaper-staff/cover.webp",
@@ -236,6 +252,7 @@ window.PROJECTS = [
   },
   {
     id: "apparel-brand",
+    parent: "freeze-frame",
     category: "gorsel-hikaye",
     format: "freeze-frame",
     cover: "/projects/freeze-frame-apparel-brand/cover.webp",
@@ -245,7 +262,18 @@ window.PROJECTS = [
     long: { base: "/projects/freeze-frame-apparel-brand/", tiles: 4 }  // Behance sunum görseli, 1400 px parçalar
   },
   {
+    /* Ana kart: story setleri bunun içinde listelenir (alt işlerde parent: "story") */
+    id: "story",
+    category: "dijital-tasarim",
+    format: "story",
+    cover: "/projects/story/cover.webp",
+    coverRatio: "1628 / 886",
+    title: { tr: "Story Setleri", en: "Story Sets" },
+    summary: { tr: "Editoryal Instagram story setlerinden altı örnek.", en: "Six editorial Instagram story sets." }
+  },
+  {
     id: "life-in-timeline",
+    parent: "story",
     category: "dijital-tasarim",
     format: "story",
     cover: "/projects/story-life-in-timeline/cover.webp",
@@ -256,6 +284,7 @@ window.PROJECTS = [
   },
   {
     id: "nuclear-dilemma",
+    parent: "story",
     category: "dijital-tasarim",
     format: "story",
     cover: "/projects/story-nuclear-dilemma/cover.webp",
@@ -266,6 +295,7 @@ window.PROJECTS = [
   },
   {
     id: "engines-of-war",
+    parent: "story",
     category: "dijital-tasarim",
     format: "story",
     cover: "/projects/story-engines-of-war/cover.webp",
@@ -276,6 +306,7 @@ window.PROJECTS = [
   },
   {
     id: "rise-of-ai",
+    parent: "story",
     category: "dijital-tasarim",
     format: "story",
     cover: "/projects/story-rise-of-ai/cover.webp",
@@ -286,6 +317,7 @@ window.PROJECTS = [
   },
   {
     id: "campus-voices",
+    parent: "story",
     category: "dijital-tasarim",
     format: "story",
     cover: "/projects/story-campus-voices/cover.webp",
@@ -296,6 +328,7 @@ window.PROJECTS = [
   },
   {
     id: "art-culture-journal",
+    parent: "story",
     category: "dijital-tasarim",
     format: "story",
     cover: "/projects/story-art-culture-journal/cover.webp",

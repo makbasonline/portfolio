@@ -47,9 +47,13 @@
     }
     var cat = S.category(p.category);
     var sp = p.specs || {};
+    var parent = p.parent ? projects.filter(function (x) { return x.id === p.parent; })[0] : null;
+    var kids = projects.filter(function (x) { return x.parent === p.id; });
     var keepFrame = main.querySelector(".p-embed");
     var html = '<article class="section page-top p-case">' +
-      '<a class="p-back reveal" href="/isler' + (cat ? "#" + cat.key : "") + '">' + S.esc(S.t("p.back")) + "</a>" +
+      (parent
+        ? '<a class="p-back reveal" href="/isler/' + S.esc(parent.id) + '">← ' + S.esc(S.pick(parent.title)) + "</a>"
+        : '<a class="p-back reveal" href="/isler' + (cat ? "#" + cat.key : "") + '">' + S.esc(S.t("p.back")) + "</a>") +
       '<header class="p-head reveal"><p class="p-cat">' + S.tag(cat, p.year) + "</p>" +
       '<h1 class="page-title">' + S.esc(S.pick(p.title)) + "</h1>" +
       (S.pick(p.summary) ? '<p class="p-sum">' + S.esc(S.pick(p.summary)) + "</p>" : "") + "</header>";
@@ -59,10 +63,18 @@
         '<div class="pm-actions reveal"><p class="pm-hint">' + S.esc(S.t("p.hint")) + '</p><div class="pm-btns">' +
         '<a class="pm-page" href="' + S.esc(S.url(p.embed)) + '" target="_blank" rel="noopener">' + S.esc(S.t("p.page")) + " ↗</a>" +
         '<button class="pm-open" type="button" id="fsBtn">' + S.esc(S.t("p.full")) + "</button></div></div>";
-    } else if (p.cover && !p.stories && !p.frames && !p.long && !p.book && !p.books) {
+    } else if (p.cover && !kids.length && !p.stories && !p.frames && !p.long && !p.book && !p.books) {
       html += '<figure class="p-cover reveal"><img src="' + S.esc(S.url(p.cover)) + '" alt=""></figure>';
     }
 
+    /* Ana kart sayfası (Freeze Frame, Story Setleri): alt işler ikişerli kartlar halinde */
+    if (kids.length) {
+      html += '<div class="grid p-kids"><div class="sub-grid two">' + kids.map(function (k) {
+        return '<a class="card is-project reveal" href="/isler/' + S.esc(k.id) + '"><div class="card-media"' + (k.coverRatio ? ' style="aspect-ratio:' + S.esc(k.coverRatio) + '"' : "") + ">" +
+          '<img src="' + S.esc(S.url(k.cover)) + '" alt="" loading="lazy"></div>' +
+          '<div class="card-body"><div><h3>' + S.esc(S.pick(k.title)) + "</h3>" + (S.pick(k.summary) ? "<p>" + S.esc(S.pick(k.summary)) + "</p>" : "") + "</div></div></a>";
+      }).join("") + "</div></div>";
+    }
     if (p.stories && window.Stories) html += window.Stories.html(p.stories);
     if (p.book && window.Book) html += window.Book.html(p.book);
     if (p.books && window.Book) p.books.forEach(function (b, i) { html += window.Book.html(Object.assign({ hint: i === 0 }, b)); });
@@ -91,8 +103,11 @@
     }
     if (p.gallery && p.gallery.length) html += '<div class="p-gallery">' + p.gallery.map(figure).join("") + "</div>";
 
-    if (projects.length > 1) {
-      var prev = projects[(idx - 1 + projects.length) % projects.length], next = projects[(idx + 1) % projects.length];
+    /* önceki / sonraki: alt işler kendi kardeşleri arasında, diğerleri ana işler arasında döner */
+    var ring = projects.filter(function (x) { return p.parent ? x.parent === p.parent : !x.parent; });
+    var ri = ring.indexOf(p);
+    if (ring.length > 1) {
+      var prev = ring[(ri - 1 + ring.length) % ring.length], next = ring[(ri + 1) % ring.length];
       html += '<nav class="p-nav">' +
         '<a href="/isler/' + S.esc(prev.id) + '"><span>' + S.esc(S.t("p.prev")) + "</span><b>" + S.esc(S.pick(prev.title)) + "</b></a>" +
         '<a class="next" href="/isler/' + S.esc(next.id) + '"><span>' + S.esc(S.t("p.next")) + "</span><b>" + S.esc(S.pick(next.title)) + "</b></a></nav>";

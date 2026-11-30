@@ -42,7 +42,12 @@
     var cats = active === "all" ? S.CATEGORIES : S.CATEGORIES.filter(function (c) { return c.key === active; });
     var html = "";
     cats.forEach(function (cat) {
-      var items = projects.filter(function (p) { return p.category === cat.key; });
+      /* Tümü: yalnızca ana başlıklar (alt işler ana kartın içinde). Kategori seçiliyken alt işler kendi türü altında tek tek görünür, ana kart gizlenir. */
+      var items = projects.filter(function (p) {
+        if (p.category !== cat.key) return false;
+        if (active === "all") return !p.parent;
+        return !projects.some(function (x) { return x.parent === p.id; });
+      });
       if (!items.length) { html += placeholderFor(cat); return; }
       if (active === "all") { html += items.map(function (p) { return cardFor(p, cat); }).join(""); return; }
       /* Tek kategori seçiliyken işler türlerine göre alt başlıklarla gruplanır */
