@@ -539,7 +539,7 @@ window.PROJECTS = [
     cover: "/projects/tabela/cover.webp",
     title: { tr: "Ankara Tabelaları", en: "Street Signs of Ankara" },
     summary: { tr: "Ankara sokaklarından cadde ve yön tabelaları.", en: "Street and direction signs from the streets of Ankara." },
-    grid: { base: "/projects/tabela/", max: 5, items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
+    grid: { base: "/projects/tabela/", max: 5, items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
   },
   {
     id: "ankara",
@@ -547,7 +547,7 @@ window.PROJECTS = [
     cover: "/projects/ankara/cover.webp",
     title: { tr: "Ankara'dan Kareler", en: "Scenes from Ankara" },
     summary: { tr: "Şehrin simge yapıları, metro durakları ve gündelik görüntüleri.", en: "The city's landmarks, metro stations and everyday scenes." },
-    grid: { base: "/projects/ankara/", items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
+    grid: { base: "/projects/ankara/", items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
   },
   {
     id: "dijital-cizim",
@@ -555,7 +555,15 @@ window.PROJECTS = [
     cover: "/projects/dijital-cizim/cover.webp",
     title: { tr: "Dijital Çizimler", en: "Digital Drawings" },
     summary: { tr: "Portre ve nesne çalışmaları.", en: "Portrait and object studies." },
-    grid: { base: "/projects/dijital-cizim/", items: [[638, 797], [2000, 2000], [1250, 1250], [1500, 1500], [2400, 2400], [2400, 2400], [2400, 2400]] }
+    grid: { base: "/projects/dijital-cizim/", items: [[638, 797], [2000, 2000], [1250, 1250], [2000, 2400], [1500, 1500], [2400, 2400], [1200, 1300], [1800, 2400], [1723, 1897], [1440, 2400], [2400, 2400], [2400, 2400]] }
+  },
+  {
+    id: "karakalem",
+    category: "illustrasyon",
+    cover: "/projects/karakalem/cover.webp",
+    title: { tr: "Karakalem Çalışmaları", en: "Pencil Studies" },
+    summary: { tr: "Resim kursunda yaptığım karakalem natürmort, figür ve portre çalışmaları.", en: "Still life, figure and portrait studies in pencil from an art course." },
+    grid: { base: "/projects/karakalem/", items: [[1500, 2000], [2000, 1449], [2000, 1500], [2000, 1500], [1500, 2000], [2000, 1500], [1500, 2000], [1500, 2000], [1500, 2000], [2000, 1500]] }
   },
   {
     id: "infografik",
