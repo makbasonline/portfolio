@@ -672,6 +672,10 @@ a.card:focus-visible .card-media { box-shadow: 0 0 0 2px var(--green); }
 .bk-btn:disabled { opacity: .3; cursor: default; }
 .bk-count { font-size: 0.875rem; color: var(--muted); min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
 .bk-hint { text-align: center; font-size: 0.8125rem; color: var(--muted); margin-top: 8px; }
+.bk-total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: 12px; margin-top: clamp(28px, 4vw, 44px); text-align: center; }
+.bk-total-n { font-family: "Outfit", sans-serif; font-weight: 600; font-size: clamp(4rem, 10vw, 7.5rem); line-height: .9; letter-spacing: -.03em; }
+.bk-total-l { font-family: "Newsreader", serif; font-style: italic; font-size: clamp(1.5rem, 3vw, 2.25rem); color: var(--muted); }
+.bk-total-s { flex-basis: 100%; margin-top: 12px; font-size: 0.9375rem; color: var(--muted); }
 .bk.single .bk-stage { padding: 24px 16px; }
 .bk.single .bk-page::after, .bk.single .bk-edge { display: none; }
 .p-dl { margin-top: 24px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }

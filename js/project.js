@@ -64,7 +64,7 @@
     }
 
     if (p.stories && window.Stories) html += window.Stories.html(p.stories);
-    if (p.book && window.Book) html += window.Book.html();
+    if (p.book && window.Book) html += window.Book.html(p.book);
     if (p.long) {
       /* Uzun sunum görseli (Behance sayfası gibi): dikey parçalar halinde, boşluksuz */
       var lg = p.long, tiles = "";

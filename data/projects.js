@@ -90,7 +90,7 @@ window.PROJECTS = [
       date: "2025"
     },
     /* Sayfaları çevrilebilen kitapçık: seçilmiş 16 sayfa, dile göre TR / EN */
-    book: { base: "/projects/elder-sektor-raporu/", lang: true, ratio: 297 / 210, pages: [1, 4, 5, 7, 9, 10, 16, 24, 36, 45, 53, 63, 66, 74, 81, 89] },
+    book: { base: "/projects/elder-sektor-raporu/", lang: true, ratio: 297 / 210, total: 89, pages: [1, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15, 16, 17, 28, 29, 36, 37, 44, 45, 52, 53, 56, 57, 62, 63, 64, 65, 74, 75, 80, 81, 89] },
     download: { tr: "/files/Elder-Sektor-Raporu-2025-TR.pdf", en: "/files/Elder-Sector-Report-2025-EN.pdf" },
     downloadSize: { tr: "PDF · 15 MB", en: "PDF · 9 MB" }
   },
