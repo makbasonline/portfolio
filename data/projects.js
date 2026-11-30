@@ -104,8 +104,8 @@ window.PROJECTS = [
           { name: "Milton Parsons", bg: "#242221", raw: true },
           { name: "Mateo Quinn", bg: "#CDAB0D", raw: true },
           { name: "Justin Hampton", bg: "#9F9F83", raw: true, cut: true },
-          { name: "Steven Hansen", bg: "#E0C328", cut: true },
-          { name: "Susan Daniels", bg: "#D3CCA7", cut: true }
+          { name: "Steven Hansen", bg: "#E0C328", raw: true, cut: true },
+          { name: "Susan Daniels", bg: "#D3CCA7", raw: true, cut: true }
         ]
       }
     ]
