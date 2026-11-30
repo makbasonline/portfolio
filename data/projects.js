@@ -42,6 +42,25 @@
 */
 window.PROJECTS = [
   {
+    id: "bulusma",
+    category: "etkinlik",
+    year: 2026,
+    cover: "/projects/bulusma/cover.webp",
+    title: { tr: "TÜGİAD Ankara · Ekonomi Buluşması", en: "TÜGİAD Ankara · Economy Meeting" },
+    summary: {
+      tr: "TÜGİAD Ankara'nın 6 Kasım 2026'da JW Marriott Ankara'da düzenlediği Ekonomi Buluşması için sahne ekranından kürsülere, panolardan yaka kartlarına kadar etkinliğin bütün görsel uygulamaları.",
+      en: "The complete visual rollout for TÜGİAD Ankara's Economy Meeting at JW Marriott Ankara on 6 November 2026, from the stage screen and lecterns to the walls and name badges."
+    },
+    specs: {
+      client: { tr: "TÜGİAD Ankara Şubesi", en: "TÜGİAD Ankara Branch" },
+      role: { tr: "Etkinlik tasarımı: LED sahne ekranı, fotoğraf ve basın panoları, kayıt masası, roll-up, kürsü, yaka kartı, davetiye, sosyal medya, sponsorluk dosyası", en: "Event design: LED stage screen, photo and press walls, registration desk, roll-up, lecterns, name badges, invitation, social media, sponsorship deck" },
+      date: { tr: "Kasım 2026", en: "November 2026" }
+    },
+    grid: { base: "/projects/bulusma/mockup/", max: 1, items: [[1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080]], captions: { 1: { tr: "Ana sahne: LED ekran ve kürsü giydirmesi", en: "Main stage: LED screen and lectern wrap" }, 2: { tr: "Fotoğraf ve sponsor panosu", en: "Photo and sponsor wall" }, 3: { tr: "Kayıt masası ve arka pano", en: "Registration desk and backdrop" }, 4: { tr: "Basın panosu ve roll-up", en: "Press wall and roll-up" }, 5: { tr: "Konuşmacıya özel kürsü giydirmeleri", en: "Speaker-specific lectern wraps" }, 6: { tr: "Salon içi yatay ekran", en: "In-room landscape screen" }, 7: { tr: "Yaka kartları: üye, protokol, misafir, görevli", en: "Name badges: member, protocol, guest, staff" }, 8: { tr: "Davetiye ve program akışı", en: "Invitation and programme" }, 9: { tr: "Sosyal medya duyuruları", en: "Social media announcements" } } },
+    books: [{ title: { tr: "Sponsorluk dosyası", en: "Sponsorship deck" }, base: "/projects/bulusma/sponsor/", ratio: 841.89 / 595.276, maxWidth: 1000, pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }],
+    photos: { title: { tr: "Etkinlikten fotoğraflar", en: "Photos from the event" }, base: "/projects/bulusma/foto/", items: [[2400, 1600], [2400, 1600], [2400, 1600], [2400, 1600], [2400, 1600], [2400, 1600], [2400, 1600], [2400, 1600]] }
+  },
+  {
     id: "zirve",
     category: "etkinlik",
     year: 2026,
