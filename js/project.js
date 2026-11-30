@@ -4,14 +4,14 @@
   var S = Site, projects = window.PROJECTS || [];
   S.addText({
     tr: {
-      "p.back": "← Tüm işler", "p.notfound": "Bu proje bulunamadı.", "p.approach": "Yaklaşım",
+      "p.back": "Tüm işler", "p.notfound": "Bu proje bulunamadı.", "p.approach": "Yaklaşım",
       "p.hint": "Sunum burada çalışıyor; dokunarak ya da tıklayarak gezinebilirsiniz.",
       "p.full": "Tam ekran", "p.download": "Raporu indir", "p.page": "Ayrı sayfada aç", "p.prev": "Önceki proje", "p.next": "Sonraki proje",
       "spec.client": "Müşteri", "spec.role": "Rol", "spec.software": "Araçlar", "spec.size": "Format",
       "spec.pages": "Sayfa / katman", "spec.date": "Tarih"
     },
     en: {
-      "p.back": "← All work", "p.notfound": "This project could not be found.", "p.approach": "Approach",
+      "p.back": "All work", "p.notfound": "This project could not be found.", "p.approach": "Approach",
       "p.hint": "The presentation runs right here; tap or click to explore.",
       "p.full": "Full screen", "p.download": "Download report", "p.page": "Open in new page", "p.prev": "Previous project", "p.next": "Next project",
       "spec.client": "Client", "spec.role": "Role", "spec.software": "Tools", "spec.size": "Format",
@@ -52,8 +52,8 @@
     var keepFrame = main.querySelector(".p-embed");
     var html = '<article class="section page-top p-case">' +
       (parent
-        ? '<a class="p-back reveal" href="/isler/' + S.esc(parent.id) + '">← ' + S.esc(S.pick(parent.title)) + "</a>"
-        : '<a class="p-back reveal" href="' + (cat && S.catHref(cat) === "/isler#" + cat.key ? "/isler#" + cat.key : "/isler") + '">' + S.esc(S.t("p.back")) + "</a>") +
+        ? '<a class="p-back reveal" href="/isler/' + S.esc(parent.id) + '">' + S.arrow("l") + S.esc(S.pick(parent.title)) + "</a>"
+        : '<a class="p-back reveal" href="' + (cat && S.catHref(cat) === "/isler#" + cat.key ? "/isler#" + cat.key : "/isler") + '">' + S.arrow("l") + S.esc(S.t("p.back")) + "</a>") +
       '<header class="p-head reveal"><p class="p-cat">' + S.tag(cat, p.year) + "</p>" +
       '<h1 class="page-title">' + S.esc(S.pick(p.title)) + "</h1>" +
       (S.pick(p.summary) ? '<p class="p-sum">' + S.esc(S.pick(p.summary)) + "</p>" : "") + "</header>";
@@ -61,7 +61,7 @@
     if (p.embed) {
       html += '<div class="p-embed-slot"></div>' +
         '<div class="pm-actions reveal"><p class="pm-hint">' + S.esc(S.t("p.hint")) + '</p><div class="pm-btns">' +
-        '<a class="pm-page" href="' + S.esc(S.url(p.embed)) + '" target="_blank" rel="noopener">' + S.esc(S.t("p.page")) + " ↗</a>" +
+        '<a class="pm-page" href="' + S.esc(S.url(p.embed)) + '" target="_blank" rel="noopener">' + S.esc(S.t("p.page")) + S.arrow("ur") + "</a>" +
         '<button class="pm-open" type="button" id="fsBtn">' + S.esc(S.t("p.full")) + "</button></div></div>";
     } else if (p.cover && !kids.length && !p.stories && !p.frames && !p.long && !p.book && !p.books && !p.videos && !p.grid && !p.grids && !p.photos && !p.carousels) {
       html += '<figure class="p-cover reveal"><img src="' + S.esc(S.url(p.cover)) + '" alt=""></figure>';
@@ -108,7 +108,7 @@
         "</div>";
     }
     if (p.download && S.pick(p.download)) {
-      html += '<p class="p-dl reveal"><a class="pm-open" href="' + S.esc(S.url(S.pick(p.download))) + '" download>' + S.esc(S.t("p.download")) + " ↓</a>" +
+      html += '<p class="p-dl reveal"><a class="pm-open" href="' + S.esc(S.url(S.pick(p.download))) + '" download>' + S.esc(S.t("p.download")) + S.arrow("d", "hd-cur") + "</a>" +
         (S.pick(p.downloadSize) ? '<span class="p-dl-size">' + S.esc(S.pick(p.downloadSize)) + "</span>" : "") + "</p>";
     }
     if (p.link) html += '<p class="p-dl reveal"><a class="pm-open" href="' + S.esc(p.link.href) + '">' + S.esc(S.pick(p.link)) + "</a></p>";

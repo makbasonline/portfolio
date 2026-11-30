@@ -51,8 +51,8 @@
       '<div class="lb-bar"><button type="button" class="lb-b lb-out" aria-label="' + S.esc(S.t("gr.out")) + '">−</button>' +
       '<button type="button" class="lb-b lb-in" aria-label="' + S.esc(S.t("gr.in")) + '">+</button>' +
       '<button type="button" class="lb-b lb-x" aria-label="' + S.esc(S.t("gr.close")) + '">✕</button></div>' +
-      '<button type="button" class="lb-nav prev" aria-label="' + S.esc(S.t("gr.prev")) + '">←</button>' +
-      '<button type="button" class="lb-nav next" aria-label="' + S.esc(S.t("gr.next")) + '">→</button>';
+      '<button type="button" class="lb-nav prev" aria-label="' + S.esc(S.t("gr.prev")) + '">' + S.arrow("l") + '</button>' +
+      '<button type="button" class="lb-nav next" aria-label="' + S.esc(S.t("gr.next")) + '">' + S.arrow("r") + '</button>';
     document.body.appendChild(lb);
     img = lb.querySelector(".lb-img"); capEl = lb.querySelector(".lb-cap");
     var stage = lb.querySelector(".lb-stage");

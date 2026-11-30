@@ -77,8 +77,8 @@
     for (var i = 0; i < r.n; i++) cells += '<button class="st-rcard" type="button" data-i="' + i + '"><img src="' + S.esc(S.url(r.base + pad2(i) + "-th.webp")) + '" alt="" loading="lazy"></button>';
     return '<section class="st-group st-rowgrp reveal" id="set-' + gi + '">' +
       (S.pick(g.title) ? '<h2 class="sub-title st-title">' + S.esc(S.pick(g.title)) + "</h2>" : "") +
-      '<div class="st-rowwrap"><button class="st-rnav prev" type="button" aria-label="' + S.esc(S.t("st.prev")) + '">←</button>' +
-      '<div class="st-row">' + cells + '</div><button class="st-rnav next" type="button" aria-label="' + S.esc(S.t("st.next")) + '">→</button></div></section>';
+      '<div class="st-rowwrap"><button class="st-rnav prev" type="button" aria-label="' + S.esc(S.t("st.prev")) + '">' + S.arrow("l") + '</button>' +
+      '<div class="st-row">' + cells + '</div><button class="st-rnav next" type="button" aria-label="' + S.esc(S.t("st.next")) + '">' + S.arrow("r") + '</button></div></section>';
   }
   function rowMount(el, g) {
     var items = []; for (var i = 0; i < g.row.n; i++) items.push([1080, 1920]);

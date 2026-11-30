@@ -20,9 +20,9 @@
       '<div class="bk reveal"' + (b && b.maxWidth ? ' style="--bk-max:' + (+b.maxWidth) + 'px"' : "") + '><div class="bk-stage"><div class="bk-book">' +
       '<span class="bk-bed"></span><span class="bk-edge l"></span><span class="bk-edge r"></span>' +
       '<div class="bk-flip"></div></div></div>' +
-      '<div class="bk-ctrl"><button class="bk-btn prev" type="button" aria-label="' + S.esc(S.t("bk.prev")) + '">←</button>' +
+      '<div class="bk-ctrl"><button class="bk-btn prev" type="button" aria-label="' + S.esc(S.t("bk.prev")) + '">' + S.arrow("l") + '</button>' +
       '<span class="bk-count"></span>' +
-      '<button class="bk-btn next" type="button" aria-label="' + S.esc(S.t("bk.next")) + '">→</button></div>' +
+      '<button class="bk-btn next" type="button" aria-label="' + S.esc(S.t("bk.next")) + '">' + S.arrow("r") + '</button></div>' +
       (b && b.hint === false ? "" : '<p class="bk-hint">' + S.esc(S.t("bk.hint")) + "</p>") +
       (b && b.total ? '<p class="bk-total">' + S.esc(S.t("bk.shown").replace("{t}", b.total).replace("{n}", b.pages.length)) + "</p>" : "") + "</div>";
   }

@@ -21,8 +21,8 @@
       return '<section class="cr reveal" data-k="' + k + '" style="--r:' + ((c.w || 1080) / (c.h || 1350)).toFixed(4) + '">' +
         '<div class="cr-head"><h3>' + S.esc(S.pick(c.title)) + '</h3><span class="cr-count">' + c.n + " " + S.esc(S.t("cr.pages")) + "</span></div>" +
         '<div class="cr-wrap"><div class="cr-strip">' + pages + "</div>" +
-        '<button class="cr-arrow prev" type="button" aria-label="' + S.esc(S.t("cr.prev")) + '">←</button>' +
-        '<button class="cr-arrow next" type="button" aria-label="' + S.esc(S.t("cr.next")) + '">→</button></div></section>';
+        '<button class="cr-arrow prev" type="button" aria-label="' + S.esc(S.t("cr.prev")) + '">' + S.arrow("l") + '</button>' +
+        '<button class="cr-arrow next" type="button" aria-label="' + S.esc(S.t("cr.next")) + '">' + S.arrow("r") + '</button></div></section>';
     }).join("");
   }
 

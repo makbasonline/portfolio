@@ -526,10 +526,10 @@ window.PROJECTS = [
   {
     id: "ankara",
     category: "illustrasyon",
-    cover: "/projects/ankara/cover.webp",
+    cover: "/projects/ankara-kareler/cover.webp",
     title: { tr: "Ankara'dan Kareler", en: "Scenes from Ankara" },
     summary: { tr: "Şehrin simge yapıları, metro durakları ve gündelik görüntüleri.", en: "The city's landmarks, metro stations and everyday scenes." },
-    grid: { base: "/projects/ankara/", items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
+    grid: { base: "/projects/ankara-kareler/", items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
   },  {
     id: "karakalem",
     category: "illustrasyon",
@@ -540,17 +540,17 @@ window.PROJECTS = [
   },  {
     id: "dijital-cizim",
     category: "illustrasyon",
-    cover: "/projects/dijital-cizim/cover.webp",
+    cover: "/projects/dijital-cizimler/cover.webp",
     title: { tr: "Dijital Çizimler", en: "Digital Drawings" },
     summary: { tr: "Portre ve nesne çalışmaları.", en: "Portrait and object studies." },
-    grid: { base: "/projects/dijital-cizim/", items: [[638, 797], [2000, 2000], [1250, 1250], [2000, 2400], [1500, 1500], [2400, 2400], [1200, 1300], [1800, 2400], [1723, 1897], [1440, 2400], [2400, 2400], [2400, 2400]] }
+    grid: { base: "/projects/dijital-cizimler/", items: [[638, 797], [2000, 2000], [1250, 1250], [2000, 2400], [1500, 1500], [2400, 2400], [1200, 1300], [1800, 2400], [1723, 1897], [1440, 2400], [2400, 2400], [2400, 2400]] }
   },  {
     id: "tabela",
     category: "illustrasyon",
-    cover: "/projects/tabela/cover.webp",
+    cover: "/projects/tabelalar/cover.webp",
     title: { tr: "Ankara Tabelaları", en: "Street Signs of Ankara" },
     summary: { tr: "Ankara sokaklarından cadde ve yön tabelaları.", en: "Street and direction signs from the streets of Ankara." },
-    grid: { base: "/projects/tabela/", max: 5, items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
+    grid: { base: "/projects/tabelalar/", max: 5, items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
   },  {
     id: "balkon",
     category: "illustrasyon",
