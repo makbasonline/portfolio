@@ -788,7 +788,6 @@ html.lb-open { overflow: hidden; }
 :root[data-theme="dark"] .cat-ring { display: block; }
 /* Menü: kategori adlarının başında küçük, kalemle konmuş gibi nokta */
 .drop-dot { flex: none; width: 7px; height: 7px; overflow: visible; }
-.drop-dot path, .drop-dot circle { fill: #C67A60; stroke: #C67A60; stroke-width: .35; stroke-linejoin: round; }
-.drop-dot .h { fill: none; stroke: var(--bg); stroke-width: .45; stroke-linecap: round; opacity: .55; }
-.drop-dot { width: 7px; height: 7px; }
+.drop-dot path { fill: none; stroke: #C67A60; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.drop-dot { width: 8px; height: 8px; }
 .drop-link:hover .drop-dot { transform: scale(1.25); transition: transform .2s; }
