@@ -44,8 +44,15 @@
     });
   }
 
+  /* Dokunmatik ekranda otomatik yerleştirme yok: kayan sayfada dokunuş yanlış kutuya gidebiliyor */
+  var touchDevice = window.matchMedia && matchMedia("(hover: none), (pointer: coarse)").matches;
+  /* Sayfa kendiliğinden kayarken tıklamaları yut, yanlış kutu açılmasın */
+  document.addEventListener("click", function (e) {
+    if (snapping && e.target.closest && e.target.closest("a")) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   function settle() {
     timer = null;
+    if (touchDevice) return;
     if (touching) return;
     if (snapping) { snapping = false; return; }
     var y = window.scrollY, t = target();

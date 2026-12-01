@@ -604,8 +604,9 @@ window.PROJECTS = [
   {
     id: "videolar",
     category: "bagimsiz",
+    inline: true,
     cover: "/projects/sunu/v2.jpg",
-    title: { tr: "Reels Videoları", en: "Reels Videos" },
+    title: { tr: "Reels", en: "Reels" },
     summary: { tr: "Kendi markam Sunu için iki Reels ve Ankara çizimlerimden hazırladığım Ankara Vektör Reels'ı.", en: "Two Reels for my own brand Sunu, and the Ankara Vektör Reels made from my Ankara drawings." },
     specs: {
       size: { tr: "1080 × 1920, dikey video", en: "1080 × 1920, vertical video" }

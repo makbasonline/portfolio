@@ -6,6 +6,8 @@
     en: { "work.heading": "Selected <em>work</em>", "work.lead": "Browse by category. No ranking; start wherever you like.", "work.all": "All", "work.live": "Live", "work.pdf": "Download PDF portfolio" }
   });
 
+  /* Geri dönüşte tarayıcının eski kaydırma konumunu yeni içeriğe uygulamasını engelle */
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
   var keys = S.liveCats().map(function (c) { return c.key; });
   function fromHash() { var h = (location.hash || "").slice(1); h = S.OLD_CATS[h] || h; return keys.indexOf(h) < 0 ? "all" : h; }
   var active = fromHash();
@@ -36,6 +38,13 @@
       '<div class="card-body"><div>' + S.tag(cat) + '<h3>' + S.esc(S.pick(p.title)) + "</h3><p>" + S.esc(S.pick(p.summary) || cat[S.lang()]) + "</p></div>" +
       (p.year ? '<span class="year">' + S.esc(p.year) + "</span>" : "") + "</div></a>";
   }
+  /* Kategori listesinde doğrudan oynayan dikey videolar (ör. Bağımsız İşler > Reels) */
+  function inlineFor(p) {
+    return '<section class="inline-set reveal"><h3 class="inline-title">' + S.esc(S.pick(p.title)) + "</h3>" +
+      '<div class="inline-videos">' + (p.videos || []).map(function (v) {
+        return '<video src="' + S.esc(S.url(v.src)) + '" poster="' + S.esc(S.url(v.poster || "")) + '" controls playsinline preload="none"></video>';
+      }).join("") + "</div></section>";
+  }
   function placeholderFor(cat) {
     return '<article class="card is-placeholder reveal">' +
       '<div class="cat-frame"><div class="card-media">' + (cat.cover ? '<img src="' + S.esc(S.url(cat.cover)) + '" alt="" loading="lazy">' : S.artFor(cat)) + "</div>" + S.CAT_RING + "</div>" +
@@ -48,7 +57,7 @@
     if (active === "all") html = S.liveCats().map(S.catCard).join("");
     else {
       var cat = S.category(active);
-      var cards = projects.filter(function (p) { return p.category === cat.key && !p.parent; }).map(function (p) { return cardFor(p, cat); }).join("");
+      var cards = projects.filter(function (p) { return p.category === cat.key && !p.parent; }).map(function (p) { return p.inline ? inlineFor(p) : cardFor(p, cat); }).join("");
       if (!cards) cards = placeholderFor(cat);
       html = cat.cols === 2 ? '<div class="sub-grid two">' + cards + "</div>" : cards;
     }
@@ -56,10 +65,14 @@
     S.observe(grid.querySelectorAll(".reveal"));
   }
 
+  var allY = 0;
   window.addEventListener("hashchange", function () {
+    var was = active;
+    if (was === "all") allY = window.scrollY;
     active = fromHash();
     renderTabs(); renderGrid();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    /* Anında başa: kayarken yapılan dokunuş yanlış kutuyu açmasın */
+    window.scrollTo(0, active === "all" && was !== "all" ? allY : 0);
   });
 
   /* PDF portfolyo hazır olunca yolunu buraya yazın, ör. "/files/mehmet-akbas-portfolyo.pdf" */
