@@ -11,17 +11,18 @@
     '<svg xmlns="' + NS + '" width="40" height="100" preserveAspectRatio="none">' +
       '<g filter="url(#rough)">' +
         '<path class="cord-line" d=""/>' +
-        '<path class="cord-beads" d=""/>' +
         '<g class="cord-pull">' +
-                    '<path class="cord-handle" d="M0 -2 C-4.5 2 -5.5 9 -4.5 14 C-3.5 18.5 3.5 18.5 4.5 14 C5.5 9 4.5 2 0 -2 Z"/>' +
-          '<path class="cord-handle-mark" d="M-1.5 6 L-1.8 13"/>' +
+          /* stor perde çekme kolu: ipin ucunda yatay, elle çizilmiş küçük çubuk */
+          '<path class="cord-knot" d="M-1.2 -1.5 C-1.6 0.2 1.4 0.4 1.1 -1.4"/>' +
+          '<path class="cord-handle" d="M-9.2 1.2 C-6 0.6 5.8 0.9 9.1 1.5 C10.3 1.9 10.1 5.6 8.8 6 C5.5 6.5 -5.8 6.2 -9 5.8 C-10.4 5.4 -10.2 1.6 -9.2 1.2 Z"/>' +
+          '<path class="cord-handle-mark" d="M-5.5 3.6 C-2 3.3 2.5 3.5 5.6 3.7"/>' +
         "</g>" +
       "</g>" +
     "</svg>";
   document.body.appendChild(wrap);
 
   var svg = wrap.firstChild;
-  var line = svg.querySelector(".cord-line"), beads = svg.querySelector(".cord-beads");
+  var line = svg.querySelector(".cord-line");
   var pull = svg.querySelector(".cord-pull");
   var X = 20, H = 0, last = -1, timer = 0, dragging = false, dragOff = 0;
   var jit = []; for (var i = 0; i < 40; i++) jit.push((Math.random() - 0.5) * 1.1);
@@ -43,8 +44,7 @@
     var d = "M" + X + " -4", steps = 8;
     for (var k = 1; k <= steps; k++) d += " L" + (X + (k < steps ? jit[k] : 0)).toFixed(2) + " " + (y * k / steps).toFixed(1);
     line.setAttribute("d", d);
-    beads.setAttribute("d", "M" + X + " " + (y % 9) + " L" + X + " " + (y - 3).toFixed(1));
-    pull.setAttribute("transform", "translate(" + X + " " + y.toFixed(1) + ")");
+    pull.setAttribute("transform", "translate(" + X + " " + y.toFixed(1) + ") scale(1.45)");
   }
   function resize() {
     H = innerHeight;
