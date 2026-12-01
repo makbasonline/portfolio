@@ -828,11 +828,11 @@ a:hover .hd-l { translate: -3px 0; transition: translate .25s; }
 
 /* Portre v5: sakal çizime yakın, koyu temada disk arka plana yakın */
 :root[data-theme="dark"] .me { --me-disc: #78736B; }
-:root[data-theme="dark"] .me-ten { filter: brightness(.78); }
+
 /* Üstte logo: küçük portre */
 .logo { display: inline-flex; align-items: center; gap: .55em; }
 .logo-me { width: 36px; height: 36px; flex: none; border-radius: 50%; background: url(/img/logo-96.png) center / contain no-repeat; }
-:root[data-theme="dark"] .logo-me { background-image: url(/img/logo-96-koyu3.png); }
+:root[data-theme="dark"] .logo-me { background-image: url(/img/logo-96-koyu4.png); }
 @media (max-width: 430px) { .site-header { gap: 10px; } .logo { gap: .4em; } .logo-me { width: 28px; height: 28px; } .controls { gap: 2px; } .lang-btn { padding: 8px 4px; } }
 /* Çizim ipucu: başlığın altında kendi yerinde, üst üste binmez */
 .hero .sketch-hint { position: relative !important; bottom: auto !important; left: auto; right: auto; margin-top: 1.25rem; }
