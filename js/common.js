@@ -243,7 +243,7 @@
   if (header) {
     header.className = "site-header";
     header.innerHTML =
-      '<a class="logo" href="/">Mehmet <em>Akbaş</em></a>' +
+      '<a class="logo" href="/"><span class="logo-me" aria-hidden="true"></span>Mehmet <em>Akbaş</em></a>' +
       '<nav class="nav" id="nav">' +
         '<div class="nav-item has-drop">' +
           '<a href="/isler"' + (page === "work" || page === "project" ? ' aria-current="page"' : "") + ' data-i18n="nav.work">' + t("nav.work") + "</a>" +
