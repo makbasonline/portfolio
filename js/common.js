@@ -341,3 +341,25 @@
     reduced: !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
   };
 })();
+
+/* Telefonda "boşluğa dokununca açılma"yı engelle.
+   Tarayıcılar parmak dokunuşunu yakındaki bağlantıya/görsele kaydırır; büyük kartlar ve
+   görseller için bu, boş kenara dokununca iş açılması demek. Dokunulan gerçek nokta
+   tıklanan öğenin dışındaysa tıklamayı yok say. Küçük düğmeler (ok, tema, ses) bundan
+   muaf: onlarda parmak payı yardımcı olur. */
+(function () {
+  var last = null;
+  function keep(e) { var t = (e.changedTouches || e.touches || [])[0]; if (t) last = { x: t.clientX, y: t.clientY, t: Date.now() }; }
+  window.addEventListener("touchstart", keep, { passive: true, capture: true });
+  window.addEventListener("touchend", keep, { passive: true, capture: true });
+  window.addEventListener("click", function (e) {
+    if (!last || Date.now() - last.t > 800 || !e.isTrusted) return;
+    var p = last; last = null;
+    var el = e.target && e.target.closest && e.target.closest("a, button, [role=button], label, summary");
+    if (!el) return;
+    var r = el.getBoundingClientRect(), pad = 6;
+    if (r.width < 64 || r.height < 64) return;
+    if (p.x >= r.left - pad && p.x <= r.right + pad && p.y >= r.top - pad && p.y <= r.bottom + pad) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+  }, true);
+})();

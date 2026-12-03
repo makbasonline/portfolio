@@ -309,7 +309,7 @@ html[lang="en"] .lang-btn [data-lang="en"] { color: var(--fg); font-weight: 500;
 .contact-list { list-style: none; margin-top: clamp(40px, 6vw, 72px); border-top: 3px solid var(--line); border-image: var(--wavy) 4 0 4 0 round; max-width: 820px; }
 .contact-list li { display: grid; grid-template-columns: 10rem 1fr; gap: 24px; padding: 20px 0; border-bottom: 3px solid var(--line); border-image: var(--wavy) 4 0 4 0 round; font-size: 1.0625rem; }
 .contact-list li > span { font-size: 0.875rem; color: var(--muted); align-self: center; }
-.contact-list a { word-break: break-word; transition: opacity .2s; }
+.contact-list a { justify-self: start; word-break: break-word; transition: opacity .2s; }
 .contact-list a:hover { opacity: .6; }
 @media (max-width: 580px) { .contact-list li { grid-template-columns: 1fr; gap: 4px; } }
 
@@ -379,7 +379,8 @@ a.card:focus-visible .card-media { box-shadow: 0 0 0 2px var(--green); }
 .pg-item img { width: 100%; height: auto; display: block; border-radius: 4px; background: var(--surface); }
 .pg-item figcaption { font-size: 0.875rem; color: var(--muted); margin-top: 10px; }
 .p-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: clamp(72px, 10vw, 140px); border-top: 3px solid var(--line); border-image: var(--wavy) 4 0 4 0 round; padding-top: 28px; }
-.p-nav a { display: flex; flex-direction: column; gap: 6px; }
+.p-nav a { display: flex; flex-direction: column; gap: 6px; justify-self: start; max-width: 100%; }
+.p-nav a.next { justify-self: end; }
 .p-nav a.next { text-align: right; align-items: flex-end; }
 .p-nav span { font-size: 0.8125rem; color: var(--muted); }
 .p-nav b { font-family: var(--f-head); font-weight: 500; font-size: clamp(1.0625rem, 2vw, 1.5rem); letter-spacing: -0.02em; transition: color .2s; }
