@@ -583,7 +583,7 @@ window.PROJECTS = [
     category: "bagimsiz",
     year: 2026,
     cover: "/projects/gazze/cover.webp",
-    title: { tr: "Üç Yıl · Gazze'de Çocuklar", en: "Three Years · Children in Gaza" },
+    title: { tr: "Üç Yılda Gazze'de Çocuklar", en: "Children in Gaza Over Three Years" },
     summary: {
       tr: "7 Ekim 2023'ten bu yana Gazze'deki çocukların durumunu BM, UNICEF ve Gazze Sağlık Bakanlığı verileriyle anlatan interaktif veri hikâyesi.",
       en: "An interactive data story on children in Gaza since 7 October 2023, built on UN, UNICEF and Gaza Ministry of Health data."
