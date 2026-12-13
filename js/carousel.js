@@ -6,13 +6,13 @@
 (function () {
   var S = window.Site;
   S.addText({
-    tr: { "cr.prev": "Önceki sayfa", "cr.next": "Sonraki sayfa", "cr.pages": "sayfa", "cr.hint": "Yana kaydırın ya da oklara tıklayın; büyütmek için sayfaya tıklayın." },
-    en: { "cr.prev": "Previous page", "cr.next": "Next page", "cr.pages": "pages", "cr.hint": "Swipe sideways or use the arrows; click a page to enlarge it." }
+    tr: { "cr.prev": "Önceki sayfa", "cr.next": "Sonraki sayfa", "cr.pages": "sayfa", "cr.hint": "Yana kaydırın ya da oklara tıklayın; büyütmek için sayfaya tıklayın.", "cr.hintM": "Yana kaydırın; büyütmek için sayfaya dokunun." },
+    en: { "cr.prev": "Previous page", "cr.next": "Next page", "cr.pages": "pages", "cr.hint": "Swipe sideways or use the arrows; click a page to enlarge it.", "cr.hintM": "Swipe sideways; tap a page to enlarge it." }
   });
   function pad(i) { return (i < 9 ? "0" : "") + (i + 1); }
 
   function html(list) {
-    return '<p class="gr-hint reveal">' + S.esc(S.t("cr.hint")) + "</p>" + list.map(function (c, k) {
+    return '<p class="gr-hint reveal">' + S.esc(S.t(window.matchMedia && matchMedia("(max-width: 700px)").matches ? "cr.hintM" : "cr.hint")) + "</p>" + list.map(function (c, k) {
       var pages = "";
       for (var i = 0; i < c.n; i++) {
         pages += '<button class="cr-page" type="button" data-i="' + i + '"><img ' + (k === 0 && i < 2 ? "src" : "data-src") + '="' + S.esc(c.base + pad(i) + ".webp") + '" alt="" ' +
