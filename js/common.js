@@ -137,12 +137,12 @@
   var TEXT = {
     tr: {
       "nav.work": "Seçili İşler", "nav.about": "Hakkımda", "nav.contact": "İletişim", "nav.home": "Ana sayfa", "nav.allWork": "Tüm işler", "cat.one": "iş", "cat.many": "iş", "cat.soon": "Yakında", "cat.subs": "alt kategori", "cat.sub": "alt kategori",
-      "title": "Görsel İletişim Tasarımcısı & Direktörü",
+      "title": "Görsel İletişim Tasarımcısı",
       "footer.top": "Başa dön", "footer.lang": "English"
     },
     en: {
       "nav.work": "Selected Work", "nav.about": "About", "nav.contact": "Contact", "nav.home": "Home", "nav.allWork": "All work", "cat.one": "piece", "cat.many": "pieces", "cat.soon": "Coming soon", "cat.subs": "sub-categories", "cat.sub": "sub-category",
-      "title": "Visual Communication Designer & Director",
+      "title": "Visual Communication Designer",
       "footer.top": "Back to top", "footer.lang": "Türkçe"
     }
   };
