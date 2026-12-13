@@ -15,8 +15,8 @@
     return '<p class="gr-hint reveal">' + S.esc(S.t("cr.hint")) + "</p>" + list.map(function (c, k) {
       var pages = "";
       for (var i = 0; i < c.n; i++) {
-        pages += '<button class="cr-page" type="button" data-i="' + i + '"><img src="' + S.esc(c.base + pad(i) + ".webp") + '" alt="" ' +
-          (i > 2 ? 'loading="lazy" ' : "") + 'decoding="async" draggable="false" width="' + (c.w || 1080) + '" height="' + (c.h || 1350) + '"></button>';
+        pages += '<button class="cr-page" type="button" data-i="' + i + '"><img ' + (k === 0 && i < 2 ? "src" : "data-src") + '="' + S.esc(c.base + pad(i) + ".webp") + '" alt="" ' +
+          'decoding="async" draggable="false" width="' + (c.w || 1080) + '" height="' + (c.h || 1350) + '"></button>';
       }
       return '<section class="cr reveal" data-k="' + k + '" style="--r:' + ((c.w || 1080) / (c.h || 1350)).toFixed(4) + '">' +
         '<div class="cr-head"><h3>' + S.esc(S.pick(c.title)) + '</h3><span class="cr-count">' + c.n + " " + S.esc(S.t("cr.pages")) + "</span></div>" +
@@ -39,7 +39,25 @@
       function go(d) { S.sound.tick(); strip.scrollBy({ left: d * pageW(), behavior: S.reduced ? "auto" : "smooth" }); }
       prev.addEventListener("click", function () { go(-1); });
       next.addEventListener("click", function () { go(1); });
-      strip.addEventListener("scroll", function () { requestAnimationFrame(state); }, { passive: true });
+      /* sayfalar sırası gelince yüklenir: karusel ekrana yaklaşınca ilk sayfalar,
+         kaydırdıkça görünen sayfalar ve sonraki 2 sayfa */
+      var imgs = strip.querySelectorAll("img"), near = false;
+      function warm() {
+        if (!near) return;
+        var w = pageW() || 300, from = Math.floor(strip.scrollLeft / w), to = Math.ceil((strip.scrollLeft + strip.clientWidth) / w) + 2;
+        for (var i = Math.max(0, from); i < Math.min(imgs.length, to); i++) {
+          var src = imgs[i].getAttribute("data-src");
+          if (src) { imgs[i].src = src; imgs[i].removeAttribute("data-src"); }
+        }
+      }
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting) { near = true; warm(); io.disconnect(); }
+        }, { rootMargin: "600px 0px" });
+        io.observe(sec);
+      } else { near = true; warm(); }
+      strip.addEventListener("scroll", function () { requestAnimationFrame(function () { state(); warm(); }); }, { passive: true });
+      strip.addEventListener("pointerenter", function () { near = true; warm(); });
       window.addEventListener("resize", state);
       /* farenin sürüklemesiyle kaydırma (dokunmatikte tarayıcı zaten kaydırır) */
       var drag = null;
