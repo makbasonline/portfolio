@@ -1,0 +1,81 @@
+/* =========================================================
+   ANA SAYFA · Versiyon 3
+   Sahneler: açılış · etkinlik ve fuar · bütün işler halkası ·
+   büyük kelimeler · iletişim. Zemin rengi bölüme göre yumuşakça değişir.
+   ========================================================= */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+#hbg { position: fixed; inset: 0; z-index: -1; background: var(--bg); }
+[data-page="home"] main { overflow-x: clip; }
+[data-tone="dark"] { --fg: #FAF9F6; --muted: #B4B0A8; --line: rgba(250, 249, 246, .18); color: var(--fg); }
+:root[data-theme="dark"] [data-tone="tint"] { --fg: #FAF9F6; --muted: #B4B0A8; color: var(--fg); }
+/* koyu bölümlerde üst menü ve perde ipi açık renge döner */
+body.hd .site-header { --bg: #2C2C2C; --fg: #FAF9F6; --muted: #B4B0A8; --line: #424140; --surface: #353534; --header-bg: rgba(44, 44, 44, .82); color: var(--fg); }
+body.hd .cord { --fg: #FAF9F6; }
+:root[data-theme="dark"] body.hd .site-header { --bg: #1E1E1D; --header-bg: rgba(30, 30, 29, .82); }
+
+.h3-btn { display: inline-flex; align-items: center; gap: 10px; font: 500 .92rem var(--f-head); padding: 11px 18px; border-radius: 999px; border: 1px solid currentColor; color: var(--fg); transition: background .3s, color .3s; white-space: nowrap; }
+.h3-btn b { font-weight: 400; transition: transform .3s; }
+.h3-btn:hover { background: var(--fg); color: var(--bg); }
+[data-tone="dark"] .h3-btn:hover { color: #2C2C2C; }
+.h3-btn:hover b { transform: translateX(4px); }
+
+/* ---------- Açılış ---------- */
+.hero.h3 { align-items: stretch; text-align: left; justify-content: center; padding: 110px clamp(20px, 6vw, 96px) 12vh; }
+.h3-top { display: flex; align-items: center; gap: clamp(18px, 3.5vw, 56px); }
+.hero.h3 h1 { font-size: clamp(3.4rem, 12vw, 11rem); line-height: .92; letter-spacing: -.045em; }
+.hero.h3 h1 .h-serif { padding-right: .06em; }
+.hero .h3-me { width: clamp(96px, 13vw, 210px); margin: 0; flex: none; }
+.h3-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; margin-top: clamp(22px, 4vh, 44px); flex-wrap: wrap; }
+.hero.h3 .hero-title { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.7rem); }
+.h3-ab { max-width: 31ch; font: 400 clamp(1.05rem, 1.4vw, 1.25rem)/1.45 var(--f-serif); }
+.hero.h3 .sketch-hint { text-align: left; margin-top: clamp(26px, 5vh, 48px); }
+@media (max-width: 600px) { .hero .h3-me { width: 92px; } .hero.h3 { padding-bottom: 16vh; } }
+
+/* ---------- Etkinlik ve fuar ---------- */
+.h3-ev { padding: clamp(100px, 15vh, 160px) var(--gutter) clamp(60px, 10vh, 120px); }
+.h3-head { max-width: 1300px; margin: 0 auto clamp(36px, 6vh, 64px); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.h3-head h2, .h3-ctr h2 { font: 500 clamp(2.4rem, 6vw, 5rem)/1 var(--f-head); letter-spacing: -.04em; }
+.h3-head h2 i, .h3-ctr h2 i { color: var(--terra); font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+.h3-head p { max-width: 36ch; color: var(--muted); margin-top: 14px; }
+.h3-cols { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); align-items: start; }
+.h3-col { display: flex; flex-direction: column; gap: clamp(16px, 2vw, 30px); will-change: transform; }
+.h3-col:nth-child(2) { margin-top: 12vh; }
+.h3-it { display: block; }
+.h3-it img { display: block; width: 100%; height: auto; border-radius: 6px; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.h3-it:hover img { transform: scale(1.02); }
+.h3-it span { display: block; font-size: .85rem; color: var(--muted); margin-top: 9px; transition: color .3s; }
+.h3-it:hover span { color: var(--fg); }
+@media (max-width: 760px) { .h3-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .h3-col:nth-child(3) { display: none; } .h3-col:nth-child(2) { margin-top: 8vh; } .h3-it span { font-size: .78rem; } }
+
+/* ---------- Bütün işler halkası ---------- */
+.h3-orb { height: 100vh; height: 100svh; overflow: hidden; }
+.h3-ctr { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 2; width: min(90vw, 700px); }
+.h3-ctr h2 { font-size: clamp(2.8rem, 8vw, 7rem); line-height: .95; }
+.h3-ctr p { color: var(--muted); margin: 16px auto 22px; max-width: 30ch; }
+.h3-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; will-change: transform; }
+.h3-cc { position: absolute; left: 0; top: 0; width: var(--cw); will-change: transform; }
+.h3-cc img { display: block; width: 100%; height: auto; border-radius: 8px; outline: 1px solid rgba(250, 249, 246, .22); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .5); transition: outline-color .3s; }
+.h3-cc:hover img { outline-color: var(--terra); }
+.h3-cc span { display: block; font: 450 .82rem var(--f-head); margin-top: 8px; text-align: center; }
+@media (max-width: 760px) { .h3-ctr { width: 56vw; } .h3-ctr h2 { font-size: 2.6rem; } .h3-ctr p { display: none; } .h3-cc span { font-size: .72rem; } }
+
+/* ---------- Büyük kelimeler ---------- */
+.h3-wd { height: 100vh; height: 100svh; overflow: hidden; }
+.h3-wd h2 { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); font: 500 clamp(5rem, 24vw, 24rem)/1 var(--f-head); letter-spacing: -.055em; white-space: nowrap; z-index: 2; pointer-events: none; color: var(--fg); }
+.h3-wd h2 i { color: var(--terra); font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -.04em; }
+.h3-fl { position: absolute; top: 0; will-change: transform; display: block; }
+.h3-fl img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 24px 50px -28px rgba(44, 44, 44, .45); }
+.h3-fl.b { z-index: 1; } .h3-fl.f { z-index: 3; }
+.h3-cap { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(18px, 4vh, 40px); z-index: 4; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.h3-cap .k { font-size: .8rem; color: var(--muted); }
+.h3-cap h3 { font: 400 clamp(1.15rem, 2vw, 1.6rem) var(--f-serif); }
+
+/* ---------- İletişim ---------- */
+.h3-end { padding: clamp(100px, 16vh, 170px) var(--gutter) 0; overflow: hidden; }
+.h3-end-in { max-width: var(--max); margin: 0 auto; }
+.h3-k { color: var(--muted); font-size: .9rem; }
+.h3-ml { display: inline-block; font: 400 clamp(2.2rem, 6vw, 5rem)/1.05 var(--f-serif); margin-top: 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; transition: border-color .3s, color .3s; }
+.h3-ml:hover { border-color: var(--terra); color: var(--terra); }
+.h3-big { font: italic 400 clamp(6rem, 31vw, 30rem)/.9 var(--f-serif); padding-bottom: .14em; color: var(--terra); letter-spacing: -.04em; margin: clamp(40px, 8vh, 100px) 0 0 -.04em; white-space: nowrap; pointer-events: none; }
+.h3-end .site-footer { margin-top: clamp(56px, 9vh, 96px); padding-left: 0; padding-right: 0; }

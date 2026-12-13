@@ -24,8 +24,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css?v=1213">
+  <link rel="stylesheet" href="/home.css?v=1213c">
 </head>
 <body data-page="home">
+  <div id="hbg" aria-hidden="true"></div>
   <header id="site-header"></header>
   <script src="/data/projects.js?v=1201f"></script>
   <script src="/js/common.js?v=1213"></script>
@@ -40,27 +42,49 @@
     })();
   </script>
   <main>
-    <section class="hero" id="hero">
+    <section class="hero h3" id="hero" data-tone="light">
       <canvas class="sketch" id="sketch" aria-hidden="true"></canvas>
-      <div class="me me-hero reveal" role="img" aria-label="Mehmet Akbaş"><svg class="me-disc" viewBox="0 0 100 100" aria-hidden="true"><path d="M97.40 50.00 L97.28 53.31 L96.93 56.60 L96.35 59.85 L95.56 63.06 L94.55 66.22 L93.33 69.29 L91.89 72.27 L90.25 75.15 L88.42 77.91 L86.40 80.54 L84.20 83.02 L81.83 85.35 L79.30 87.50 L76.62 89.47 L73.82 91.25 L70.89 92.84 L67.86 94.21 L64.74 95.37 L61.55 96.31 L58.29 97.03 L54.99 97.52 L51.67 97.78 L48.33 97.80 L45.00 97.60 L41.68 97.16 L38.41 96.49 L35.19 95.59 L32.03 94.47 L28.97 93.12 L26.00 91.57 L23.15 89.80 L20.44 87.84 L17.87 85.69 L15.46 83.36 L13.23 80.86 L11.18 78.21 L9.33 75.41 L7.69 72.50 L6.26 69.48 L5.05 66.36 L4.07 63.17 L3.32 59.92 L2.81 56.63 L2.52 53.32 L2.47 50.00 L2.65 46.69 L3.05 43.40 L3.68 40.15 L4.52 36.96 L5.58 33.83 L6.84 30.78 L8.30 27.83 L9.95 24.98 L11.79 22.24 L13.80 19.63 L15.99 17.15 L18.33 14.83 L20.83 12.66 L23.47 10.67 L26.24 8.85 L29.14 7.23 L32.14 5.81 L35.25 4.59 L38.43 3.60 L41.68 2.83 L44.99 2.30 L48.32 2.01 L51.68 1.95 L55.03 2.15 L58.36 2.58 L61.65 3.26 L64.89 4.18 L68.04 5.34 L71.11 6.72 L74.06 8.32 L76.89 10.14 L79.58 12.15 L82.11 14.34 L84.48 16.71 L86.67 19.23 L88.67 21.90 L90.49 24.70 L92.10 27.62 L93.51 30.63 L94.70 33.73 L95.68 36.90 L96.44 40.13 L96.99 43.40 L97.31 46.69 L97.40 50.00 Z"/></svg><div class="me-clip"><img class="me-ten" src="/img/portre-ten.png" alt=""><span class="me-ink"></span><img class="me-beard" src="/img/portre-sakal2.png" alt=""></div><svg class="me-ring" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M32.43 5.91 L34.70 4.99 L37.03 4.19 L39.39 3.51 L41.79 2.96 L44.22 2.53 L46.67 2.24 L49.14 2.07 L51.62 2.04 L54.09 2.15 L56.56 2.39 L59.01 2.76 L61.44 3.27 L63.84 3.91 L66.20 4.68 L68.51 5.58 L70.78 6.61 L72.98 7.75 L75.11 9.02 L77.18 10.39 L79.16 11.88 L81.06 13.46 L82.88 15.15 L84.60 16.92 L86.22 18.78 L87.74 20.73 L89.16 22.74 L90.47 24.82 L91.67 26.97 L92.76 29.17 L93.73 31.42 L94.59 33.72 L95.34 36.05 L95.96 38.42 L96.47 40.81 L96.86 43.22 L97.13 45.65 L97.27 48.09 L97.30 50.53 L97.20 52.97 L96.98 55.40 L96.65 57.82 L96.19 60.21 L95.61 62.58 L94.91 64.93 L94.10 67.23 L93.17 69.49 L92.13 71.70 L90.97 73.86 L89.70 75.95 L88.33 77.98 L86.86 79.93 L85.28 81.81 L83.61 83.61 L81.85 85.32 L80.01 86.93 L78.08 88.45 L76.07 89.87 L73.99 91.19 L71.84 92.39 L69.64 93.48 L67.38 94.46 L65.07 95.32 L62.72 96.06 L60.33 96.68 L57.91 97.18 L55.47 97.55 L53.01 97.80 L50.54 97.92 L48.07 97.91 L45.60 97.77 L43.13 97.51 L40.69 97.12 L38.26 96.60 L35.87 95.96 L33.51 95.19 L31.19 94.31 L28.92 93.30 L26.70 92.17 L24.55 90.93 L22.46 89.57 L20.45 88.11 L18.52 86.54 L16.67 84.87 L14.92 83.10 L13.27 81.24 L11.71 79.30 L10.27 77.27 L8.93 75.18 L7.71 73.01 L6.61 70.79 L5.63 68.51 L4.77 66.18 L4.04 63.81 L3.43 61.41 L2.95 58.98 L2.60 56.54 L2.38 54.08 L2.29 51.61 L2.32 49.15 L2.48 46.70 L2.76 44.26 L3.16 41.83 L3.69 39.44 L4.33 37.07 L5.09 34.74 L5.95 32.46 L6.93 30.21 L8.02 28.02 L9.21 25.89 L10.51 23.81 L11.90 21.80 L13.39 19.86 L14.97 17.99 L16.64 16.20 L18.40 14.49 L20.24 12.87 L22.16 11.34 L24.16 9.90 L26.23 8.56 L28.37 7.33" stroke-width=".42" opacity=".9"/></g></svg></div>
-      <h1 class="reveal"><span class="h-sans">Mehmet</span> <span class="h-serif" id="heroAkbas">Akbaş</span></h1>
-      <p class="hero-title reveal" data-i18n="title">Görsel İletişim Tasarımcısı</p>
+      <div class="h3-top">
+        <h1><span class="h-sans">Mehmet</span><br><span class="h-serif" id="heroAkbas">Akbaş</span></h1>
+        <div class="me me-hero h3-me" role="img" aria-label="Mehmet Akbaş"><svg class="me-disc" viewBox="0 0 100 100" aria-hidden="true"><path d="M97.40 50.00 L97.28 53.31 L96.93 56.60 L96.35 59.85 L95.56 63.06 L94.55 66.22 L93.33 69.29 L91.89 72.27 L90.25 75.15 L88.42 77.91 L86.40 80.54 L84.20 83.02 L81.83 85.35 L79.30 87.50 L76.62 89.47 L73.82 91.25 L70.89 92.84 L67.86 94.21 L64.74 95.37 L61.55 96.31 L58.29 97.03 L54.99 97.52 L51.67 97.78 L48.33 97.80 L45.00 97.60 L41.68 97.16 L38.41 96.49 L35.19 95.59 L32.03 94.47 L28.97 93.12 L26.00 91.57 L23.15 89.80 L20.44 87.84 L17.87 85.69 L15.46 83.36 L13.23 80.86 L11.18 78.21 L9.33 75.41 L7.69 72.50 L6.26 69.48 L5.05 66.36 L4.07 63.17 L3.32 59.92 L2.81 56.63 L2.52 53.32 L2.47 50.00 L2.65 46.69 L3.05 43.40 L3.68 40.15 L4.52 36.96 L5.58 33.83 L6.84 30.78 L8.30 27.83 L9.95 24.98 L11.79 22.24 L13.80 19.63 L15.99 17.15 L18.33 14.83 L20.83 12.66 L23.47 10.67 L26.24 8.85 L29.14 7.23 L32.14 5.81 L35.25 4.59 L38.43 3.60 L41.68 2.83 L44.99 2.30 L48.32 2.01 L51.68 1.95 L55.03 2.15 L58.36 2.58 L61.65 3.26 L64.89 4.18 L68.04 5.34 L71.11 6.72 L74.06 8.32 L76.89 10.14 L79.58 12.15 L82.11 14.34 L84.48 16.71 L86.67 19.23 L88.67 21.90 L90.49 24.70 L92.10 27.62 L93.51 30.63 L94.70 33.73 L95.68 36.90 L96.44 40.13 L96.99 43.40 L97.31 46.69 L97.40 50.00 Z"/></svg><div class="me-clip"><img class="me-ten" src="/img/portre-ten.png" alt=""><span class="me-ink"></span><img class="me-beard" src="/img/portre-sakal2.png" alt=""></div><svg class="me-ring" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M32.43 5.91 L34.70 4.99 L37.03 4.19 L39.39 3.51 L41.79 2.96 L44.22 2.53 L46.67 2.24 L49.14 2.07 L51.62 2.04 L54.09 2.15 L56.56 2.39 L59.01 2.76 L61.44 3.27 L63.84 3.91 L66.20 4.68 L68.51 5.58 L70.78 6.61 L72.98 7.75 L75.11 9.02 L77.18 10.39 L79.16 11.88 L81.06 13.46 L82.88 15.15 L84.60 16.92 L86.22 18.78 L87.74 20.73 L89.16 22.74 L90.47 24.82 L91.67 26.97 L92.76 29.17 L93.73 31.42 L94.59 33.72 L95.34 36.05 L95.96 38.42 L96.47 40.81 L96.86 43.22 L97.13 45.65 L97.27 48.09 L97.30 50.53 L97.20 52.97 L96.98 55.40 L96.65 57.82 L96.19 60.21 L95.61 62.58 L94.91 64.93 L94.10 67.23 L93.17 69.49 L92.13 71.70 L90.97 73.86 L89.70 75.95 L88.33 77.98 L86.86 79.93 L85.28 81.81 L83.61 83.61 L81.85 85.32 L80.01 86.93 L78.08 88.45 L76.07 89.87 L73.99 91.19 L71.84 92.39 L69.64 93.48 L67.38 94.46 L65.07 95.32 L62.72 96.06 L60.33 96.68 L57.91 97.18 L55.47 97.55 L53.01 97.80 L50.54 97.92 L48.07 97.91 L45.60 97.77 L43.13 97.51 L40.69 97.12 L38.26 96.60 L35.87 95.96 L33.51 95.19 L31.19 94.31 L28.92 93.30 L26.70 92.17 L24.55 90.93 L22.46 89.57 L20.45 88.11 L18.52 86.54 L16.67 84.87 L14.92 83.10 L13.27 81.24 L11.71 79.30 L10.27 77.27 L8.93 75.18 L7.71 73.01 L6.61 70.79 L5.63 68.51 L4.77 66.18 L4.04 63.81 L3.43 61.41 L2.95 58.98 L2.60 56.54 L2.38 54.08 L2.29 51.61 L2.32 49.15 L2.48 46.70 L2.76 44.26 L3.16 41.83 L3.69 39.44 L4.33 37.07 L5.09 34.74 L5.95 32.46 L6.93 30.21 L8.02 28.02 L9.21 25.89 L10.51 23.81 L11.90 21.80 L13.39 19.86 L14.97 17.99 L16.64 16.20 L18.40 14.49 L20.24 12.87 L22.16 11.34 L24.16 9.90 L26.23 8.56 L28.37 7.33" stroke-width=".42" opacity=".9"/></g></svg></div>
+      </div>
+      <div class="h3-row">
+        <p class="hero-title" data-i18n="title">Görsel İletişim Tasarımcısı</p>
+        <p class="h3-ab" data-i18n="home.about">Kurumsal yayınlar, etkinlik ve fuar tasarımı, infografik ve kolaj. Ankara.</p>
+      </div>
       <p class="sketch-hint" id="sketchHint" aria-hidden="true"><span class="hint-mouse" data-i18n="hero.hintMouse">Çizmek için tıklayıp sürükleyin</span><span class="hint-touch" data-i18n="hero.hintTouch">Çizmek için basılı tutup sürükleyin</span></p>
-      <a class="scroll-cue" href="#one-cikan" aria-label="İşler"><span></span></a>
     </section>
 
-    <section class="section" id="one-cikan">
-      <div class="section-head row reveal">
-        <h2 data-i18n-html="home.featured">Seçili <em>işler</em></h2>
-        <a class="more-link" href="/isler"><span data-i18n="home.bycat">Kategoriye göre</span><svg class="hd-arrow hd-r" viewBox="0 0 22 14" aria-hidden="true"><path d="M1.6 7.1 C2.1 7.1 3.5 7.2 4.4 7.1 C5.3 7.1 6.1 6.8 7.0 6.7 C7.9 6.6 8.9 6.7 10.0 6.7 C11.1 6.8 12.4 6.9 13.4 6.9 C14.4 7.0 15.1 7.0 16.1 7.0 C17.1 7.0 18.7 7.1 19.2 7.1 M13.7 2.4 C14.2 2.8 15.5 4.0 16.5 4.8 C17.4 5.6 18.9 6.7 19.4 7.1 M19.4 7.1 C18.9 7.5 17.4 8.6 16.5 9.3 C15.6 10.0 14.4 11.0 14.0 11.3"/></svg></a>
+    <section class="h3-ev" id="ev" data-tone="dark">
+      <div class="h3-head">
+        <div><h2 data-i18n-html="home.evTitle">Etkinlik ve <i>fuar</i></h2><p data-i18n="home.evText">Elder ve TÜGİAD için stant, sahne, basılı ve dijital tasarımlar.</p></div>
+        <a class="h3-btn" href="/isler#etkinlik"><span data-i18n="home.seeAll">Tümünü gör</span> <b>→</b></a>
       </div>
-      <div class="grid" id="featured"></div>
+      <div class="h3-cols" id="cols"></div>
+    </section>
+
+    <section class="h3-orb" id="orb" data-tone="dark">
+      <div class="h3-ring" id="ring"></div>
+      <div class="h3-ctr"><h2 data-i18n-html="home.allTitle">Bütün <i>işler</i></h2><p id="orbText"></p><a class="h3-btn" href="/isler"><span data-i18n="home.seeEvery">Hepsini gör</span> <b>→</b></a></div>
+    </section>
+
+    <div id="words"></div>
+
+    <section class="h3-end" id="end" data-tone="dark">
+      <div class="h3-end-in">
+        <p class="h3-k" data-i18n="nav.contact">İletişim</p>
+        <a class="h3-ml" href="/iletisim" data-i18n="home.write">Bana ulaşın</a>
+      </div>
+      <footer id="site-footer"></footer>
+      <div class="h3-big" aria-hidden="true">Akbaş</div>
     </section>
   </main>
 
-  <footer id="site-footer"></footer>
+  <script src="/js/vendor/gsap-3.12.5.min.js"></script>
+  <script src="/js/vendor/ScrollTrigger-3.12.5.min.js"></script>
+  <script src="/js/vendor/lenis-1.1.20.min.js"></script>
   <script src="/js/cord.js?v=1201f" defer></script>
-  <script src="/js/home.js?v=1201f"></script>
+  <script src="/js/home.js?v=1213c"></script>
   <script src="/js/sketch.js?v=1201f"></script>
 </body>
 </html>
