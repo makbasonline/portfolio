@@ -6,8 +6,8 @@
   var LOGOS = [
     ["adobephotoshop", "Photoshop"], ["adobeillustrator", "Illustrator"], ["adobeindesign", "InDesign"],
     ["figma", "Figma"], ["adobeaftereffects", "After Effects"],
-    ["claude", "Claude"], ["openai", "ChatGPT"], ["miro", "Miro"], ["jira", "Jira"], ["trello", "Trello"],
-    ["slack", "Slack"], ["loom", "Loom"], ["notion", "Notion"], ["mailchimp", "Mailchimp"], ["apple", "macOS"]
+    ["claude", "Claude"], ["openai", "ChatGPT"], ["googlegemini", "Gemini"], ["miro", "Miro"], ["jira", "Jira"], ["trello", "Trello"],
+    ["slack", "Slack"], ["loom", "Loom"], ["notion", "Notion"], ["mailchimp", "Mailchimp"]
   ];
 
   Site.addText({
@@ -37,7 +37,7 @@
       "tools.heading": "Araçlar",
       "tools.lead": "Tasarımdan ekip çalışmasına, her gün kullandığım programlar.",
       "tools.design": "Tasarım", "tools.ai": "Yapay zekâ", "tools.productivity": "Ekip çalışması ve üretkenlik",
-      "tools.platforms": "Platformlar", "tools.language": "Dil", "tools.basic": "temel",
+      "tools.platforms": "Platformlar", "tools.firefly": "Adobe uygulamaları içinde de", "tools.language": "Dil", "tools.basic": "temel",
       "tools.english": "İngilizce", "tools.englishLevel": "profesyonel çalışma yetkinliği",
       "contact.heading": "İletişim", "contact.location": "Konum"
     },
@@ -67,7 +67,7 @@
       "tools.heading": "Tools",
       "tools.lead": "From design to teamwork, the software I use every day.",
       "tools.design": "Design", "tools.ai": "AI", "tools.productivity": "Collaboration & productivity",
-      "tools.platforms": "Platforms", "tools.language": "Language", "tools.basic": "basic",
+      "tools.platforms": "Platforms", "tools.firefly": "also inside Adobe apps", "tools.language": "Language", "tools.basic": "basic",
       "tools.english": "English", "tools.englishLevel": "professional working proficiency",
       "contact.heading": "Contact", "contact.location": "Location"
     }
