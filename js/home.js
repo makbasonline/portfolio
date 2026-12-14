@@ -20,7 +20,7 @@
   ];
   /* Büyük kelimeler: kelime, ton, proje, kategori, görseller [dosya, sol %, genişlik vw, telefonda vw, hız, ön/arka] */
   var WORDS = [
-    ["w.harita", "light", "infografik", "infografik", [["inf03", 6, 22, 40, 1.0, "b"], ["inf06", 56, 32, 60, 1.35, "f"], ["inf31", 30, 20, 38, 0.8, "f"], ["inf04", 62, 30, 56, 1.15, "b"]]],
+    ["w.harita", "light", "infografik", "infografik", [["inf03", 6, 22, 40, 1.0, "b"], ["inf06", 56, 32, 60, 1.35, "f"], ["inf31", 30, 20, 38, 0.8, "f"], ["inf04", 62, 30, 56, 1.15, "b"], ["inf16", 4, 28, 54, 1.2, "f"], ["inf18", 64, 26, 50, 0.9, "b"]]],
     ["w.kolaj", "tint", "kolaj", "kolaj", [["kol03", 5, 30, 62, 1.25, "f"], ["kol16", 60, 30, 58, 0.95, "b"], ["kol34", 34, 26, 50, 1.4, "f"]]],
     ["w.cizim", "light", "ankara", "illustrasyon", [["ank01", 8, 15, 34, 1.1, "f"], ["ank02", 70, 16, 36, 0.9, "b"], ["ank03", 40, 14, 30, 1.35, "f"], ["ank04", 76, 13, 28, 1.2, "f"]]]
   ];
@@ -134,7 +134,7 @@
       tl.fromTo(f, { y: function () { return innerHeight * (0.62 + i * 0.16) * s; } }, { y: function () { return -f.offsetHeight * 0.6 - innerHeight * 0.18 * s; }, duration: 1 }, i * 0.08);
     });
     tl.fromTo(sec.querySelector("h2"), { scale: 0.92 }, { scale: 1.04, duration: 1.3 }, 0);
-    ScrollTrigger.create({ trigger: sec, start: "top top", end: function () { return "+=" + innerHeight * 1.5; }, pin: true, anticipatePin: 1, invalidateOnRefresh: true, scrub: reduce ? true : 0.6, animation: tl });
+    ScrollTrigger.create({ trigger: sec, start: "top top", end: function () { return "+=" + innerHeight * (1.1 + fls.length * 0.1); }, pin: true, anticipatePin: 1, invalidateOnRefresh: true, scrub: reduce ? true : 0.6, animation: tl });
   });
 
   gsap.fromTo(".h3-big", { yPercent: 30 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".h3-big", start: "top bottom", end: "bottom bottom", scrub: true } });
