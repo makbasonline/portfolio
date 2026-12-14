@@ -5,8 +5,8 @@
 (function () {
   var S = Site;
   S.addText({
-    tr: { "home.about": "Kurumsal yayınlar, etkinlik ve fuar tasarımı, infografik ve kolaj. Ankara.", "home.evTitle": "Etkinlik ve <i>fuar</i>", "home.evText": "Elder ve TÜGİAD için stant, sahne, basılı ve dijital tasarımlar.", "home.seeAll": "Tümünü gör", "home.allTitle": "Bütün <i>işler</i>", "home.seeEvery": "Hepsini gör", "home.allText": "Kurumsal yayından kolaja, {n} başlık altında.", "home.view": "İncele", "home.write": "Bana ulaşın", "w.harita": "Harita", "w.kolaj": "Kolaj", "w.cizim": "Çizim", "hero.hintMouse": "Çizmek için tıklayıp sürükleyin", "hero.hintTouch": "Çizmek için basılı tutup sürükleyin" },
-    en: { "home.about": "Corporate publications, event and trade fair design, infographics and collage. Ankara.", "home.evTitle": "Events and <i>fairs</i>", "home.evText": "Stands, stages, print and digital design for Elder and TÜGİAD.", "home.seeAll": "See all", "home.allTitle": "All <i>work</i>", "home.seeEvery": "See all work", "home.allText": "From corporate publications to collage, in {n} categories.", "home.view": "View", "home.write": "Get in touch", "w.harita": "Maps", "w.kolaj": "Collage", "w.cizim": "Drawing", "hero.hintMouse": "Click and drag to draw", "hero.hintTouch": "Press, hold and drag to draw" }
+    tr: { "home.about": "Ankara'da yaşıyorum. Şu an NeSS İletişim Ajansı'nda art direktör olarak çalışıyorum.", "home.evTitle": "Etkinlik ve <i>fuar</i>", "home.evText": "Elder ve TÜGİAD için stant, sahne, basılı ve dijital tasarımlar.", "home.seeAll": "Tümünü gör", "home.allTitle": "Bütün <i>işler</i>", "home.seeEvery": "Hepsini gör", "home.view": "İncele", "home.write": "Bana ulaşın", "w.harita": "Harita", "w.kolaj": "Kolaj", "w.cizim": "Çizim", "hero.hintMouse": "Çizmek için tıklayıp sürükleyin", "hero.hintTouch": "Çizmek için basılı tutup sürükleyin" },
+    en: { "home.about": "I live in Ankara and currently work as an art director at NeSS İletişim Ajansı.", "home.evTitle": "Events and <i>fairs</i>", "home.evText": "Stands, stages, print and digital design for Elder and TÜGİAD.", "home.seeAll": "See all", "home.allTitle": "All <i>work</i>", "home.seeEvery": "See all work", "home.view": "View", "home.write": "Get in touch", "w.harita": "Maps", "w.kolaj": "Collage", "w.cizim": "Drawing", "hero.hintMouse": "Click and drag to draw", "hero.hintTouch": "Press, hold and drag to draw" }
   });
   var P = window.PROJECTS || [];
   function proj(id) { for (var i = 0; i < P.length; i++) if (P[i].id === id) return P[i]; return null; }
@@ -21,7 +21,7 @@
   /* Büyük kelimeler: kelime, ton, proje, kategori, görseller [dosya, sol %, genişlik vw, telefonda vw, hız, ön/arka] */
   var WORDS = [
     ["w.harita", "light", "infografik", "infografik", [["inf03", 6, 22, 40, 1.0, "b"], ["inf06", 56, 32, 60, 1.35, "f"], ["inf31", 30, 20, 38, 0.8, "f"], ["inf04", 62, 30, 56, 1.15, "b"], ["inf16", 4, 28, 54, 1.2, "f"], ["inf18", 64, 26, 50, 0.9, "b"]]],
-    ["w.kolaj", "tint", "kolaj", "kolaj", [["kol03", 5, 30, 62, 1.25, "f"], ["kol16", 60, 30, 58, 0.95, "b"], ["kol34", 34, 26, 50, 1.4, "f"]]],
+    ["w.kolaj", "tint", "kolaj", "kolaj", [["kol01", 5, 26, 56, 1.25, "f"], ["kol02", 60, 28, 58, 0.95, "b"], ["kol03", 30, 22, 44, 0.8, "f"], ["kol08", 64, 26, 54, 1.15, "b"], ["kol11", 4, 28, 56, 1.2, "f"], ["kol19", 62, 24, 50, 0.9, "b"], ["kol24", 34, 24, 48, 1.3, "f"]]],
     ["w.cizim", "light", "ankara", "illustrasyon", [["ank01", 8, 15, 34, 1.1, "f"], ["ank02", 70, 16, 36, 0.9, "b"], ["ank03", 40, 14, 30, 1.35, "f"], ["ank04", 76, 13, 28, 1.2, "f"]]]
   ];
 
@@ -55,7 +55,6 @@
       el.textContent = (c ? S.pick(c) : "") + (n ? " · " + n + " " + S.t(n === 1 ? "cat.one" : "cat.many") : "");
     });
     document.querySelectorAll("h2[data-w]").forEach(function (el) { var v = S.t(el.getAttribute("data-w")); el.innerHTML = el.hasAttribute("data-it") ? "<i>" + S.esc(v) + "</i>" : S.esc(v); });
-    document.getElementById("orbText").textContent = S.t("home.allText").replace("{n}", S.liveCats().length);
   }
   S.onLang(function () { document.title = "Mehmet Akbaş · " + S.t("title"); texts(); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
   S.init();
