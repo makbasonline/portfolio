@@ -14,9 +14,9 @@
 
   /* Etkinlik sütunları: [görsel, proje] */
   var EV = [
-    [["cop01", "cop31"], ["bul03", "bulusma"], ["zir03", "zirve"], ["cop05", "cop31"]],
-    [["bul01", "bulusma"], ["cop02", "cop31"], ["bul06", "bulusma"]],
-    [["cop04", "cop31"], ["zir06", "zirve"], ["bul07", "bulusma"]]
+    [["cop01", "cop31"], ["zir03", "zirve"]],
+    [["bul01", "bulusma"], ["cop02", "cop31"]],
+    [["cop04", "cop31"], ["bul07", "bulusma"]]
   ];
   /* Büyük kelimeler: kelime, ton, proje, kategori, görseller [dosya, sol %, genişlik vw, telefonda vw, hız, ön/arka] */
   var WORDS = [
@@ -86,22 +86,24 @@
 
   /* etkinlik sütunları farklı hızlarda akar */
   gsap.utils.toArray(".h3-col").forEach(function (c, i) {
-    var k = [0.06, -0.1, 0.14][i];
+    var k = [0.04, -0.06, 0.08][i];
     gsap.fromTo(c, { y: function () { return innerHeight * k; } }, { y: function () { return -innerHeight * k * 1.6; }, ease: "none",
       scrollTrigger: { trigger: "#cols", start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
   });
 
   /* halka: kategori kapakları ortadaki başlığın çevresinde döner */
-  var cards = gsap.utils.toArray(".h3-cc"), N = cards.length, R = 0, cw = 0;
+  var cards = gsap.utils.toArray(".h3-cc"), N = cards.length, R = 0, cw = 0, KY = 0.82;
   var TILT = [-8, 6, -4, 9, -7, 4, -10, 7, -5, 8];
   function layRing() {
     var W = innerWidth, H = innerHeight, m = W < 760;
-    cw = m ? Math.round(W * 0.28) : Math.round(Math.min(W * 0.16, 260));
-    R = m ? Math.min(W * 0.5, H * 0.26) : Math.min(W * 0.36, H * 0.58);
+    cw = m ? Math.round(W * 0.22) : Math.round(Math.min(W * 0.16, 260));
+    /* telefonda halka ekrana tam sığar: kartlar kenara taşmaz */
+    R = m ? W / 2 - cw / 2 - 12 : Math.min(W * 0.36, H * 0.58);
+    KY = m ? Math.max(1, Math.min(1.9, (H / 2 - cw * 0.75 / 2 - 64) / R)) : 0.82;
     ring.style.setProperty("--cw", cw + "px");
   }
   function placeRing(rot) {
-    var ky = mob() ? 1.62 : 0.82;
+    var ky = KY;
     cards.forEach(function (c, i) {
       var a = i / N * Math.PI * 2 - Math.PI / 2 + rot * Math.PI / 180;
       gsap.set(c, { x: Math.cos(a) * R - cw / 2, y: Math.sin(a) * R * ky - cw * 0.42, rotation: TILT[i % TILT.length] + Math.sin(a) * 6 });

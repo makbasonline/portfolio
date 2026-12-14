@@ -33,20 +33,20 @@ body.hd .cord { --fg: #FAF9F6; }
 @media (max-width: 600px) { .hero .h3-me { width: 92px; } .hero.h3 { padding-bottom: 16vh; } }
 
 /* ---------- Etkinlik ve fuar ---------- */
-.h3-ev { padding: clamp(100px, 15vh, 160px) var(--gutter) clamp(60px, 10vh, 120px); }
+.h3-ev { padding: clamp(80px, 12vh, 130px) var(--gutter) clamp(40px, 7vh, 80px); }
 .h3-head { max-width: 1300px; margin: 0 auto clamp(36px, 6vh, 64px); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
 .h3-head h2, .h3-ctr h2 { font: 500 clamp(2.4rem, 6vw, 5rem)/1 var(--f-head); letter-spacing: -.04em; }
 .h3-head h2 i, .h3-ctr h2 i { color: var(--terra); font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
 .h3-head p { max-width: 36ch; color: var(--muted); margin-top: 14px; }
 .h3-cols { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); align-items: start; }
 .h3-col { display: flex; flex-direction: column; gap: clamp(16px, 2vw, 30px); will-change: transform; }
-.h3-col:nth-child(2) { margin-top: 12vh; }
+.h3-col:nth-child(2) { margin-top: 7vh; }
 .h3-it { display: block; }
 .h3-it img { display: block; width: 100%; height: auto; border-radius: 6px; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
 .h3-it:hover img { transform: scale(1.02); }
 .h3-it span { display: block; font-size: .85rem; color: var(--muted); margin-top: 9px; transition: color .3s; }
 .h3-it:hover span { color: var(--fg); }
-@media (max-width: 760px) { .h3-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .h3-col:nth-child(3) { display: none; } .h3-col:nth-child(2) { margin-top: 8vh; } .h3-it span { font-size: .78rem; } }
+@media (max-width: 760px) { .h3-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .h3-col:nth-child(3) { display: none; } .h3-col:nth-child(2) { margin-top: 5vh; } .h3-it span { font-size: .78rem; } }
 
 /* ---------- Bütün işler halkası ---------- */
 .h3-orb { height: 100vh; height: 100svh; overflow: hidden; }
@@ -58,7 +58,7 @@ body.hd .cord { --fg: #FAF9F6; }
 .h3-cc img { display: block; width: 100%; height: auto; border-radius: 8px; outline: 1px solid rgba(250, 249, 246, .22); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .5); transition: outline-color .3s; }
 .h3-cc:hover img { outline-color: var(--terra); }
 .h3-cc span { display: block; font: 450 .82rem var(--f-head); margin-top: 8px; text-align: center; }
-@media (max-width: 760px) { .h3-ctr { width: 56vw; } .h3-ctr h2 { font-size: 2.6rem; } .h3-ctr p { display: none; } .h3-cc span { font-size: .72rem; } }
+@media (max-width: 760px) { .h3-ctr { width: 46vw; } .h3-ctr h2 { font-size: 2.1rem; } .h3-ctr p { display: none; } .h3-ctr .h3-btn { padding: 9px 14px; font-size: .82rem; } .h3-cc span { font-size: .66rem; line-height: 1.25; margin-top: 5px; } .h3-cc img { border-radius: 6px; } }
 
 /* ---------- Büyük kelimeler ---------- */
 .h3-wd { height: 100vh; height: 100svh; overflow: hidden; }
