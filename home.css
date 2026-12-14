@@ -76,5 +76,5 @@ body.hd .cord { --fg: #FAF9F6; }
 .h3-k { color: var(--muted); font-size: .9rem; }
 .h3-ml { display: inline-block; font: 400 clamp(2.2rem, 6vw, 5rem)/1.05 var(--f-serif); margin-top: 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; transition: border-color .3s, color .3s; }
 .h3-ml:hover { border-color: var(--terra); color: var(--terra); }
-.h3-big { font: italic 400 clamp(6rem, 31vw, 30rem)/.9 var(--f-serif); padding-bottom: .14em; color: var(--terra); letter-spacing: -.04em; margin: clamp(40px, 8vh, 100px) 0 0 -.04em; white-space: nowrap; pointer-events: none; }
+.h3-sil { height: clamp(260px, 52vh, 540px); margin-top: clamp(30px, 6vh, 80px); background: var(--fg); opacity: .08; -webkit-mask: url(/img/home/atakule-sil.png) center bottom / contain no-repeat; mask: url(/img/home/atakule-sil.png) center bottom / contain no-repeat; pointer-events: none; }
 .h3-end .site-footer { margin-top: clamp(56px, 9vh, 96px); padding-left: 0; padding-right: 0; }
