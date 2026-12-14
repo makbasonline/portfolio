@@ -527,42 +527,42 @@ window.PROJECTS = [
     id: "ankara",
     category: "illustrasyon",
     cover: "/projects/ankara-kareler/cover.webp",
-    title: { tr: "Ankara'dan Kareler", en: "Scenes from Ankara" },
+    title: { tr: "Ankara", en: "Ankara" },
     summary: { tr: "Şehrin simge yapıları, metro durakları ve gündelik görüntüleri.", en: "The city's landmarks, metro stations and everyday scenes." },
     grid: { base: "/projects/ankara-kareler/", items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
   },  {
     id: "karakalem",
     category: "illustrasyon",
     cover: "/projects/karakalem/cover.webp",
-    title: { tr: "Karakalem Çalışmaları", en: "Pencil Studies" },
+    title: { tr: "Karakalem", en: "Pencil" },
     summary: { tr: "Resim kursunda yaptığım karakalem natürmort, figür ve portre çalışmaları.", en: "Still life, figure and portrait studies in pencil from an art course." },
     grid: { base: "/projects/karakalem/", items: [[1500, 2000], [2000, 1449], [2000, 1500], [2000, 1500], [1500, 2000], [2000, 1500], [1500, 2000], [1500, 2000], [1500, 2000], [2000, 1500]] }
   },  {
     id: "dijital-cizim",
     category: "illustrasyon",
     cover: "/projects/dijital-cizimler/cover.webp",
-    title: { tr: "Dijital Çizimler", en: "Digital Drawings" },
+    title: { tr: "Dijital", en: "Digital" },
     summary: { tr: "Portre ve nesne çalışmaları.", en: "Portrait and object studies." },
     grid: { base: "/projects/dijital-cizimler/", items: [[638, 797], [2000, 2000], [1250, 1250], [2000, 2400], [1500, 1500], [2400, 2400], [1200, 1300], [1800, 2400], [1723, 1897], [1440, 2400], [2400, 2400], [2400, 2400]] }
   },  {
     id: "tabela",
     category: "illustrasyon",
     cover: "/projects/tabelalar/cover.webp",
-    title: { tr: "Ankara Tabelaları", en: "Street Signs of Ankara" },
+    title: { tr: "Tabela", en: "Signs" },
     summary: { tr: "Ankara sokaklarından cadde ve yön tabelaları.", en: "Street and direction signs from the streets of Ankara." },
     grid: { base: "/projects/tabelalar/", max: 5, items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
   },  {
     id: "balkon",
     category: "illustrasyon",
     cover: "/projects/balkon/cover.webp",
-    title: { tr: "Ankara Balkonları", en: "Balconies of Ankara" },
+    title: { tr: "Balkon", en: "Balconies" },
     summary: { tr: "Ankara apartmanlarının balkon korkuluklarından yola çıkan dijital illüstrasyon serisi.", en: "A digital illustration series based on the balcony railings of Ankara apartment blocks." },
     grid: { base: "/projects/balkon/", max: 4, items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
   },  {
     id: "kapi-pencere",
     category: "illustrasyon",
     cover: "/projects/kapi-pencere/cover.webp",
-    title: { tr: "Ankara Kapıları ve Pencereleri", en: "Doors & Windows of Ankara" },
+    title: { tr: "Kapı ve Pencereler", en: "Doors & Windows" },
     summary: { tr: "Aynı dille çizilmiş apartman kapıları ve pencereleri.", en: "Apartment doors and windows drawn in the same visual language." },
     grid: { base: "/projects/kapi-pencere/", max: 5, items: [[1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400], [1920, 2400]] }
   },  {
