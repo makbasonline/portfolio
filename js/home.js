@@ -40,7 +40,7 @@
 
   document.getElementById("words").innerHTML = WORDS.map(function (w, n) {
     var href = "/isler/" + w[2];
-    return '<section class="h3-wd" id="w' + n + '" data-tone="' + w[1] + '"><h2 data-w="' + w[0] + '"' + (n === 1 ? ' data-it="1"' : "") + "></h2>" +
+    return '<section class="h3-wd" id="w' + n + '"><h2 data-w="' + w[0] + '"' + (n === 1 ? ' data-it="1"' : "") + "></h2>" +
       w[4].map(function (g) {
         return '<a class="h3-fl ' + g[5] + '" href="' + href + '" tabindex="-1" data-l="' + g[1] + '" data-w="' + g[2] + '" data-m="' + g[3] + '" data-s="' + g[4] + '"><img src="/img/home/' + g[0] + '.webp" alt="" decoding="async"></a>';
       }).join("") +
@@ -85,8 +85,8 @@
 
   /* etkinlik sütunları farklı hızlarda akar */
   gsap.utils.toArray(".h3-col").forEach(function (c, i) {
-    var k = [0.04, -0.06, 0.08][i];
-    gsap.fromTo(c, { y: function () { return innerHeight * k; } }, { y: function () { return -innerHeight * k * 1.6; }, ease: "none",
+    var k = [0.03, -0.045, 0.06][i];
+    gsap.fromTo(c, { y: function () { return innerHeight * k; } }, { y: function () { return -innerHeight * k; }, ease: "none",
       scrollTrigger: { trigger: "#cols", start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
   });
 
@@ -95,10 +95,10 @@
   var TILT = [-8, 6, -4, 9, -7, 4, -10, 7, -5, 8];
   function layRing() {
     var W = innerWidth, H = innerHeight, m = W < 760;
-    cw = m ? Math.round(W * 0.22) : Math.round(Math.min(W * 0.16, 260));
-    /* telefonda halka ekrana tam sığar: kartlar kenara taşmaz */
-    R = m ? W / 2 - cw / 2 - 12 : Math.min(W * 0.36, H * 0.58);
-    KY = m ? Math.max(1, Math.min(1.9, (H / 2 - cw * 0.75 / 2 - 64) / R)) : 0.82;
+    cw = m ? Math.round(W * 0.2) : Math.round(Math.min(W * 0.16, 260));
+    /* telefonda tam daire: ekrana sığar, kartlar kenara taşmaz */
+    R = m ? Math.min(W / 2 - cw / 2 - 20, H * 0.3) : Math.min(W * 0.36, H * 0.58);
+    KY = m ? 1 : 0.82;
     ring.style.setProperty("--cw", cw + "px");
   }
   function placeRing(rot) {
@@ -137,24 +137,6 @@
   });
 
   gsap.fromTo(".h3-sil", { yPercent: 18 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".h3-sil", start: "top bottom", end: "bottom bottom", scrub: true } });
-
-  /* zemin: ekranın ortasındaki bölümün tonu (sabitlenen sahnelerden sonra kurulur) */
-  var bg = document.getElementById("hbg"), root = document.documentElement, current = "light";
-  function dark() { return root.getAttribute("data-theme") === "dark"; }
-  function color(tone) {
-    var d = dark();
-    return tone === "dark" ? (d ? "#1E1E1D" : "#2C2C2C") : tone === "tint" ? (d ? "#3A2D27" : "#F0E0D8") : (d ? "#2C2C2C" : "#FAF9F6");
-  }
-  function apply(tone, now) {
-    current = tone;
-    document.body.classList.toggle("hd", tone === "dark");
-    gsap.to(bg, { backgroundColor: color(tone), duration: now ? 0 : 0.7, ease: "power2.out", overwrite: true });
-  }
-  document.querySelectorAll("main [data-tone]").forEach(function (sec) {
-    ScrollTrigger.create({ trigger: sec, start: "top 55%", end: "bottom 55%", onToggle: function (self) { if (self.isActive) apply(sec.getAttribute("data-tone")); } });
-  });
-  apply("light", true);
-  new MutationObserver(function () { apply(current, true); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 
   var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   ready.then(function () { ScrollTrigger.refresh(); });
