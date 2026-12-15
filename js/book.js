@@ -7,8 +7,8 @@
 (function () {
   var S = window.Site, live = [];
   S.addText({
-    tr: { "bk.prev": "Önceki sayfa", "bk.next": "Sonraki sayfa", "bk.hint": "Sayfayı köşesinden tutup çevirin ya da oklara tıklayın.", "bk.shown": "Raporun tamamı {t} sayfa · bu önizlemede {n} sayfa var, tamamı PDF'te." },
-    en: { "bk.prev": "Previous page", "bk.next": "Next page", "bk.hint": "Drag a page corner to turn it, or use the arrows.", "bk.shown": "The full report runs to {t} pages · {n} are shown here, all of them in the PDF." }
+    tr: { "bk.prev": "Önceki sayfa", "bk.next": "Sonraki sayfa", "bk.hint": "Sayfayı köşesinden tutup çevirin ya da oklara tıklayın.", "bk.shown": "Raporun tamamı {t} sayfa · bu önizlemede {n} sayfa var, tamamı PDF'te.", "bk.shownDoc": "Belgenin tamamı {t} sayfa · bu önizlemede {n} sayfa var.", "bk.full": "Tamamını görüntüle" },
+    en: { "bk.prev": "Previous page", "bk.next": "Next page", "bk.hint": "Drag a page corner to turn it, or use the arrows.", "bk.shown": "The full report runs to {t} pages · {n} are shown here, all of them in the PDF.", "bk.shownDoc": "The full document runs to {t} pages · {n} are shown here.", "bk.full": "View the full document" }
   });
 
   function widths(b) { return b.widths || [700, 1200, 1600]; }
@@ -24,7 +24,9 @@
       '<span class="bk-count"></span>' +
       '<button class="bk-btn next" type="button" aria-label="' + S.esc(S.t("bk.next")) + '">' + S.arrow("r") + '</button></div>' +
       (b && b.hint === false ? "" : '<p class="bk-hint">' + S.esc(S.t("bk.hint")) + "</p>") +
-      (b && b.total ? '<p class="bk-total">' + S.esc(S.t("bk.shown").replace("{t}", b.total).replace("{n}", b.pages.length)) + "</p>" : "") + "</div>";
+      (b && b.total ? '<p class="bk-total">' + S.esc(S.t(b.full ? "bk.shownDoc" : "bk.shown").replace("{t}", b.total).replace("{n}", b.pages.length)) + "</p>" : "") +
+      /* b.full: belgenin tamamı (PDF) yeni sekmede açılır */
+      (b && b.full ? '<p class="p-dl bk-full"><a class="pm-open" href="' + S.esc(S.url(b.full)) + '" target="_blank" rel="noopener">' + S.esc(S.t("bk.full")) + S.arrow("r", "hd-cur") + "</a></p>" : "") + "</div>";
   }
 
   function mount(root, b) {

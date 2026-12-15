@@ -148,6 +148,28 @@ window.PROJECTS = [
     downloadSize: { tr: "PDF · 15 MB", en: "PDF · 9 MB" }
   },
   {
+    id: "elder-rehber",
+    category: "kurumsal",
+    year: 2026,
+    cover: "/projects/elder-rehber/cover.webp",
+    title: { tr: "Elder · Sektörel Rehberler", en: "Elder · Sector Guides" },
+    summary: {
+      tr: "Elektrik dağıtım sektörü için hazırlanan, aynı tasarım sistemini paylaşan 123'er sayfalık iki rehber: Biyoçeşitlilik Yönetimi ve İklim Risk ve Fırsatları.",
+      en: "Two 123-page guides for the electricity distribution sector sharing one design system: Biodiversity Management and Climate Risks and Opportunities."
+    },
+    specs: {
+      client: "Elder — Elektrik Dağıtım Hizmetleri Derneği",
+      size: { tr: "A4 dikey", en: "Portrait A4" },
+      pages: { tr: "2 rehber · 123'er sayfa", en: "2 guides · 123 pages each" },
+      date: "2026"
+    },
+    /* İki rehber alt alta; her birinde seçilmiş sayfalar, altta PDF'in tamamı yeni sekmede */
+    books: [
+      { title: { tr: "Elektrik Dağıtım Şebekelerinde Biyoçeşitlilik Yönetimi", en: "Biodiversity Management in Electricity Distribution Networks" }, base: "/projects/elder-rehber/biyocesitlilik/", ratio: 210 / 297, widths: [700, 1200], maxWidth: 860, total: 123, full: "/files/elder-biyocesitlilik.pdf", pages: [1, 3, 9, 10, 13, 24, 49, 50, 54, 56, 57, 59, 60, 61, 68, 69, 77, 88, 89, 123] },
+      { title: { tr: "İklim Risk ve Fırsatları Değerlendirme Kılavuzu", en: "Climate Risks and Opportunities Assessment Guide" }, base: "/projects/elder-rehber/iklim/", ratio: 210 / 297, widths: [700, 1200], maxWidth: 860, total: 123, full: "/files/elder-iklim.pdf", pad: "end", padColor: "#20335E", pages: [1, 3, 6, 12, 13, 16, 18, 26, 38, 42, 48, 53, 58, 64, 65, 66, 74, 86, 98, 100, 102] }
+    ]
+  },
+  {
     id: "elder-egitim",
     category: "kurumsal",
     year: 2026,
