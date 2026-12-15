@@ -46,7 +46,7 @@ html.lenis, html.lenis body { height: auto; }
 .h3-ctr .h3-btn { margin-top: 22px; }
 .h3-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; will-change: transform; }
 .h3-cc { position: absolute; left: 0; top: 0; width: var(--cw); will-change: transform; }
-.h3-cc img { display: block; width: 100%; height: auto; border-radius: 8px; outline: 1px solid var(--line); box-shadow: 0 20px 40px -22px rgba(0, 0, 0, .45); transition: outline-color .3s; }
+.h3-cc img { display: block; width: 100%; height: auto; background: var(--surface); border-radius: 8px; outline: 1px solid var(--line); box-shadow: 0 20px 40px -22px rgba(0, 0, 0, .45); transition: outline-color .3s; }
 .h3-cc:hover img { outline-color: var(--terra); }
 .h3-cc span { display: block; font: 450 .82rem var(--f-head); margin-top: 8px; text-align: center; }
 @media (max-width: 760px) { .h3-ctr { width: 44vw; } .h3-ctr h2 { font-size: min(1.9rem, 7.2vw); } .h3-ctr .h3-btn { margin-top: 12px; } .h3-ctr .h3-btn { padding: 9px 14px; font-size: .82rem; } .h3-cc span { font-size: .66rem; line-height: 1.25; margin-top: 5px; } .h3-cc img { border-radius: 6px; } }
