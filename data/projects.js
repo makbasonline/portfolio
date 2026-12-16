@@ -88,24 +88,6 @@ window.PROJECTS = [
     photos: { title: { tr: "Etkinlikten fotoğraflar", en: "Photos from the event" }, base: "/projects/bulusma/foto/", items: [[2400, 1600], [2400, 1600], [2400, 1600], [2400, 1600], [2400, 1600], [2400, 1600], [2400, 1600], [2400, 1600]] }
   },
   {
-    id: "zirve",
-    category: "etkinlik",
-    year: 2026,
-    cover: "/projects/zirve/cover.webp",
-    title: { tr: "TÜGİAD Ankara · Ekonomi Zirvesi", en: "TÜGİAD Ankara · Economy Summit" },
-    summary: {
-      tr: "TÜGİAD Ankara ve Yatırım Finansman'ın 12 Mayıs 2026'daki Ekonomi Zirvesi için davetiyeden sahne ekranlarına, backdrop'tan yaka kartlarına kadar etkinliğin bütün görsel uygulamaları.",
-      en: "The complete visual rollout for the Economy Summit held by TÜGİAD Ankara and Yatırım Finansman on 12 May 2026, from the invitation and stage screens to the backdrop and name badges."
-    },
-    specs: {
-      client: { tr: "TÜGİAD Ankara Şubesi · Yatırım Finansman", en: "TÜGİAD Ankara Branch · Yatırım Finansman" },
-      role: { tr: "Etkinlik tasarımı: LED sahne ekranları, backdrop, yönlendirme, kürsü, yaka kartı, davetiye, sponsorluk dosyası", en: "Event design: LED stage screens, backdrop, wayfinding, lectern, name badges, invitation, sponsorship deck" },
-      date: { tr: "Mayıs 2026", en: "May 2026" }
-    },
-    grid: { base: "/projects/zirve/mockup/", max: 1, items: [[1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080]], captions: { 1: { tr: "Ana sahne: LED ekran ve kürsü giydirmesi", en: "Main stage: LED screen and lectern wrap" }, 2: { tr: "Karşılama alanı: backdrop ve ayaklı yönlendirme", en: "Welcome area: backdrop and floor-standing sign" }, 3: { tr: "Konuşmacı tanıtım ekranları", en: "Speaker introduction screens" }, 4: { tr: "Oturum ekranı ve konuşmacıya özel kürsü", en: "Session screen and speaker-specific lectern" }, 5: { tr: "Yaka kartları: üye, yönetim ve misafir", en: "Name badges: member, board and guest" }, 6: { tr: "Basılı uygulamalar ve davetiye", en: "Print pieces and invitation" }, 7: { tr: "Dijital davet ve kayıt formu", en: "Digital invitation and registration form" } } },
-    books: [{ title: { tr: "Sponsorluk dosyası", en: "Sponsorship deck" }, base: "/projects/zirve/sponsor/", ratio: 841.89 / 595.276, maxWidth: 1000, pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }]
-  },
-  {
     id: "kiosk",
     category: "etkinlik",
     year: 2026,
@@ -123,6 +105,24 @@ window.PROJECTS = [
       date: "2026"
     },
     embed: "/projects/elder-cop31-kiosk/kiosk.html"
+  },
+  {
+    id: "zirve",
+    category: "etkinlik",
+    year: 2026,
+    cover: "/projects/zirve/cover.webp",
+    title: { tr: "TÜGİAD Ankara · Ekonomi Zirvesi", en: "TÜGİAD Ankara · Economy Summit" },
+    summary: {
+      tr: "TÜGİAD Ankara ve Yatırım Finansman'ın 12 Mayıs 2026'daki Ekonomi Zirvesi için davetiyeden sahne ekranlarına, backdrop'tan yaka kartlarına kadar etkinliğin bütün görsel uygulamaları.",
+      en: "The complete visual rollout for the Economy Summit held by TÜGİAD Ankara and Yatırım Finansman on 12 May 2026, from the invitation and stage screens to the backdrop and name badges."
+    },
+    specs: {
+      client: { tr: "TÜGİAD Ankara Şubesi · Yatırım Finansman", en: "TÜGİAD Ankara Branch · Yatırım Finansman" },
+      role: { tr: "Etkinlik tasarımı: LED sahne ekranları, backdrop, yönlendirme, kürsü, yaka kartı, davetiye, sponsorluk dosyası", en: "Event design: LED stage screens, backdrop, wayfinding, lectern, name badges, invitation, sponsorship deck" },
+      date: { tr: "Mayıs 2026", en: "May 2026" }
+    },
+    grid: { base: "/projects/zirve/mockup/", max: 1, items: [[1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080]], captions: { 1: { tr: "Ana sahne: LED ekran ve kürsü giydirmesi", en: "Main stage: LED screen and lectern wrap" }, 2: { tr: "Karşılama alanı: backdrop ve ayaklı yönlendirme", en: "Welcome area: backdrop and floor-standing sign" }, 3: { tr: "Konuşmacı tanıtım ekranları", en: "Speaker introduction screens" }, 4: { tr: "Oturum ekranı ve konuşmacıya özel kürsü", en: "Session screen and speaker-specific lectern" }, 5: { tr: "Yaka kartları: üye, yönetim ve misafir", en: "Name badges: member, board and guest" }, 6: { tr: "Basılı uygulamalar ve davetiye", en: "Print pieces and invitation" }, 7: { tr: "Dijital davet ve kayıt formu", en: "Digital invitation and registration form" } } },
+    books: [{ title: { tr: "Sponsorluk dosyası", en: "Sponsorship deck" }, base: "/projects/zirve/sponsor/", ratio: 841.89 / 595.276, maxWidth: 1000, pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }]
   },
   {
     id: "elder-rapor",
@@ -148,6 +148,26 @@ window.PROJECTS = [
     downloadSize: { tr: "PDF · 15 MB", en: "PDF · 9 MB" }
   },
   {
+    id: "tugiad-sunum",
+    category: "kurumsal",
+    year: 2026,
+    cover: "/projects/tugiad-sunum/cover.webp",
+    title: { tr: "TÜGİAD Ankara · Merkez Bankası Sunumu", en: "TÜGİAD Ankara · Central Bank Presentation" },
+    summary: {
+      tr: "TÜGİAD Ankara Şubesi'nin Merkez Bankası ziyaretinde kendini ve genç iş dünyasının ekonomik görünümünü anlattığı, broşür biçiminde hazırlanmış sunum.",
+      en: "A brochure-style presentation in which TÜGİAD's Ankara Branch introduced itself and the young business community's economic outlook during its visit to the Central Bank of Türkiye."
+    },
+    specs: {
+      client: { tr: "TÜGİAD Ankara Şubesi", en: "TÜGİAD Ankara Branch" },
+      role: { tr: "Grafik Tasarım", en: "Graphic Design" },
+      software: "Adobe Illustrator",
+      size: { tr: "A4 dikey", en: "Portrait A4" },
+      pages: { tr: "11 sayfa", en: "11 pages" },
+      date: "2026"
+    },
+    book: { base: "/projects/tugiad-sunum/", ratio: 210 / 297, widths: [700, 1200], maxWidth: 860, pad: "end", padColor: "#182B48", pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+  },
+  {
     id: "elder-biyocesitlilik",
     category: "kurumsal",
     year: 2026,
@@ -167,6 +187,24 @@ window.PROJECTS = [
     book: { base: "/projects/elder-rehber/biyocesitlilik/", ratio: 210 / 297, widths: [700, 1200], maxWidth: 860, total: 123, full: "/files/elder-biyocesitlilik.pdf", pages: [1, 3, 9, 10, 13, 24, 49, 50, 54, 56, 57, 59, 60, 61, 68, 69, 77, 88, 89, 123] }
   },
   {
+    id: "katalog",
+    category: "kurumsal",
+    year: 2024,
+    cover: "/projects/tt-dijital-katalog/cover.webp",
+    title: { tr: "Türkiye Today · Dijital Katalog", en: "Türkiye Today · Digital Catalogue" },
+    summary: {
+      tr: "Türkiye Today'i tanıtan, e-postayla gönderilen dikey dijital katalog.",
+      en: "A vertical digital catalogue introducing Türkiye Today, sent by email."
+    },
+    specs: {
+      client: "Türkiye Today",
+      role: { tr: "Grafik Tasarım", en: "Graphic Design" },
+      size: { tr: "390 × 1500 px, e-posta kataloğu", en: "390 × 1500 px, email catalogue" },
+      date: "2024"
+    },
+    long: { base: "/projects/tt-dijital-katalog/", tiles: 4, widths: [800, 1200], max: 600, last: 115 }
+  },
+  {
     id: "elder-iklim",
     category: "kurumsal",
     year: 2026,
@@ -183,6 +221,29 @@ window.PROJECTS = [
       date: "2026"
     },
     book: { base: "/projects/elder-rehber/iklim/", ratio: 210 / 297, widths: [700, 1200], maxWidth: 860, total: 123, full: "/files/elder-iklim.pdf", pad: "end", padColor: "#20335E", pages: [1, 3, 6, 12, 13, 16, 18, 26, 38, 42, 48, 53, 58, 64, 65, 66, 74, 86, 98, 100, 102] }
+  },
+  {
+    id: "kilim",
+    category: "kurumsal",
+    year: 2024,
+    cover: "/projects/kilim-brosur/cover.webp",
+    title: { tr: "Kilimlerin Dili · Broşür", en: "Language of Kilims · Brochure" },
+    summary: {
+      tr: "Anadolu kilim motiflerini ve anlamlarını anlatan, Türkiye Today için hazırlanmış basılı broşür.",
+      en: "A printed brochure for Türkiye Today on Anatolian kilim motifs and their meanings."
+    },
+    specs: {
+      client: "Türkiye Today",
+      role: { tr: "Grafik Tasarım", en: "Graphic Design" },
+      software: "Adobe Illustrator",
+      size: { tr: "A5 kitapçık (A4 baskı tabakası)", en: "A5 booklet (printed on A4 sheets)" },
+      pages: { tr: "8 sayfa", en: "8 pages" },
+      date: "2024"
+    },
+    gallery: [
+      { src: "/projects/kilim-brosur/mockup2.webp" },
+      { src: "/projects/kilim-brosur/mockup3.webp" }
+    ]
   },
   {
     id: "elder-egitim",
@@ -206,67 +267,6 @@ window.PROJECTS = [
       { title: { tr: "2027 Eğitim Programı", en: "2027 Training Programme" }, base: "/projects/elder-egitim/program/", ratio: 210 / 297, widths: [700, 1200], maxWidth: 860, pages: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
       { title: { tr: "Enerji Nakil Hatları Proje Eğitimi", en: "Power Transmission Lines Project Training" }, base: "/projects/elder-egitim/nakil/", ratio: 210 / 297, widths: [700, 1200], maxWidth: 860, pages: [1, 2, 5, 6, 7, 8] },
       { title: { tr: "Lisanssız GES Mevzuatı ve Proje Onayı Eğitimi", en: "Unlicensed Solar Plant Regulation and Project Approval Training" }, base: "/projects/elder-egitim/ges/", ratio: 210 / 297, widths: [700, 1200], maxWidth: 860, pages: [1, 2, 5, 6] }
-    ]
-  },
-  {
-    id: "tugiad-sunum",
-    category: "kurumsal",
-    year: 2026,
-    cover: "/projects/tugiad-sunum/cover.webp",
-    title: { tr: "TÜGİAD Ankara · Merkez Bankası Sunumu", en: "TÜGİAD Ankara · Central Bank Presentation" },
-    summary: {
-      tr: "TÜGİAD Ankara Şubesi'nin Merkez Bankası ziyaretinde kendini ve genç iş dünyasının ekonomik görünümünü anlattığı, broşür biçiminde hazırlanmış sunum.",
-      en: "A brochure-style presentation in which TÜGİAD's Ankara Branch introduced itself and the young business community's economic outlook during its visit to the Central Bank of Türkiye."
-    },
-    specs: {
-      client: { tr: "TÜGİAD Ankara Şubesi", en: "TÜGİAD Ankara Branch" },
-      role: { tr: "Grafik Tasarım", en: "Graphic Design" },
-      software: "Adobe Illustrator",
-      size: { tr: "A4 dikey", en: "Portrait A4" },
-      pages: { tr: "11 sayfa", en: "11 pages" },
-      date: "2026"
-    },
-    book: { base: "/projects/tugiad-sunum/", ratio: 210 / 297, widths: [700, 1200], maxWidth: 860, pad: "end", padColor: "#182B48", pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
-  },
-  {
-    id: "katalog",
-    category: "kurumsal",
-    year: 2024,
-    cover: "/projects/tt-dijital-katalog/cover.webp",
-    title: { tr: "Türkiye Today · Dijital Katalog", en: "Türkiye Today · Digital Catalogue" },
-    summary: {
-      tr: "Türkiye Today'i tanıtan, e-postayla gönderilen dikey dijital katalog.",
-      en: "A vertical digital catalogue introducing Türkiye Today, sent by email."
-    },
-    specs: {
-      client: "Türkiye Today",
-      role: { tr: "Grafik Tasarım", en: "Graphic Design" },
-      size: { tr: "390 × 1500 px, e-posta kataloğu", en: "390 × 1500 px, email catalogue" },
-      date: "2024"
-    },
-    long: { base: "/projects/tt-dijital-katalog/", tiles: 4, widths: [800, 1200], max: 600, last: 115 }
-  },
-  {
-    id: "kilim",
-    category: "kurumsal",
-    year: 2024,
-    cover: "/projects/kilim-brosur/cover.webp",
-    title: { tr: "Kilimlerin Dili · Broşür", en: "Language of Kilims · Brochure" },
-    summary: {
-      tr: "Anadolu kilim motiflerini ve anlamlarını anlatan, Türkiye Today için hazırlanmış basılı broşür.",
-      en: "A printed brochure for Türkiye Today on Anatolian kilim motifs and their meanings."
-    },
-    specs: {
-      client: "Türkiye Today",
-      role: { tr: "Grafik Tasarım", en: "Graphic Design" },
-      software: "Adobe Illustrator",
-      size: { tr: "A5 kitapçık (A4 baskı tabakası)", en: "A5 booklet (printed on A4 sheets)" },
-      pages: { tr: "8 sayfa", en: "8 pages" },
-      date: "2024"
-    },
-    gallery: [
-      { src: "/projects/kilim-brosur/mockup2.webp" },
-      { src: "/projects/kilim-brosur/mockup3.webp" }
     ]
   },
   {
@@ -554,12 +554,6 @@ window.PROJECTS = [
     summary: { tr: "Meclisteki partileri ve siyasi blokları anlatan sekiz kolajlık seri.", en: "An eight-piece series on the parties and political blocs in parliament." },
     grid: { base: "/projects/turkiye-siyaseti/", items: [[2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467], [2200, 1467]] }
   },
-
-
-
-
-
-
   {
     id: "ankara",
     category: "illustrasyon",
