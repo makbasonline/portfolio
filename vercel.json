@@ -132,6 +132,21 @@
       "source": "/isler/ankara-vektor",
       "destination": "/isler/videolar",
       "permanent": true
+    },
+    {
+      "source": "/isler/trump",
+      "destination": "/isler/kolaj",
+      "permanent": true
+    },
+    {
+      "source": "/isler/trump-wins",
+      "destination": "/isler/kolaj",
+      "permanent": true
+    },
+    {
+      "source": "/isler/turkiye-siyaseti",
+      "destination": "/isler/kolaj",
+      "permanent": true
     }
   ],
   "git": {
