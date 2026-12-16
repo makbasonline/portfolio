@@ -9,6 +9,11 @@
   ],
   "redirects": [
     {
+      "source": "/isler/elder-rehber",
+      "destination": "/isler/elder-biyocesitlilik",
+      "permanent": true
+    },
+    {
       "source": "/isler/story-setleri",
       "destination": "/isler/story",
       "permanent": true
